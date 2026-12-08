@@ -58,10 +58,10 @@ class TestQETransactionListModel(ElectrumTestCase):
         self.assertEqual(result, '14:30')
 
         result = f('lastweek', test_date)
-        self.assertEqual(result, 'Thu, 14:30')
+        self.assertEqual(result, 'Thursday 14:30')
 
         result = f('lastmonth', test_date)
-        self.assertEqual(result, 'Thu 15, 14:30')
+        self.assertEqual(result, '15 Jun, 14:30')
 
         result = f('older', test_date)
         self.assertEqual(result, '2023-06-15 14:30')
