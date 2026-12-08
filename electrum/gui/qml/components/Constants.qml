@@ -27,29 +27,33 @@ Item {
 
     readonly property int fingerWidth: 64 // TODO: determine finger width from screen dimensions and resolution
 
-    // Krypton brand palette, taken from the app icon (cyan -> violet on black)
-    readonly property color brandCyan: '#1ec8ff'
-    readonly property color brandBlue: '#3a7bff'
-    readonly property color brandViolet: '#7a2bff'
-    readonly property color brandBackground: '#0b0e1a'
-    readonly property color brandSurface: '#151a2c'
-    readonly property color brandSurfaceHigh: '#1d2440'
-    readonly property color brandOutline: '#2a3254'
+    // Krypton brand palette, taken from the Krypton whitepaper / website:
+    // cyan -> blue -> violet gradient on a deep navy background.
+    readonly property color brandCyan: '#00b4ff'
+    readonly property color brandBlue: '#2c64ff'
+    readonly property color brandViolet: '#5a0aff'
+    readonly property color brandVioletLight: '#8b5cff'   // violet readable as text on dark
+    readonly property color brandBackground: '#070b19'
+    readonly property color brandBackgroundBottom: '#140c36'
+    readonly property color brandSurface: '#0f1630'
+    readonly property color brandSurfaceHigh: '#18214a'
+    readonly property color brandOutline: '#222b52'
+    readonly property color brandText: '#e8ecf7'
     readonly property int cardRadius: 16
 
-    property color mutedForeground: '#8a93b2'
-    property color darkerBackground: Qt.darker(Material.background, 1.20)
-    property color darkerDialogBackground: Qt.darker(Material.dialogColor, 1.20)
-    property color highlightBackground: Qt.lighter(Material.background, 1.30)
-    property color dialogColor: Material.dialogColor
-    property color seedTextAreaBackground: Qt.darker(darkerDialogBackground, 1.20)
-    property color notificationBackground: Qt.lighter(Material.background, 1.5)
+    property color mutedForeground: '#7d8aa8'
+    property color darkerBackground: '#050814'
+    property color darkerDialogBackground: '#080d22'
+    property color highlightBackground: brandSurface
+    property color dialogColor: '#0c1229'
+    property color seedTextAreaBackground: '#050814'
+    property color notificationBackground: brandSurfaceHigh
 
     property color colorCredit: "#3ee0a0"
     property color colorDebit: "#ff6b81"
 
     property color colorInfo: Material.accentColor
-    property color colorWarning: 'yellow'
+    property color colorWarning: '#ffc94d'
     property color colorError: '#ffff8080'
     property color colorProgress: '#ffffff80'
     property color colorDone: '#ff80ff80'
@@ -65,21 +69,21 @@ Item {
     property color colorChannelOpen: "#ff80ff80"
 
     property color colorPiechartTotal: Material.accentColor
-    property color colorPiechartOnchain: Qt.darker(Material.accentColor, 1.50)
+    property color colorPiechartOnchain: brandBlue
     property color colorPiechartFrozen: 'gray'
     property color colorPiechartLightning: 'orange'
     property color colorPiechartLightningFrozen: Qt.darker('orange', 1.20)
-    property color colorPiechartUnconfirmed: Qt.darker(Material.accentColor, 2.00)
+    property color colorPiechartUnconfirmed: brandVioletLight
     property color colorPiechartUnmatured: 'magenta'
 
     property color colorPiechartParticipant: 'gray'
     property color colorPiechartSignature: 'yellow'
 
-    property color colorAddressExternal: "#8af296" //Qt.rgba(0,1,0,0.5)
-    property color colorAddressInternal: "#ffff00" //Qt.rgba(1,0.93,0,0.75)
-    property color colorAddressUsed: Qt.rgba(0.5,0.5,0.5,1)
-    property color colorAddressUsedWithBalance: Qt.rgba(0.75,0.75,0.75,1)
-    property color colorAddressFrozen: Qt.rgba(0.5,0.5,1,1)
+    property color colorAddressExternal: brandCyan
+    property color colorAddressInternal: brandVioletLight
+    property color colorAddressUsed: '#3a4466'
+    property color colorAddressUsedWithBalance: colorCredit
+    property color colorAddressFrozen: '#7d8aa8'
     property color colorAddressBilling: "#8cb3f2"
     property color colorAddressSwap: colorAddressBilling
     property color colorAddressAccounting: "#ff9b45"

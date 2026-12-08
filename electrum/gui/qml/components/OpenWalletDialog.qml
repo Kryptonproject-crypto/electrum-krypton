@@ -17,8 +17,8 @@ ElDialog {
     property bool _invalidPassword: false
     property bool _unlockClicked: false
 
-    title: qsTr('Open Wallet')
-    iconSource: Qt.resolvedUrl('../../icons/wallet.png')
+    title: name ? name : qsTr('Open Wallet')
+    iconSource: Qt.resolvedUrl('../../icons/krypton_logo.png')
 
     focus: true
 
@@ -48,7 +48,6 @@ ElDialog {
                     : qsTr('Wallet <b>%1</b> requires password to unlock').arg(name)
                 compact: true
                 iconStyle: InfoTextArea.IconStyle.Info
-                backgroundColor: constants.darkerDialogBackground
             }
 
             PasswordField {
@@ -82,6 +81,7 @@ ElDialog {
                 Layout.fillWidth: true
                 icon.source: '../../icons/unlock.png'
                 text: qsTr("Unlock")
+                primary: true
                 onClicked: {
                     unlock()
                 }

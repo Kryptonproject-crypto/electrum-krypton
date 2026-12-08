@@ -2,6 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
 
+// Section title, Krypton style (as in the whitepaper): a short cyan bar
+// followed by the title in bold.
 RowLayout {
     id: root
 
@@ -9,30 +11,26 @@ RowLayout {
     property alias font: label.font
 
     Layout.fillWidth: true
-    Layout.topMargin: constants.paddingMedium
-    Layout.bottomMargin: constants.paddingMedium
+    Layout.topMargin: constants.paddingLarge
+    Layout.bottomMargin: constants.paddingSmall
 
-    spacing: constants.paddingLarge
+    spacing: constants.paddingMedium
 
     Rectangle {
-        color: constants.mutedForeground
-        height: 1
-        Layout.fillWidth: true
+        Layout.preferredWidth: 4
+        Layout.preferredHeight: label.implicitHeight * 0.9
+        Layout.alignment: Qt.AlignVCenter
+        radius: 2
+        color: constants.brandCyan
     }
 
     Label {
         id: label
-        Layout.leftMargin: constants.paddingMedium
-        Layout.rightMargin: constants.paddingMedium
-        text: root.text
-        color: constants.mutedForeground
-        font.pixelSize: constants.fontSizeLarge
-    }
-
-    Rectangle {
-        color: constants.mutedForeground
-        height: 1
         Layout.fillWidth: true
+        text: root.text
+        color: constants.brandText
+        font.pixelSize: constants.fontSizeLarge
+        font.bold: true
+        elide: Text.ElideRight
     }
-
 }

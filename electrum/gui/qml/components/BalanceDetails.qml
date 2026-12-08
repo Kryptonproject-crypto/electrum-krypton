@@ -49,136 +49,130 @@ Pane {
                         text: qsTr('Wallet balance')
                     }
 
-                    Piechart {
-                        id: piechart
+                    // total, in the "key figure" style of the Krypton whitepaper
+                    TextHighlightPane {
+                        Layout.fillWidth: true
+                        padding: constants.paddingXLarge
 
-                        property real total: 0
+                        ColumnLayout {
+                            width: parent.width
+                            spacing: constants.paddingXSmall
 
-                        visible: total > 0
-                        Layout.preferredWidth: parent.width
-                        implicitHeight: 220 // TODO: sane value dependent on screen
-                        innerOffset: 6
-                        function updateSlices() {
-                            var p = Daemon.currentWallet.getBalancesForPiechart()
-                            total = p['total']
-                            piechart.slices = [
-                                { v: p['lightning']/total,
-                                    color: constants.colorPiechartLightning, text: qsTr('Lightning') },
-                                { v: p['confirmed']/total,
-                                    color: constants.colorPiechartOnchain, text: qsTr('On-chain') },
-                                { v: p['frozen']/total,
-                                    color: constants.colorPiechartFrozen, text: qsTr('On-chain (frozen)') },
-                                { v: p['unconfirmed']/total,
-                                    color: constants.colorPiechartUnconfirmed, text: qsTr('Unconfirmed') },
-                                { v: p['unmatured']/total,
-                                    color: constants.colorPiechartUnmatured, text: qsTr('Unmatured') },
-                                { v: p['f_lightning']/total,
-                                    color: constants.colorPiechartLightningFrozen, text: qsTr('Frozen Lightning') },
-                            ]
+                            Label {
+                                text: qsTr('Total').toUpperCase()
+                                font.pixelSize: constants.fontSizeSmall
+                                font.bold: true
+                                font.letterSpacing: 1.5
+                                color: constants.mutedForeground
+                            }
+                            RowLayout {
+                                spacing: constants.paddingSmall
+                                Label {
+                                    Layout.alignment: Qt.AlignBaseline
+                                    text: constants.trimAmount(Config.formatSats(Daemon.currentWallet.totalBalance))
+                                    font.pixelSize: constants.fontSizeXXLarge + 4
+                                    font.bold: true
+                                    color: constants.brandVioletLight
+                                }
+                                Label {
+                                    Layout.alignment: Qt.AlignBaseline
+                                    text: Config.baseUnit
+                                    font.pixelSize: constants.fontSizeLarge
+                                    font.bold: true
+                                    color: constants.brandCyan
+                                }
+                            }
+                            Label {
+                                visible: Daemon.fx.enabled
+                                text: '≈ ' + Daemon.fx.fiatValue(Daemon.currentWallet.totalBalance, false) + ' ' + Daemon.fx.fiatCurrency
+                                color: constants.mutedForeground
+                            }
+
+                            // composition bar
+                            Rectangle {
+                                id: compositionBar
+                                visible: parts.length > 0
+                                Layout.fillWidth: true
+                                Layout.topMargin: constants.paddingMedium
+                                Layout.preferredHeight: 10
+                                radius: 5
+                                color: constants.brandOutline
+                                clip: true
+
+                                property var parts: []
+                                property real total: 0
+
+                                function update() {
+                                    var p = Daemon.currentWallet.getBalancesForPiechart()
+                                    total = p['total']
+                                    var all = [
+                                        { key: 'confirmed', text: qsTr('Confirmed'), color: constants.brandCyan },
+                                        { key: 'unconfirmed', text: qsTr('Unconfirmed'), color: constants.brandVioletLight },
+                                        { key: 'frozen', text: qsTr('Frozen'), color: constants.colorPiechartFrozen },
+                                        { key: 'unmatured', text: qsTr('Unmatured'), color: constants.colorWarning },
+                                        { key: 'lightning', text: qsTr('Lightning'), color: constants.colorPiechartLightning }
+                                    ]
+                                    var result = []
+                                    for (var i = 0; i < all.length; i++) {
+                                        var v = p[all[i].key]
+                                        if (v > 0) {
+                                            all[i].sats = v
+                                            all[i].v = total > 0 ? v / total : 0
+                                            result.push(all[i])
+                                        }
+                                    }
+                                    parts = result
+                                }
+
+                                Row {
+                                    anchors.fill: parent
+                                    Repeater {
+                                        model: compositionBar.parts
+                                        Rectangle {
+                                            width: compositionBar.width * modelData.v
+                                            height: compositionBar.height
+                                            color: modelData.color
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
 
-                    GridLayout {
-                        Layout.alignment: Qt.AlignHCenter
-                        visible: Daemon.currentWallet
-                        columns: 2
-
-                        RowLayout {
-                            Rectangle {
-                                Layout.preferredWidth: constants.iconSizeXSmall
-                                Layout.preferredHeight: constants.iconSizeXSmall
-                                border.color: constants.colorPiechartTotal
-                                color: 'transparent'
-                                radius: constants.iconSizeXSmall/2
+                    // one line per part of the balance
+                    Repeater {
+                        model: compositionBar.parts
+                        TextHighlightPane {
+                            Layout.fillWidth: true
+                            padding: constants.paddingLarge
+                            RowLayout {
+                                width: parent.width
+                                spacing: constants.paddingMedium
+                                Rectangle {
+                                    Layout.preferredWidth: 4
+                                    Layout.preferredHeight: 28
+                                    radius: 2
+                                    color: modelData.color
+                                }
+                                ColumnLayout {
+                                    spacing: 0
+                                    Label {
+                                        text: modelData.text
+                                        font.bold: true
+                                    }
+                                    Label {
+                                        text: Math.round(modelData.v * 1000) / 10 + ' %'
+                                        font.pixelSize: constants.fontSizeSmall
+                                        color: constants.mutedForeground
+                                    }
+                                }
+                                Label {
+                                    Layout.fillWidth: true
+                                    horizontalAlignment: Text.AlignRight
+                                    text: constants.trimAmount(Config.formatSats(modelData.sats)) + ' ' + Config.baseUnit
+                                    font.bold: true
+                                }
                             }
-                            Label {
-                                text: qsTr('Total')
-                            }
-                        }
-                        FormattedAmount {
-                            amount: Daemon.currentWallet.totalBalance
-                        }
-
-                        RowLayout {
-                            visible: Daemon.currentWallet.isLightning
-                            Rectangle {
-                                Layout.preferredWidth: constants.iconSizeXSmall
-                                Layout.preferredHeight: constants.iconSizeXSmall
-                                color: constants.colorPiechartLightning
-                            }
-                            Label {
-                                text: qsTr('Lightning')
-                            }
-                        }
-                        FormattedAmount {
-                            visible: Daemon.currentWallet.isLightning
-                            amount: Daemon.currentWallet.lightningBalance
-                        }
-
-                        RowLayout {
-                            visible: Daemon.currentWallet.isLightning && !Daemon.currentWallet.lightningBalanceFrozen.isEmpty
-                            Rectangle {
-                                Layout.leftMargin: constants.paddingLarge
-                                Layout.preferredWidth: constants.iconSizeXSmall
-                                Layout.preferredHeight: constants.iconSizeXSmall
-                                color: constants.colorPiechartLightningFrozen
-                            }
-                            Label {
-                                text: qsTr('Frozen')
-                            }
-                        }
-                        FormattedAmount {
-                            visible: Daemon.currentWallet.isLightning && !Daemon.currentWallet.lightningBalanceFrozen.isEmpty
-                            amount: Daemon.currentWallet.lightningBalanceFrozen
-                        }
-
-                        RowLayout {
-                            visible: Daemon.currentWallet.isLightning || !Daemon.currentWallet.frozenBalance.isEmpty
-                            Rectangle {
-                                Layout.preferredWidth: constants.iconSizeXSmall
-                                Layout.preferredHeight: constants.iconSizeXSmall
-                                color: constants.colorPiechartOnchain
-                            }
-                            Label {
-                                text: qsTr('On-chain')
-                            }
-                        }
-                        FormattedAmount {
-                            visible: Daemon.currentWallet.isLightning || !Daemon.currentWallet.frozenBalance.isEmpty
-                            amount: Daemon.currentWallet.confirmedBalance
-                        }
-
-                        RowLayout {
-                            visible: !Daemon.currentWallet.frozenBalance.isEmpty
-                            Rectangle {
-                                Layout.leftMargin: constants.paddingLarge
-                                Layout.preferredWidth: constants.iconSizeXSmall
-                                Layout.preferredHeight: constants.iconSizeXSmall
-                                color: constants.colorPiechartFrozen
-                            }
-                            Label {
-                                text: qsTr('Frozen')
-                            }
-                        }
-                        FormattedAmount {
-                            amount: Daemon.currentWallet.frozenBalance
-                            visible: !Daemon.currentWallet.frozenBalance.isEmpty
-                        }
-
-                        RowLayout {
-                            visible: !Daemon.currentWallet.unconfirmedBalance.isEmpty
-                            Rectangle {
-                                Layout.preferredWidth: constants.iconSizeXSmall
-                                Layout.preferredHeight: constants.iconSizeXSmall
-                                color: constants.colorPiechartUnconfirmed
-                            }
-                            Label {
-                                text: qsTr('Unconfirmed')
-                            }
-                        }
-                        FormattedAmount {
-                            amount: Daemon.currentWallet.unconfirmedBalance
-                            visible: !Daemon.currentWallet.unconfirmedBalance.isEmpty
                         }
                     }
 
@@ -209,6 +203,8 @@ Pane {
 
         ButtonContainer {
             Layout.fillWidth: true
+            // only Lightning actions in here; Krypton has no Lightning
+            visible: Daemon.currentWallet.isLightning
             FlatButton {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
@@ -246,12 +242,12 @@ Pane {
     Connections {
         target: Daemon.currentWallet
         function onBalanceChanged() {
-            piechart.updateSlices()
+            compositionBar.update()
         }
     }
 
     Component.onCompleted: {
-        piechart.updateSlices()
+        compositionBar.update()
     }
 
 }

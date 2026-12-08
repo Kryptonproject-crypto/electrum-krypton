@@ -36,7 +36,9 @@ Item {
 
             Image {
                 visible: _qrprops.valid
-                source: '../../../icons/electrum.png'
+                source: '../../../icons/krypton_logo.png'
+                sourceSize.width: 128
+                sourceSize.height: 128
                 x: 1
                 y: 1
                 width: parent.width - 2

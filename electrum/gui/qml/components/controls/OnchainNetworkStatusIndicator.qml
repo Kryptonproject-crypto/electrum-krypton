@@ -1,10 +1,16 @@
 import QtQuick
 
-Image {
+// Connection status dot, Krypton style: flat dot with a soft halo.
+//   green   connected
+//   amber   syncing (pulsing) or lagging
+//   orange  chain fork detected (pulsing)
+//   red     disconnected
+// A small cyan ring is added when connected through a proxy.
+Item {
     id: root
 
-    sourceSize.width: constants.iconSizeMedium
-    sourceSize.height: constants.iconSizeMedium
+    implicitWidth: constants.iconSizeMedium
+    implicitHeight: constants.iconSizeMedium
 
     property bool connected: Network.isConnected
     property bool lagging: connected && Network.isLagging
@@ -12,66 +18,52 @@ Image {
     property bool syncing: connected && Daemon.currentWallet && Daemon.currentWallet.synchronizing
     property bool proxy: connected && Network.proxy.enabled
 
-    // ?: in order to keep this a binding..
-    source: Qt.resolvedUrl(!connected
-                ? '../../../icons/status_disconnected.png'
-                : syncing
-                    ? '../../../icons/status_waiting.png'
-                    : lagging
-                        ? fork
-                            ? '../../../icons/status_lagging_fork.png'
-                            : '../../../icons/status_lagging.png'
-                        : fork
-                            ? proxy
-                                ? '../../../icons/status_connected_proxy_fork.png'
-                                : '../../../icons/status_connected_fork.png'
-                            : proxy
-                                ? '../../../icons/status_connected_proxy.png'
-                                : '../../../icons/status_connected.png')
+    readonly property color statusColor: !connected
+        ? '#ff5c6c'
+        : fork
+            ? '#ff9b45'
+            : (syncing || lagging)
+                ? '#ffc94d'
+                : '#3ee0a0'
 
+    Rectangle {
+        id: halo
+        anchors.centerIn: parent
+        width: parent.width * 0.85
+        height: width
+        radius: width / 2
+        color: root.statusColor
+        opacity: 0.18
+    }
 
-    states: [
-        State {
-            name: 'disconnected'
-            when: !connected
-            PropertyChanges { target: root; rotation: 0 }
-            PropertyChanges { target: root; scale: 1.0 }
-        },
-        State {
-            name: 'normal'
-            when: !(syncing || fork)
-            PropertyChanges { target: root; rotation: 0 }
-            PropertyChanges { target: root; scale: 1.0 }
-        },
-        State {
-            name: 'syncing'
-            when: syncing
-            PropertyChanges { target: spin; running: true }
-            PropertyChanges { target: root; scale: 1.0 }
-        },
-        State {
-            name: 'forked'
-            when: fork
-            PropertyChanges { target: root; rotation: 0 }
-            PropertyChanges { target: pulse; running: true }
-        }
-    ]
+    Rectangle {
+        visible: root.proxy
+        anchors.centerIn: parent
+        width: parent.width * 0.85
+        height: width
+        radius: width / 2
+        color: 'transparent'
+        border.width: 1.5
+        border.color: constants.brandCyan
+    }
 
-    RotationAnimation {
-        id: spin
-        target: root
-        from: 0
-        to: 360
-        duration: 1000
-        loops: Animation.Infinite
+    Rectangle {
+        id: dot
+        anchors.centerIn: parent
+        width: parent.width * 0.42
+        height: width
+        radius: width / 2
+        color: root.statusColor
     }
 
     SequentialAnimation {
-        id: pulse
+        running: root.syncing || root.fork
         loops: Animation.Infinite
-        PauseAnimation { duration: 1000 }
-        NumberAnimation { target: root; property: 'scale'; from: 1.0; to: 1.5; duration: 200; easing.type: Easing.InCubic }
-        NumberAnimation { target: root; property: 'scale'; to: 1.0; duration: 500; easing.type: Easing.OutCubic }
-        PauseAnimation { duration: 30000 }
+        onRunningChanged: if (!running) { halo.scale = 1.0; halo.opacity = 0.18 }
+        ParallelAnimation {
+            NumberAnimation { target: halo; property: 'scale'; from: 0.6; to: 1.15; duration: 900; easing.type: Easing.OutCubic }
+            NumberAnimation { target: halo; property: 'opacity'; from: 0.45; to: 0.0; duration: 900; easing.type: Easing.OutCubic }
+        }
+        PauseAnimation { duration: 300 }
     }
 }

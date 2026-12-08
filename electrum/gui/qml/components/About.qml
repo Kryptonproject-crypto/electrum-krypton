@@ -30,7 +30,7 @@ Pane {
                     Layout.alignment: Qt.AlignHCenter
                     Layout.preferredWidth: 128
                     Layout.preferredHeight: 128
-                    source: '../../icons/electrum.png'
+                    source: '../../icons/krypton_logo.png'
                     sourceSize.width: 256
                     sourceSize.height: 256
                 }

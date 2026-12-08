@@ -26,36 +26,46 @@ WizardComponent {
 
     ColumnLayout {
         width: parent.width
+        spacing: constants.paddingMedium
 
         Label {
             Layout.fillWidth: true
+            Layout.bottomMargin: constants.paddingSmall
             text: qsTr('What kind of wallet do you want to create?')
+            font.pixelSize: constants.fontSizeLarge
+            font.bold: true
             wrapMode: Text.Wrap
         }
-        ElRadioButton {
+        OptionCard {
             Layout.fillWidth: true
             ButtonGroup.group: wallettypegroup
             property string wallettype: 'standard'
             checked: true
-            text: qsTr('Standard Wallet')
+            text: qsTr('Standard wallet')
+            description: qsTr('Recommended. A single seed phrase protects and restores your KYP.')
         }
-        ElRadioButton {
+        OptionCard {
             Layout.fillWidth: true
             ButtonGroup.group: wallettypegroup
             property string wallettype: '2fa'
+            // the 2FA cosigning service (TrustedCoin) only exists for Bitcoin
+            visible: false
+            enabled: false
             text: qsTr('Wallet with two-factor authentication')
         }
-        ElRadioButton {
+        OptionCard {
             Layout.fillWidth: true
             ButtonGroup.group: wallettypegroup
             property string wallettype: 'multisig'
             text: qsTr('Multi-signature wallet')
+            description: qsTr('Several keys are needed to spend, e.g. shared or company funds.')
         }
-        ElRadioButton {
+        OptionCard {
             Layout.fillWidth: true
             ButtonGroup.group: wallettypegroup
             property string wallettype: 'imported'
-            text: qsTr('Import Bitcoin addresses or private keys')
+            text: qsTr('Import addresses or private keys')
+            description: qsTr('Watch KYP addresses, or sweep existing private keys.')
         }
     }
 }

@@ -41,8 +41,10 @@ ItemDelegate {
 
             Rectangle {
                 id: useIndicator
-                Layout.preferredWidth: constants.iconSizeMedium
-                Layout.preferredHeight: constants.iconSizeMedium
+                Layout.preferredWidth: 10
+                Layout.preferredHeight: 10
+                Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
+                radius: 5
                 color: model.held
                         ? constants.colorAddressFrozen
                         : model.numtx > 0

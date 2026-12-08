@@ -31,6 +31,14 @@ ApplicationWindow
     Material.background: appconstants.brandBackground
     font.pixelSize: constants.fontSizeMedium
 
+    // navy -> deep violet, like the Krypton whitepaper / website background
+    background: Rectangle {
+        gradient: Gradient {
+            GradientStop { position: 0.0; color: appconstants.brandBackground }
+            GradientStop { position: 1.0; color: appconstants.brandBackgroundBottom }
+        }
+    }
+
     property QtObject constants: appconstants
     Constants { id: appconstants }
 
@@ -54,7 +62,13 @@ ApplicationWindow
         dim: true
         modal: true
         Overlay.modal: Rectangle {
-            color: "#44000000"
+            color: "#66000000"
+        }
+        background: Rectangle {
+            implicitWidth: 200
+            color: constants.dialogColor
+            radius: constants.paddingMedium
+            border.color: constants.brandOutline
         }
 
         property int implicitChildrenWidth: 64
@@ -82,7 +96,7 @@ ApplicationWindow
 
         MenuItem {
             icon.color: action.enabled ? 'transparent' : Material.iconDisabledColor
-            icon.source: '../../icons/electrum.png'
+            icon.source: '../../icons/krypton_logo.png'
             action: Action {
                 text: qsTr('About');
                 onTriggered: menu.openPage(Qt.resolvedUrl('About.qml'))
@@ -184,7 +198,7 @@ ApplicationWindow
                             Layout.rightMargin: constants.paddingXXSmall
                             visible: Daemon.currentWallet &&
                                 (!stack.currentItem || !stack.currentItem.title || stack.currentItem.title == Daemon.currentWallet.name)
-                            source: '../../icons/electrum.png'
+                            source: '../../icons/krypton_logo.png'
                             sourceSize.width: constants.iconSizeMedium * 2
                             sourceSize.height: constants.iconSizeMedium * 2
                             smooth: true

@@ -24,7 +24,7 @@ WizardComponent {
                 Layout.topMargin: constants.paddingLarge
                 Layout.preferredWidth: 96
                 Layout.preferredHeight: 96
-                source: Qt.resolvedUrl('../../../icons/electrum.png')
+                source: Qt.resolvedUrl('../../../icons/krypton_logo.png')
                 sourceSize.width: 192
                 sourceSize.height: 192
             }

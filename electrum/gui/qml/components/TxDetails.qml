@@ -49,9 +49,80 @@ Pane {
                     width: parent.width
                     columns: 2
 
+                    // summary: direction, amount and status, Krypton style
+                    TextHighlightPane {
+                        id: summaryPane
+                        Layout.columnSpan: 2
+                        Layout.fillWidth: true
+                        Layout.bottomMargin: constants.paddingSmall
+                        visible: !txdetails.isUnrelated
+                        padding: constants.paddingXLarge
+
+                        readonly property bool incoming: txdetails.amount.satsInt >= 0
+                        readonly property color directionColor: incoming ? constants.colorCredit : constants.colorDebit
+
+                        ColumnLayout {
+                            width: parent.width
+                            spacing: constants.paddingXSmall
+
+                            Rectangle {
+                                Layout.alignment: Qt.AlignHCenter
+                                Layout.preferredWidth: 52
+                                Layout.preferredHeight: 52
+                                radius: 26
+                                color: constants.colorAlpha(summaryPane.directionColor, 0.15)
+                                Image {
+                                    anchors.centerIn: parent
+                                    width: 26
+                                    height: 26
+                                    sourceSize.width: 52
+                                    sourceSize.height: 52
+                                    source: summaryPane.incoming
+                                        ? '../../icons/krypton_tx_in.png'
+                                        : '../../icons/krypton_tx_out.png'
+                                }
+                            }
+                            Label {
+                                Layout.alignment: Qt.AlignHCenter
+                                Layout.topMargin: constants.paddingSmall
+                                text: (txdetails.amount.satsInt >= 0 ? qsTr('Received') : qsTr('Sent')).toUpperCase()
+                                font.pixelSize: constants.fontSizeSmall
+                                font.bold: true
+                                font.letterSpacing: 1.5
+                                color: constants.mutedForeground
+                            }
+                            Label {
+                                Layout.alignment: Qt.AlignHCenter
+                                Layout.maximumWidth: parent.width
+                                text: (txdetails.amount.satsInt > 0 ? '+' : '')
+                                    + constants.trimAmount(Config.formatSats(txdetails.amount))
+                                    + ' ' + Config.baseUnit
+                                font.pixelSize: constants.fontSizeXXLarge
+                                font.bold: true
+                                color: summaryPane.directionColor
+                                fontSizeMode: Text.HorizontalFit
+                                minimumPixelSize: constants.fontSizeLarge
+                            }
+                            Label {
+                                Layout.alignment: Qt.AlignHCenter
+                                visible: Daemon.fx.enabled
+                                text: '≈ ' + Daemon.fx.fiatValue(txdetails.amount, false) + ' ' + Daemon.fx.fiatCurrency
+                                color: constants.mutedForeground
+                            }
+                            Tag {
+                                Layout.alignment: Qt.AlignHCenter
+                                Layout.topMargin: constants.paddingSmall
+                                text: txdetails.status
+                                font.pixelSize: constants.fontSizeSmall
+                                border.color: txdetails.isMined ? constants.colorCredit : constants.colorWarning
+                                labelcolor: txdetails.isMined ? constants.colorCredit : constants.colorWarning
+                            }
+                        }
+                    }
+
                     Heading {
                         Layout.columnSpan: 2
-                        text: qsTr('On-chain Transaction')
+                        text: qsTr('Details')
                     }
 
                     InfoTextArea {

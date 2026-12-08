@@ -14,9 +14,7 @@ Pane {
     padding: 0
     clip: true
 
-    background: Rectangle {
-        color: Material.background
-    }
+    background: Item { }
 
     ElListView {
         id: listview
@@ -104,7 +102,7 @@ Pane {
                 Layout.alignment: Qt.AlignHCenter
                 Layout.preferredWidth: constants.iconSizeXXLarge
                 Layout.preferredHeight: constants.iconSizeXXLarge
-                source: '../../icons/electrum.png'
+                source: '../../icons/krypton_logo.png'
                 sourceSize.width: constants.iconSizeXXLarge * 2
                 sourceSize.height: constants.iconSizeXXLarge * 2
                 opacity: 0.5

@@ -286,11 +286,11 @@ Pane {
             height: childrenRect.height
             required property string section
             property string section_label: section == 'receive'
-                ? qsTr('receive addresses')
+                ? qsTr('Receive addresses')
                 : section == 'change'
-                    ? qsTr('change addresses')
+                    ? qsTr('Change addresses')
                     : section == 'imported'
-                        ? qsTr('imported addresses')
+                        ? qsTr('Imported addresses')
                         : section + ' ' + qsTr('addresses')
 
             ColumnLayout {

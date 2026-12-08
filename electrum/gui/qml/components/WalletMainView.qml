@@ -177,7 +177,13 @@ Item {
         dim: true
         modal: true
         Overlay.modal: Rectangle {
-            color: "#44000000"
+            color: "#66000000"
+        }
+        background: Rectangle {
+            implicitWidth: 200
+            color: constants.dialogColor
+            radius: constants.paddingMedium
+            border.color: constants.brandOutline
         }
 
         property int implicitChildrenWidth: 64

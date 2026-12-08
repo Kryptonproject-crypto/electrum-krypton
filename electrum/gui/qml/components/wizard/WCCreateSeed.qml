@@ -47,7 +47,6 @@ WizardComponent {
             InfoTextArea {
                 id: warningtext
                 Layout.fillWidth: true
-                backgroundColor: constants.darkerDialogBackground
                 iconStyle: InfoTextArea.IconStyle.Warn
             }
 
@@ -58,15 +57,60 @@ WizardComponent {
                 text: qsTr('Your wallet generation seed is:')
             }
 
+            // holds the seed; shown below as a numbered word grid
             SeedTextArea {
                 id: seedtext
                 readOnly: true
+                visible: false
                 Layout.fillWidth: true
+            }
 
-                BusyIndicator {
-                    anchors.centerIn: parent
-                    height: parent.height * 2/3
-                    visible: seedtext.text == ''
+            BusyIndicator {
+                Layout.alignment: Qt.AlignHCenter
+                visible: seedtext.text == ''
+                running: visible
+            }
+
+            GridLayout {
+                id: wordGrid
+                visible: seedtext.text != ''
+                Layout.fillWidth: true
+                columns: 3
+                columnSpacing: constants.paddingSmall
+                rowSpacing: constants.paddingSmall
+
+                Repeater {
+                    model: seedtext.text != '' ? seedtext.text.split(' ') : []
+                    Rectangle {
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 1
+                        Layout.preferredHeight: wordRow.implicitHeight + 2 * constants.paddingSmall
+                        radius: constants.paddingSmall
+                        color: constants.brandSurface
+                        border.color: constants.brandOutline
+                        RowLayout {
+                            id: wordRow
+                            anchors.fill: parent
+                            anchors.leftMargin: constants.paddingSmall
+                            anchors.rightMargin: constants.paddingXXSmall
+                            spacing: constants.paddingXSmall
+                            Label {
+                                text: (index + 1)
+                                font.pixelSize: constants.fontSizeXSmall
+                                font.bold: true
+                                color: constants.brandCyan
+                                Layout.preferredWidth: constants.fontSizeXSmall * 1.6
+                            }
+                            Label {
+                                Layout.fillWidth: true
+                                text: modelData
+                                font.family: FixedFont
+                                font.bold: true
+                                font.pixelSize: constants.fontSizeMedium
+                                elide: Text.ElideRight
+                            }
+                        }
+                    }
                 }
             }
 

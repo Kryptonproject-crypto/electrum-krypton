@@ -103,8 +103,8 @@ Pane {
                     opacity: Network.chaintips > 1 ? 1 : 0
                     Behavior on opacity { NumberAnimation { duration: 1000 } }
                     OnchainNetworkStatusIndicator {
-                        sourceSize.width: constants.iconSizeSmall
-                        sourceSize.height: constants.iconSizeSmall
+                        Layout.preferredWidth: constants.iconSizeSmall
+                        Layout.preferredHeight: constants.iconSizeSmall
                     }
                     Label {
                         text: Network.chaintips
