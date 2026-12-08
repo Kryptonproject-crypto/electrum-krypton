@@ -20,12 +20,12 @@ def get_electrum_version() -> str:
     version_spec = importlib.util.spec_from_file_location('version', version_file_path)
     version_module = version = importlib.util.module_from_spec(version_spec)
     version_spec.loader.exec_module(version_module)
-    return version.ELECTRUM_VERSION
+    return version.KRYPTON_WALLET_VERSION
 
 
 def get_android_versioncode(*, arch_name: str) -> int:
     version_code = 0
-    # add ELECTRUM_VERSION
+    # add KRYPTON_WALLET_VERSION
     app_version = get_electrum_version()
     # if alpha/beta, and not stable: strip out alpha/beta part from last component.
     # NOTE: we REUSE the version_code int between alphas/betas and the final stable.
@@ -54,6 +54,11 @@ def get_android_versioncode(*, arch_name: str) -> int:
     #       ^ android arch, ^ app_version (4.5.5.0)
     # This offset ensures that all new-scheme version codes are larger than the old-scheme version codes.
     offset_due_to_legacy_scheme = 45_000_000
+    # Krypton Wallet 1.0.0 - 1.0.2 were built from ELECTRUM_VERSION 4.8.0, i.e.
+    # versionCode 45_408_00x. Since 1.1.0 the versionCode is derived from
+    # KRYPTON_WALLET_VERSION instead; this extra offset keeps it larger than
+    # those, so Android accepts the update over an existing install.
+    offset_due_to_legacy_scheme += 5_000_000
     version_code += offset_due_to_legacy_scheme
     return version_code
 

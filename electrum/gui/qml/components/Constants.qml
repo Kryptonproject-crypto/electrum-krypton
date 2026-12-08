@@ -27,7 +27,17 @@ Item {
 
     readonly property int fingerWidth: 64 // TODO: determine finger width from screen dimensions and resolution
 
-    property color mutedForeground: 'gray' //Qt.lighter(Material.background, 2)
+    // Krypton brand palette, taken from the app icon (cyan -> violet on black)
+    readonly property color brandCyan: '#1ec8ff'
+    readonly property color brandBlue: '#3a7bff'
+    readonly property color brandViolet: '#7a2bff'
+    readonly property color brandBackground: '#0b0e1a'
+    readonly property color brandSurface: '#151a2c'
+    readonly property color brandSurfaceHigh: '#1d2440'
+    readonly property color brandOutline: '#2a3254'
+    readonly property int cardRadius: 16
+
+    property color mutedForeground: '#8a93b2'
     property color darkerBackground: Qt.darker(Material.background, 1.20)
     property color darkerDialogBackground: Qt.darker(Material.dialogColor, 1.20)
     property color highlightBackground: Qt.lighter(Material.background, 1.30)
@@ -35,8 +45,8 @@ Item {
     property color seedTextAreaBackground: Qt.darker(darkerDialogBackground, 1.20)
     property color notificationBackground: Qt.lighter(Material.background, 1.5)
 
-    property color colorCredit: "#ff80ff80"
-    property color colorDebit: "#ffff8080"
+    property color colorCredit: "#3ee0a0"
+    property color colorDebit: "#ff6b81"
 
     property color colorInfo: Material.accentColor
     property color colorWarning: 'yellow'
@@ -73,6 +83,12 @@ Item {
     property color colorAddressBilling: "#8cb3f2"
     property color colorAddressSwap: colorAddressBilling
     property color colorAddressAccounting: "#ff9b45"
+
+    // Config.formatSats keeps a trailing decimal point on whole amounts
+    // ("75."), which is meant for column alignment. Drop it for display.
+    function trimAmount(text) {
+        return String(text).replace(/\.$/, '')
+    }
 
     function colorAlpha(baseColor, alpha) {
         return Qt.rgba(baseColor.r, baseColor.g, baseColor.b, alpha)

@@ -1,3 +1,25 @@
+# Krypton Wallet 1.1.0 - New look (December 2026)
+ * Design:
+    - new: Krypton colour theme (cyan / violet on deep navy), matching the app icon
+    - new: balance shown on a full-width gradient card, with fiat value and sync status
+    - new: transaction history as cards, with incoming/outgoing arrows, +/- amounts
+      with unit, and a small badge while a transaction is not yet confirmed
+    - new: large gradient Receive / Send buttons
+    - new: Krypton logo in the toolbar, friendlier empty-wallet screen
+    - new: redesigned About screen showing the Krypton Wallet version
+ * Fixes:
+    - fix: history rows showed "NaN USD": historic rates were forced on, but
+      CoinPaprika has no price history. The 'Historic rates' option is now
+      hidden when the provider cannot supply them
+    - fix: Krypton logo overlapping the "Terms of Use" title on first start
+    - fix: whole amounts displayed with a trailing dot ("75." -> "75")
+    - fix: Receive dialog no longer shows a disabled Lightning button
+    - fix: remaining "Electrum" wording in user-facing messages
+ * Versioning:
+    - the app now carries its own version (KRYPTON_WALLET_VERSION, 1.1.0) instead
+      of the Electrum base version (4.8.0). The Android versionCode is larger than
+      the one of 1.0.x, so the APK installs as an update over 1.0.2.
+
 # Release 4.8.0 - Artisanal Handwritten Code (July 8, 2026)
  * Security fixes and disclosures:
     - (sev-low) SPV verification: fix CVE-2012-2459: reject left-sibling duplicates (#10568)

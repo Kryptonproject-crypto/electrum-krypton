@@ -281,45 +281,64 @@ Item {
             Layout.fillHeight: true
         }
 
-        ButtonContainer {
+        Rectangle {
             id: buttonContainer
             Layout.fillWidth: true
+            Layout.preferredHeight: buttonRow.implicitHeight + 2 * constants.paddingMedium
+            color: constants.brandSurface
 
-            FlatButton {
-                id: receiveButton
-                Layout.fillWidth: true
-                Layout.preferredWidth: 1
-                icon.source: '../../icons/tab_receive.png'
-                text: qsTr('Receive')
-                onClicked: {
-                    var dialog = receiveDetailsDialog.createObject(mainView)
-                    dialog.open()
-                }
-                pressAndHoldIndicator: true
-                onPressAndHold: {
-                    Config.userKnowsPressAndHold = true
-                    Daemon.currentWallet.deleteExpiredRequests()
-                    app.stack.push(Qt.resolvedUrl('ReceiveRequests.qml'))
-                    AppController.haptic()
-                }
+            Rectangle {
+                anchors { left: parent.left; right: parent.right; top: parent.top }
+                height: 1
+                color: constants.brandOutline
             }
-            FlatButton {
-                Layout.fillWidth: true
-                Layout.preferredWidth: 1
-                icon.source: '../../icons/tab_send.png'
-                text: qsTr('Send')
-                enabled: !invoiceParser.busy && !piResolver.busy && !requestDetails.busy
-                onClicked: openSendDialog()
-                pressAndHoldIndicator: true
-                onPressAndHold: {
-                    Config.userKnowsPressAndHold = true
-                    app.stack.push(Qt.resolvedUrl('Invoices.qml'))
-                    AppController.haptic()
+
+            RowLayout {
+                id: buttonRow
+                anchors.fill: parent
+                anchors.margins: constants.paddingMedium
+                anchors.leftMargin: constants.paddingLarge
+                anchors.rightMargin: constants.paddingLarge
+                spacing: constants.paddingMedium
+
+                KryptonActionButton {
+                    id: receiveButton
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    icon.source: '../../icons/tab_receive.png'
+                    text: qsTr('Receive')
+                    gradientStart: constants.brandCyan
+                    gradientEnd: constants.brandBlue
+                    onClicked: {
+                        var dialog = receiveDetailsDialog.createObject(mainView)
+                        dialog.open()
+                    }
+                    onPressAndHold: {
+                        Config.userKnowsPressAndHold = true
+                        Daemon.currentWallet.deleteExpiredRequests()
+                        app.stack.push(Qt.resolvedUrl('ReceiveRequests.qml'))
+                        AppController.haptic()
+                    }
+                }
+                KryptonActionButton {
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    icon.source: '../../icons/tab_send.png'
+                    text: qsTr('Send')
+                    gradientStart: constants.brandBlue
+                    gradientEnd: constants.brandViolet
+                    enabled: !invoiceParser.busy && !piResolver.busy && !requestDetails.busy
+                    onClicked: openSendDialog()
+                    onPressAndHold: {
+                        Config.userKnowsPressAndHold = true
+                        app.stack.push(Qt.resolvedUrl('Invoices.qml'))
+                        AppController.haptic()
+                    }
                 }
             }
         }
     }
-    property color navigationBarBackgroundColor: constants.highlightBackground
+    property color navigationBarBackgroundColor: constants.brandSurface
 
     PIResolver {
         id: piResolver

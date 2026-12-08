@@ -18,26 +18,55 @@ Pane {
             columns: 2
             width: parent.width
 
-            Item {
+            ColumnLayout {
                 Layout.columnSpan: 2
-                Layout.alignment: Qt.AlignHCenter
-                Layout.preferredWidth: parent.width
-                Layout.preferredHeight: parent.width * 3/4 // reduce height, empty space in png
+                Layout.preferredWidth: rootLayout.width
+                Layout.topMargin: constants.paddingXLarge
+                Layout.bottomMargin: constants.paddingXLarge
+                spacing: constants.paddingSmall
 
                 Image {
                     id: electrum_logo
-                    width: parent.width
-                    height: width
-                    source: '../../icons/electrum_presplash.png'
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.preferredWidth: 128
+                    Layout.preferredHeight: 128
+                    source: '../../icons/electrum.png'
+                    sourceSize.width: 256
+                    sourceSize.height: 256
+                }
+                Label {
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.topMargin: constants.paddingMedium
+                    text: 'Krypton Wallet'
+                    font.pixelSize: constants.fontSizeXXLarge
+                    font.bold: true
+                }
+                Label {
+                    Layout.alignment: Qt.AlignHCenter
+                    text: qsTr('Version %1').arg(BUILD.krypton_wallet_version)
+                    color: Material.accentColor
+                    font.pixelSize: constants.fontSizeMedium
+                }
+                Rectangle {
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.topMargin: constants.paddingMedium
+                    Layout.preferredWidth: 64
+                    Layout.preferredHeight: 3
+                    radius: 1.5
+                    gradient: Gradient {
+                        orientation: Gradient.Horizontal
+                        GradientStop { position: 0.0; color: constants.brandCyan }
+                        GradientStop { position: 1.0; color: constants.brandViolet }
+                    }
                 }
             }
 
             Label {
-                text: qsTr('Version')
+                text: qsTr('Based on')
                 Layout.alignment: Qt.AlignRight
             }
             Label {
-                text: BUILD.electrum_version
+                text: 'Electrum ' + BUILD.electrum_version
             }
             Label {
                 text: qsTr('Protocol version')

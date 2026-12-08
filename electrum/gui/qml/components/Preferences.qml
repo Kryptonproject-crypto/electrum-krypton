@@ -58,7 +58,7 @@ Pane {
                                 if (Config.language != currentValue) {
                                     Config.language = currentValue
                                     var dialog = app.messageDialog.createObject(app, {
-                                        text: qsTr('Please restart Electrum to activate the new GUI settings')
+                                        text: qsTr('Please restart Krypton Wallet to activate the new GUI settings')
                                     })
                                     dialog.open()
                                 }
@@ -92,7 +92,7 @@ Pane {
                         }
                         Label {
                             Layout.fillWidth: true
-                            text: qsTr('Add thousands separators to bitcoin amounts')
+                            text: qsTr('Add thousands separators to KYP amounts')
                             wrapMode: Text.Wrap
                         }
                     }
@@ -126,6 +126,8 @@ Pane {
                     RowLayout {
                         Layout.columnSpan: 2
                         Layout.fillWidth: true
+                        // hidden when the rate provider offers no price history (CoinPaprika)
+                        visible: Daemon.fx.historicRatesAvailable
                         spacing: 0
                         Switch {
                             id: historicRates

@@ -26,8 +26,9 @@ ApplicationWindow
     height: 800
 
     Material.theme: Material.Dark
-    Material.primary: Material.Indigo
-    Material.accent: Material.LightBlue
+    Material.primary: appconstants.brandViolet
+    Material.accent: appconstants.brandCyan
+    Material.background: appconstants.brandBackground
     font.pixelSize: constants.fontSizeMedium
 
     property QtObject constants: appconstants
@@ -128,12 +129,17 @@ ApplicationWindow
 
         background: Rectangle {
             implicitHeight: 48
-            color: constants.dialogColor
+            color: constants.brandSurface
 
-            layer.enabled: true
-            layer.effect: ElevationEffect {
-                elevation: 4
-                fullWidth: true
+            // brand accent line under the toolbar
+            Rectangle {
+                anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+                height: 2
+                gradient: Gradient {
+                    orientation: Gradient.Horizontal
+                    GradientStop { position: 0.0; color: constants.brandCyan }
+                    GradientStop { position: 1.0; color: constants.brandViolet }
+                }
             }
         }
 
@@ -173,11 +179,15 @@ ApplicationWindow
                         }
 
                         Image {
-                            Layout.preferredWidth: constants.iconSizeSmall
-                            Layout.preferredHeight: constants.iconSizeSmall
+                            Layout.preferredWidth: constants.iconSizeMedium
+                            Layout.preferredHeight: constants.iconSizeMedium
+                            Layout.rightMargin: constants.paddingXXSmall
                             visible: Daemon.currentWallet &&
                                 (!stack.currentItem || !stack.currentItem.title || stack.currentItem.title == Daemon.currentWallet.name)
-                            source: '../../icons/wallet.png'
+                            source: '../../icons/electrum.png'
+                            sourceSize.width: constants.iconSizeMedium * 2
+                            sourceSize.height: constants.iconSizeMedium * 2
+                            smooth: true
                         }
 
                         Label {
@@ -616,7 +626,7 @@ ApplicationWindow
             stack.pop()
         } else {
             var dialog = app.messageDialog.createObject(app, {
-                title: qsTr('Close Electrum?'),
+                title: qsTr('Close Krypton Wallet?'),
                 yesno: true
             })
             dialog.accepted.connect(function() {

@@ -20,12 +20,13 @@ WizardComponent {
             spacing: constants.paddingLarge
 
             Image {
-                Layout.fillWidth: true
-                fillMode: Image.PreserveAspectFit
-                source: Qt.resolvedUrl('../../../icons/electrum_presplash.png')
-                // reduce spacing a bit
-                Layout.topMargin: -100
-                Layout.bottomMargin: -200
+                Layout.alignment: Qt.AlignHCenter
+                Layout.topMargin: constants.paddingLarge
+                Layout.preferredWidth: 96
+                Layout.preferredHeight: 96
+                source: Qt.resolvedUrl('../../../icons/electrum.png')
+                sourceSize.width: 192
+                sourceSize.height: 192
             }
 
             Label {

@@ -3,145 +3,136 @@ import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Controls.Material
 
+// Krypton balance card: full-width gradient card with the total balance,
+// its fiat value, and the sync/connection status when not ready.
 Item {
     id: root
 
-    implicitWidth: balancePane.implicitWidth
-    implicitHeight: balancePane.implicitHeight
+    implicitWidth: 320
+    implicitHeight: card.implicitHeight
 
     property string formattedConfirmedBalance
     property string formattedTotalBalance
     property string formattedTotalBalanceFiat
-    property string formattedLightningBalance
+
+    readonly property bool _ready: !Daemon.currentWallet.synchronizing && Network.isConnected
 
     function setBalances() {
-        root.formattedConfirmedBalance = Config.formatSats(Daemon.currentWallet.confirmedBalance)
-        root.formattedTotalBalance = Config.formatSats(Daemon.currentWallet.totalBalance)
-        root.formattedLightningBalance = Config.formatSats(Daemon.currentWallet.lightningBalance)
+        root.formattedConfirmedBalance = constants.trimAmount(Config.formatSats(Daemon.currentWallet.confirmedBalance))
+        root.formattedTotalBalance = constants.trimAmount(Config.formatSats(Daemon.currentWallet.totalBalance))
         if (Daemon.fx.enabled) {
             root.formattedTotalBalanceFiat = Daemon.fx.fiatValue(Daemon.currentWallet.totalBalance, false)
         }
     }
 
-    TextHighlightPane {
-        id: balancePane
-        leftPadding: constants.paddingXLarge
-        rightPadding: constants.paddingXLarge
+    Rectangle {
+        id: card
+        width: parent.width
+        implicitHeight: content.implicitHeight + 2 * constants.paddingXLarge
+        radius: constants.cardRadius
+        clip: true
 
-        GridLayout {
-            id: balanceLayout
-            columns: 3
-            opacity: Daemon.currentWallet.synchronizing || !Network.isConnected ? 0 : 1
-
-            Label {
-                font.pixelSize: constants.fontSizeXLarge
-                text: qsTr('Balance') + ':'
-                color: Material.accentColor
-            }
-
-            Label {
-                Layout.alignment: Qt.AlignRight
-                font.pixelSize: constants.fontSizeXLarge
-                font.family: FixedFont
-                text: formattedTotalBalance
-            }
-            Label {
-                font.pixelSize: constants.fontSizeXLarge
-                color: Material.accentColor
-                text: Config.baseUnit
-            }
-
-            Item {
-                visible: Daemon.fx.enabled
-                Layout.preferredWidth: 1
-            }
-            Label {
-                Layout.alignment: Qt.AlignRight
-                visible: Daemon.fx.enabled
-                font.pixelSize: constants.fontSizeLarge
-                font.family: FixedFont
-                color: constants.mutedForeground
-                text: formattedTotalBalanceFiat
-            }
-            Label {
-                visible: Daemon.fx.enabled
-                font.pixelSize: constants.fontSizeLarge
-                color: constants.mutedForeground
-                text: Daemon.fx.fiatCurrency
-            }
-
-            RowLayout {
-                Layout.alignment: Qt.AlignRight
-                visible: Daemon.currentWallet.isLightning
-                Image {
-                    Layout.preferredWidth: constants.iconSizeSmall
-                    Layout.preferredHeight: constants.iconSizeSmall
-                    source: '../../../icons/lightning.png'
-                }
-                Label {
-                    text: qsTr('Lightning') + ':'
-                    font.pixelSize: constants.fontSizeSmall
-                    color: Material.accentColor
-                }
-            }
-            Label {
-                visible: Daemon.currentWallet.isLightning
-                Layout.alignment: Qt.AlignRight
-                text: formattedLightningBalance
-                font.family: FixedFont
-            }
-            Label {
-                visible: Daemon.currentWallet.isLightning
-                font.pixelSize: constants.fontSizeSmall
-                color: Material.accentColor
-                text: Config.baseUnit
-            }
-
-            RowLayout {
-                Layout.alignment: Qt.AlignRight
-                visible: Daemon.currentWallet.isLightning
-                Image {
-                    Layout.preferredWidth: constants.iconSizeSmall
-                    Layout.preferredHeight: constants.iconSizeSmall
-                    source: '../../../icons/bitcoin.png'
-                }
-                Label {
-                    text: qsTr('On-chain') + ':'
-                    font.pixelSize: constants.fontSizeSmall
-                    color: Material.accentColor
-                }
-            }
-            Label {
-                id: formattedConfirmedBalanceLabel
-                visible: Daemon.currentWallet.isLightning
-                Layout.alignment: Qt.AlignRight
-                text: formattedConfirmedBalance
-                font.family: FixedFont
-            }
-            Label {
-                visible: Daemon.currentWallet.isLightning
-                font.pixelSize: constants.fontSizeSmall
-                color: Material.accentColor
-                text: Config.baseUnit
-            }
+        gradient: Gradient {
+            orientation: Gradient.Horizontal
+            GradientStop { position: 0.0; color: '#0d5a8f' }
+            GradientStop { position: 0.55; color: '#2a3fae' }
+            GradientStop { position: 1.0; color: '#5a1fc0' }
         }
 
-    }
+        // soft decorative circles, for depth
+        Rectangle {
+            width: card.height * 1.4; height: width; radius: width / 2
+            x: card.width - width * 0.55; y: -height * 0.45
+            color: '#ffffff'; opacity: 0.07
+        }
+        Rectangle {
+            width: card.height * 0.9; height: width; radius: width / 2
+            x: card.width - width * 0.9; y: card.height - height * 0.35
+            color: '#ffffff'; opacity: 0.05
+        }
 
-    Label {
-        opacity: Daemon.currentWallet.synchronizing && Network.isConnected ? 1 : 0
-        anchors.centerIn: balancePane
-        text: Daemon.currentWallet.synchronizingProgress
-        color: Material.accentColor
-        font.pixelSize: constants.fontSizeLarge
-    }
+        ColumnLayout {
+            id: content
+            anchors {
+                left: parent.left; right: parent.right
+                verticalCenter: parent.verticalCenter
+                leftMargin: constants.paddingXLarge; rightMargin: constants.paddingXLarge
+            }
+            spacing: constants.paddingXXSmall
 
-    Label {
-        opacity: !Network.isConnected ? 1 : 0
-        anchors.centerIn: balancePane
-        text: Network.serverStatus
-        color: Material.accentColor
-        font.pixelSize: constants.fontSizeLarge
+            Label {
+                text: qsTr('Total balance').toUpperCase()
+                font.pixelSize: constants.fontSizeSmall
+                font.letterSpacing: 1.2
+                font.bold: true
+                color: '#ffffff'
+                opacity: 0.75
+            }
+
+            RowLayout {
+                visible: root._ready
+                spacing: constants.paddingSmall
+                Label {
+                    Layout.alignment: Qt.AlignBaseline
+                    Layout.maximumWidth: content.width - unitLabel.width - constants.paddingSmall
+                    text: root.formattedTotalBalance
+                    font.pixelSize: constants.fontSizeXXLarge + 6
+                    font.bold: true
+                    color: '#ffffff'
+                    fontSizeMode: Text.HorizontalFit
+                    minimumPixelSize: constants.fontSizeLarge
+                    elide: Text.ElideRight
+                }
+                Label {
+                    id: unitLabel
+                    Layout.alignment: Qt.AlignBaseline
+                    text: Config.baseUnit
+                    font.pixelSize: constants.fontSizeLarge
+                    font.bold: true
+                    color: '#ffffff'
+                    opacity: 0.85
+                }
+            }
+
+            Label {
+                visible: root._ready && Daemon.fx.enabled && root.formattedTotalBalanceFiat !== ''
+                text: '≈ ' + root.formattedTotalBalanceFiat + ' ' + Daemon.fx.fiatCurrency
+                font.pixelSize: constants.fontSizeMedium
+                color: '#ffffff'
+                opacity: 0.8
+            }
+
+            // shown instead of the balance while syncing or disconnected
+            RowLayout {
+                visible: !root._ready
+                Layout.topMargin: constants.paddingXSmall
+                spacing: constants.paddingSmall
+                BusyIndicator {
+                    visible: Network.isConnected
+                    Layout.preferredWidth: constants.iconSizeMedium
+                    Layout.preferredHeight: constants.iconSizeMedium
+                    Material.accent: '#ffffff'
+                    running: visible
+                }
+                Label {
+                    Layout.fillWidth: true
+                    text: Network.isConnected
+                        ? Daemon.currentWallet.synchronizingProgress
+                        : Network.serverStatus
+                    font.pixelSize: constants.fontSizeLarge
+                    color: '#ffffff'
+                    wrapMode: Text.Wrap
+                }
+            }
+
+            Label {
+                Layout.topMargin: constants.paddingXSmall
+                text: qsTr('Tap for details')
+                font.pixelSize: constants.fontSizeXSmall
+                color: '#ffffff'
+                opacity: 0.55
+            }
+        }
     }
 
     MouseArea {
@@ -177,11 +168,6 @@ Item {
         function onBalanceChanged() {
             setBalances()
         }
-    }
-
-    FontMetrics {
-        id: fontMetrics
-        font: formattedConfirmedBalanceLabel.font
     }
 
     Component.onCompleted: setBalances()
