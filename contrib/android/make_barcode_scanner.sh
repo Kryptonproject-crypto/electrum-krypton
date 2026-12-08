@@ -32,6 +32,17 @@ BUILDDIR="$CACHEDIR/builds"
 
 . "$CONTRIB"/build_tools_util.sh
 
+# Krypton: retry gradle builds, dependency downloads can fail transiently on CI
+gradle_retry() {
+    local attempt
+    for attempt in 1 2 3; do
+        "$@" && return 0
+        info "gradle attempt $attempt failed, retrying in $((attempt * 60))s..."
+        sleep $((attempt * 60))
+    done
+    "$@"
+}
+
 # target architecture passed as argument by`make_apk.sh`
 TARGET_ARCH="$1"
 
@@ -71,7 +82,7 @@ else
     # Set local.properties to use SDK of docker container
     echo "sdk.dir=${ANDROID_SDK_HOME}" > local.properties
     # gradlew will install a specific NDK version required by zxing-cpp
-    ./gradlew :zxingcpp:assembleRelease -Pandroid.injected.build.abi="$TARGET_ARCH"
+    gradle_retry ./gradlew :zxingcpp:assembleRelease -Pandroid.injected.build.abi="$TARGET_ARCH"
 
     # Copy the built AAR to cache directory
     ZXING_AAR_SOURCE="$ZXING_CPP_DIR/wrappers/aar/zxingcpp/build/outputs/aar/zxingcpp-release.aar"
@@ -100,7 +111,7 @@ else
     chmod +x gradlew
 
     echo "sdk.dir=${ANDROID_SDK_HOME}" > local.properties
-    ./gradlew :cameraview:assembleRelease
+    gradle_retry ./gradlew :cameraview:assembleRelease
 
     CAMERA_AAR_SOURCE="$CAMERA_VIEW_DIR/cameraview/build/outputs/aar/cameraview-release.aar"
     CAMERA_AAR_DEST_GENERIC="$CACHEDIR/aars/CameraView.aar"
@@ -127,7 +138,7 @@ else
     chmod +x gradlew
 
     echo "sdk.dir=${ANDROID_SDK_HOME}" > local.properties
-    ./gradlew :barcodescannerview:assembleRelease
+    gradle_retry ./gradlew :barcodescannerview:assembleRelease
 
     BARCODE_AAR_SOURCE="$BARCODE_SCANNER_VIEW_DIR/barcodescannerview/build/outputs/aar/barcodescannerview-release.aar"
     BARCODE_AAR_DEST_GENERIC="$CACHEDIR/aars/BarcodeScannerView.aar"

@@ -111,6 +111,19 @@ jobs:
             .buildozer_qml/android/platform/build-${{ env.APK_ARCH }}/build
           key: android-buildozer-${{ env.APK_ARCH }}-${{ hashFiles('contrib/android/**', '!contrib/android/.cache') }}
 
+      # Gradle dependencies and the prebuilt barcode scanner libraries: avoids
+      # downloading hundreds of Maven artifacts on every run.
+      - name: Cache Gradle and barcode scanner
+        uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
+        with:
+          path: |
+            .buildozer/.gradle/caches/modules-2
+            .buildozer/.gradle/wrapper/dists
+            contrib/android/.cache/aars
+          key: android-gradle-${{ env.APK_ARCH }}-${{ hashFiles('contrib/android/make_barcode_scanner.sh', 'contrib/android/gradle-init-maven-mirror.gradle') }}
+          restore-keys: |
+            android-gradle-${{ env.APK_ARCH }}-
+
       # Android only installs an update if it is signed with the same key as the
       # installed app. Without this secret, every run generates a new random key,
       # and the APK cannot update an existing Krypton Wallet install.

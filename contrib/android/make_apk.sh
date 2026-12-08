@@ -19,6 +19,19 @@ if [ ! -d "$PACKAGES" ]; then
     "$CONTRIB"/make_packages.sh || fail "make_packages failed"
 fi
 
+# Gradle: use a Maven Central mirror (Maven Central rate-limits CI runners with
+# "429 Too Many Requests") and retry downloads on transient network errors.
+GRADLE_HOME_DIR="${GRADLE_USER_HOME:-$HOME/.gradle}"
+mkdir -p "$GRADLE_HOME_DIR/init.d"
+cp "$CONTRIB_ANDROID/gradle-init-maven-mirror.gradle" "$GRADLE_HOME_DIR/init.d/krypton-maven-mirror.gradle"
+touch "$GRADLE_HOME_DIR/gradle.properties"
+for prop in "systemProp.org.gradle.internal.repository.max.retries=8" \
+            "systemProp.org.gradle.internal.repository.initial.backoff=2000" \
+            "systemProp.org.gradle.internal.http.connectionTimeout=120000" \
+            "systemProp.org.gradle.internal.http.socketTimeout=120000"; do
+    grep -qxF "$prop" "$GRADLE_HOME_DIR/gradle.properties" || echo "$prop" >> "$GRADLE_HOME_DIR/gradle.properties"
+done
+
 # update locale
 info "preparing electrum-locale."
 (

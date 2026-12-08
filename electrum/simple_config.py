@@ -213,6 +213,7 @@ class SimpleConfig(Logger):
         # config upgrade - user config
         if self.requires_upgrade():
             self.upgrade()
+        self._drop_retired_servers()
 
         self._check_dependent_keys()
 
@@ -374,6 +375,15 @@ class SimpleConfig(Logger):
 
     def requires_upgrade(self):
         return self.get_config_version() < FINAL_CONFIG_VERSION
+
+    # Krypton: servers that were shipped as defaults and no longer exist.
+    RETIRED_SERVERS = ('potatoes-adler.with.playit.plus',)
+
+    def _drop_retired_servers(self):
+        """Forget a retired default server, so the wallet uses the current one."""
+        server_str = self.user_config.get('server')
+        if server_str and str(server_str).split(':', 1)[0] in self.RETIRED_SERVERS:
+            self._set_key_in_user_config('server', None)
 
     def upgrade(self):
         with self.lock:
@@ -643,7 +653,7 @@ class SimpleConfig(Logger):
     NETWORK_PROXY_ENABLED = ConfigVar('enable_proxy', default=lambda config: config.NETWORK_PROXY not in [None, "none"], type_=bool)
     # Krypton : serveur par defaut, pour que l'application se connecte
     # au premier lancement sans saisie manuelle.
-    NETWORK_SERVER = ConfigVar('server', default='potatoes-adler.with.playit.plus:1080:t', type_=str)
+    NETWORK_SERVER = ConfigVar('server', default='electrum.krypton-explorer.org:50001:t', type_=str)
     NETWORK_NOONION = ConfigVar('noonion', default=False, type_=bool)
     NETWORK_OFFLINE = ConfigVar('offline', default=False, type_=bool)
     NETWORK_SKIPMERKLECHECK = ConfigVar('skipmerklecheck', default=False, type_=bool)

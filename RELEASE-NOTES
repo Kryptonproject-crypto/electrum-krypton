@@ -23,6 +23,16 @@
       seed extension step with a warning box, rounded seed keyboard keys and
       suggestion chips
     - amounts never end with a dangling decimal point ("25. KYP" -> "25 KYP")
+ * Network:
+    - the only server is now electrum.krypton-explorer.org (TCP 50001); the
+      retired potatoes-adler server is removed, and forgotten automatically
+      on existing installs (saved server and recent servers list)
+    - block header checkpoints extended from block 395,135 to block 528,191
+      (262 checkpoints, from the Krypton explorer): much faster first sync
+ * Build:
+    - Gradle downloads go through Google's Maven Central mirror, with retries:
+      fixes "429 Too Many Requests" from repo.maven.apache.org on CI
+    - Gradle dependencies and barcode scanner libraries are cached between runs
 
 # Krypton Wallet 1.1.0 - New look (December 2026)
  * Design: the whole app now follows the Krypton identity (whitepaper / website)
