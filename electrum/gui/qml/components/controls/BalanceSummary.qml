@@ -34,9 +34,11 @@ Item {
 
         gradient: Gradient {
             orientation: Gradient.Horizontal
-            GradientStop { position: 0.0; color: '#0d5a8f' }
-            GradientStop { position: 0.55; color: '#2a3fae' }
-            GradientStop { position: 1.0; color: '#5a1fc0' }
+            // Krypton gradient (cyan -> blue -> violet), slightly deepened
+            // so white text stays readable
+            GradientStop { position: 0.0; color: '#0a7fd6' }
+            GradientStop { position: 0.5; color: '#2c55ee' }
+            GradientStop { position: 1.0; color: '#5410e0' }
         }
 
         // soft decorative circles, for depth

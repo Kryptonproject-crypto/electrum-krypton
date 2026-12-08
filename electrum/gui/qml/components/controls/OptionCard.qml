@@ -11,6 +11,8 @@ AbstractButton {
 
     property string description
     property string iconSource
+    // square checkbox indicator instead of a radio dot (independent toggles)
+    property bool checkStyle: false
 
     checkable: true
     Layout.fillWidth: true
@@ -66,12 +68,12 @@ AbstractButton {
                 }
             }
 
-            // radio indicator
+            // radio / checkbox indicator
             Rectangle {
                 Layout.preferredWidth: 20
                 Layout.preferredHeight: 20
-                radius: 10
-                color: 'transparent'
+                radius: control.checkStyle ? 4 : 10
+                color: control.checkStyle && control.checked ? constants.brandCyan : 'transparent'
                 border.width: 2
                 border.color: control.checked ? constants.brandCyan : constants.mutedForeground
                 Rectangle {
@@ -80,7 +82,15 @@ AbstractButton {
                     height: 10
                     radius: 5
                     color: constants.brandCyan
-                    visible: control.checked
+                    visible: control.checked && !control.checkStyle
+                }
+                Label {
+                    anchors.centerIn: parent
+                    visible: control.checked && control.checkStyle
+                    text: '✓'
+                    font.bold: true
+                    font.pixelSize: 14
+                    color: constants.brandBackground
                 }
             }
         }

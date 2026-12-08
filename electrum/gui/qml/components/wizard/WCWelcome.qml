@@ -16,41 +16,40 @@ WizardComponent {
 
     ColumnLayout {
         width: parent.width
+        spacing: constants.paddingMedium
 
         Label {
-            Layout.alignment: Qt.AlignHCenter
-            Layout.preferredWidth: parent.width
-            text: qsTr("Optional settings to customize your network connection") + ":"
+            Layout.fillWidth: true
+            Layout.bottomMargin: constants.paddingSmall
+            text: qsTr('Optional settings to customize your network connection')
             wrapMode: Text.WordWrap
-            horizontalAlignment: Text.AlignHLeft
             font.pixelSize: constants.fontSizeLarge
+            font.bold: true
         }
 
-        ColumnLayout {
-            Layout.alignment: Qt.AlignHCenter
-            Layout.topMargin: 2*constants.paddingXLarge; Layout.bottomMargin: 2*constants.paddingXLarge
-
-            CheckBox {
-                id: config_proxy
-                text: qsTr('Configure Proxy')
-                checked: false
-                onCheckedChanged: checkIsLast()
-            }
-            CheckBox {
-                id: config_server
-                text: qsTr('Select Server')
-                checked: false
-                onCheckedChanged: checkIsLast()
-            }
+        OptionCard {
+            id: config_proxy
+            checkStyle: true
+            text: qsTr('Configure proxy')
+            description: qsTr('Connect through Tor or another SOCKS proxy.')
+            checked: false
+            onCheckedChanged: checkIsLast()
+        }
+        OptionCard {
+            id: config_server
+            checkStyle: true
+            text: qsTr('Select server')
+            description: qsTr('Choose which Krypton server your wallet connects to.')
+            checked: false
+            onCheckedChanged: checkIsLast()
         }
 
-        Label {
-            Layout.alignment: Qt.AlignHCenter
-            Layout.preferredWidth: parent.width
+        InfoTextArea {
+            Layout.fillWidth: true
+            Layout.topMargin: constants.paddingMedium
+            compact: true
+            iconStyle: InfoTextArea.IconStyle.Info
             text: qsTr("If you are unsure what this is, leave them unchecked and Krypton Wallet will automatically select servers.")
-            wrapMode: Text.WordWrap
-            horizontalAlignment: Text.AlignHLeft
-            font.pixelSize: constants.fontSizeMedium
         }
     }
 }

@@ -282,6 +282,7 @@ ElDialog {
                 text: (Daemon.currentWallet.isWatchOnly || !Daemon.currentWallet.canSignWithoutCosigner)
                         ? qsTr('Finalize...')
                         : qsTr('Pay...')
+                primary: true
                 icon.source: '../../icons/confirmed.png'
                 enabled: finalizer.valid
                 onClicked: doAccept()

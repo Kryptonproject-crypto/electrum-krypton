@@ -45,7 +45,7 @@ Item {
         var scanner = app.scanDialog.createObject(mainView, {
             hint: Daemon.currentWallet.isLightning
                 ? qsTr('Scan an Invoice, an Address, an LNURL, a PSBT or a Channel Backup')
-                : qsTr('Scan an Invoice, an Address, an LNURL or a PSBT')
+                : qsTr('Scan a KYP address, a payment request or a PSBT')
         })
         scanner.onFoundText.connect(function(data) {
             data = data.trim()

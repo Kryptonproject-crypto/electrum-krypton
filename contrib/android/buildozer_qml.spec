@@ -84,6 +84,9 @@ requirements =
 # (str) Presplash of the application
 presplash.filename = %(source.dir)s/electrum/gui/icons/electrum_presplash.png
 
+# (str) Presplash background color: Krypton navy
+android.presplash_color = #070B19
+
 # (str) Icon of the application
 icon.filename = %(source.dir)s/electrum/gui/icons/android_electrum_icon_legacy.png
 icon.adaptive_foreground.filename = %(source.dir)s/electrum/gui/icons/android_electrum_icon_foreground.png

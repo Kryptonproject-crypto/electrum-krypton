@@ -1,24 +1,39 @@
 # Krypton Wallet 1.1.0 - New look (December 2026)
- * Design:
-    - new: Krypton colour theme (cyan / violet on deep navy), matching the app icon
-    - new: balance shown on a full-width gradient card, with fiat value and sync status
-    - new: transaction history as cards, with incoming/outgoing arrows, +/- amounts
-      with unit, and a small badge while a transaction is not yet confirmed
-    - new: large gradient Receive / Send buttons
-    - new: Krypton logo in the toolbar, friendlier empty-wallet screen
-    - new: redesigned About screen showing the Krypton Wallet version
+ * Design: the whole app now follows the Krypton identity (whitepaper / website)
+    - Krypton palette: cyan #00b4ff, blue #2c64ff, violet #5a0aff on deep navy,
+      navy-to-violet window background, official round K logo everywhere
+      (toolbar, menus, wizard, About, QR codes, splash screen)
+    - section titles with the cyan accent bar, cards with thin outline, tinted
+      info / warning boxes and tags, dialogs with a gradient title rule
+    - main screen: gradient balance card, history as cards with in/out arrows,
+      signed amounts and a confirmation badge, gradient Receive / Send buttons,
+      flat connection status dot
+    - balance details: key-figure card and composition bar (replaces pie chart)
+    - transaction details: summary card with direction, amount, fiat and status
+    - receive: rounded QR card, the KYP address shown (tap to copy)
+    - wallets, payment requests and invoices lists as cards, with empty states
+    - first start: welcome screen, option cards with explanations, seed phrase
+      shown as a numbered word grid, unlock dialog shows the wallet name
+    - new splash screen on Krypton navy instead of a white square
  * Fixes:
-    - fix: history rows showed "NaN USD": historic rates were forced on, but
-      CoinPaprika has no price history. The 'Historic rates' option is now
-      hidden when the provider cannot supply them
-    - fix: Krypton logo overlapping the "Terms of Use" title on first start
-    - fix: whole amounts displayed with a trailing dot ("75." -> "75")
-    - fix: Receive dialog no longer shows a disabled Lightning button
-    - fix: remaining "Electrum" wording in user-facing messages
- * Versioning:
-    - the app now carries its own version (KRYPTON_WALLET_VERSION, 1.1.0) instead
-      of the Electrum base version (4.8.0). The Android versionCode is larger than
-      the one of 1.0.x, so the APK installs as an update over 1.0.2.
+    - history rows showed "NaN USD": historic rates were forced on, but
+      CoinPaprika has no price history. 'Historic rates' is now hidden when
+      the provider cannot supply them
+    - Preferences: several switches (debug logs, screenshot protection, QR
+      brightness, label sync, Nostr cosigner) were never initialised, because
+      a leftover Lightning setting aborted the page setup
+    - new wallet: hide the two-factor option (TrustedCoin is Bitcoin-only)
+    - Receive: no more disabled Lightning button
+    - whole amounts no longer shown with a trailing dot ("75." -> "75")
+    - Krypton logo overlapping the "Terms of Use" title
+    - remaining "Electrum" / "Bitcoin" / "LNURL" wording in user-facing text
+ * Build:
+    - the app has its own version (KRYPTON_WALLET_VERSION, 1.1.0) instead of the
+      Electrum base version (4.8.0); the Android versionCode is larger than 1.0.x
+    - CI signs the APK with a persistent key (secret ANDROID_KEYSTORE_B64), so
+      later versions install as updates. 1.1.0 itself cannot update 1.0.x,
+      which were signed with random keys: uninstall first, after saving the seed
+    - Android build retries SDK / NDK downloads on network errors
 
 # Release 4.8.0 - Artisanal Handwritten Code (July 8, 2026)
  * Security fixes and disclosures:

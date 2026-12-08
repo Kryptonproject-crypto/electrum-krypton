@@ -17,7 +17,7 @@ ElDialog {
     signal doPay
     signal invoiceAmountChanged
 
-    title: invoice.invoiceType == Invoice.OnchainInvoice ? qsTr('On-chain Invoice') : qsTr('Lightning Invoice')
+    title: invoice.invoiceType == Invoice.OnchainInvoice ? qsTr('Send KYP') : qsTr('Lightning Invoice')
     iconSource: Qt.resolvedUrl('../../icons/tab_send.png')
 
     padding: 0
@@ -487,6 +487,7 @@ ElDialog {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 text: qsTr('Pay...')
+                primary: true
                 icon.source: '../../icons/confirmed.png'
                 enabled: invoice.invoiceType != Invoice.Invalid && invoice.canPay
                 onClicked: {

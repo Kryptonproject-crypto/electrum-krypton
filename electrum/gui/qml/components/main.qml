@@ -345,7 +345,7 @@ ApplicationWindow
         anchors.fill: parent
 
         z: 1000
-        color: 'black'
+        color: appconstants.brandBackground
 
         Behavior on opacity {
             enabled: AppController ? AppController.isAndroid() : false
