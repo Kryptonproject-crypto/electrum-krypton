@@ -44,7 +44,7 @@ ENV ANDROID_NDK_DL_URL="https://dl.google.com/android/repository/${ANDROID_NDK_A
 # below disabled in favor of CI build download
 
 # download and install Android NDK
-RUN curl --location --progress-bar \
+RUN curl --location --progress-bar --http1.1 --retry 5 --retry-delay 10 --retry-all-errors \
         "${ANDROID_NDK_DL_URL}" \
         --output "${ANDROID_NDK_ARCHIVE}" \
     && echo "${ANDROID_NDK_HASH} ${ANDROID_NDK_ARCHIVE}" | sha256sum -c - \
@@ -64,7 +64,7 @@ ENV ANDROID_SDK_TOOLS_DL_URL="https://dl.google.com/android/repository/${ANDROID
 ENV ANDROID_SDK_MANAGER="${ANDROID_SDK_HOME}/cmdline-tools/bin/sdkmanager --sdk_root=${ANDROID_SDK_HOME}"
 
 # download and install Android SDK
-RUN curl --location --progress-bar \
+RUN curl --location --progress-bar --http1.1 --retry 5 --retry-delay 10 --retry-all-errors \
         "${ANDROID_SDK_TOOLS_DL_URL}" \
         --output "${ANDROID_SDK_TOOLS_ARCHIVE}" \
     && echo "${ANDROID_SDK_HASH} ${ANDROID_SDK_TOOLS_ARCHIVE}" | sha256sum -c - \
@@ -103,11 +103,11 @@ RUN apt -y update -qq \
         libpcsclite1 \
     && apt -y autoremove \
     && cd /opt \
-    && curl --location --progress-bar "${JAVA_JRE_DL_URL}" --output "${JAVA_JRE_ARCHIVE}" \
+    && curl --location --progress-bar --http1.1 --retry 5 --retry-delay 10 --retry-all-errors "${JAVA_JRE_DL_URL}" --output "${JAVA_JRE_ARCHIVE}" \
     && echo "${JAVA_JRE_HASH} ${JAVA_JRE_ARCHIVE}" | sha256sum -c - \
     && dpkg -i "${JAVA_JRE_ARCHIVE}" \
     && rm "${JAVA_JRE_ARCHIVE}" \
-    && curl --location --progress-bar "${JAVA_JDK_DL_URL}" --output "${JAVA_JDK_ARCHIVE}" \
+    && curl --location --progress-bar --http1.1 --retry 5 --retry-delay 10 --retry-all-errors "${JAVA_JDK_DL_URL}" --output "${JAVA_JDK_ARCHIVE}" \
     && echo "${JAVA_JDK_HASH} ${JAVA_JDK_ARCHIVE}" | sha256sum -c - \
     && dpkg -i "${JAVA_JDK_ARCHIVE}" \
     && rm "${JAVA_JDK_ARCHIVE}"
@@ -133,7 +133,7 @@ ENV APACHE_ANT_DL_URL="https://archive.apache.org/dist/ant/binaries/${APACHE_ANT
 ENV APACHE_ANT_HOME="${ANDROID_HOME}/apache-ant"
 ENV APACHE_ANT_HOME_V="${APACHE_ANT_HOME}-${APACHE_ANT_VERSION}"
 
-RUN curl --location --progress-bar \
+RUN curl --location --progress-bar --http1.1 --retry 5 --retry-delay 10 --retry-all-errors \
         "${APACHE_ANT_DL_URL}" \
         --output "${APACHE_ANT_ARCHIVE}" \
     && echo "${APACHE_ANT_HASH} ${APACHE_ANT_ARCHIVE}" | sha256sum -c - \
