@@ -518,6 +518,18 @@ def main():
 def handle_cmd(*, cmdname: str, config: 'SimpleConfig', config_options: dict):
     if cmdname == 'gui':
         configure_logging(config)
+        if is_android:
+            # Only this app can use its private data dir, and Android runs it as a single
+            # process: a lockfile found now was left behind by a process that was killed.
+            # Pinging it could hang until timeout (a frozen cached process can accept the
+            # connection without answering), which kept the app stuck on its splash screen.
+            lockfile = daemon.get_lockfile(config)
+            if os.path.exists(lockfile):
+                _logger.info("removing stale daemon lockfile left by a previous process")
+                try:
+                    daemon.remove_lockfile(lockfile)
+                except OSError as e:
+                    _logger.warning(f"could not remove stale lockfile: {e!r}")
         fd = daemon.get_file_descriptor(config)
         if fd is not None:
             # When running in GUI mode, only start a limited minimal RPC server, to limit attack surface.

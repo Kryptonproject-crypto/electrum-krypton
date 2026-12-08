@@ -36,6 +36,9 @@ msgstr "快速、轻量、公平的工作量证明区块链。"
 msgid "A fork of Electrum, adapted for the Krypton network. Not affiliated with Electrum Technologies GmbH."
 msgstr "Electrum 的分支，专为 Krypton 网络改编。与 Electrum Technologies GmbH 无关。"
 
+msgid "About"
+msgstr "关于"
+
 msgid "About Krypton Wallet"
 msgstr "关于 Krypton Wallet"
 
@@ -165,6 +168,9 @@ msgstr "CPFP - 子交易为父交易付费"
 msgid "CPFP fee bump transaction created."
 msgstr "已创建 CPFP 加速交易。"
 
+msgid "Camera access was denied. You can still paste from the clipboard."
+msgstr "相机权限被拒绝。您仍可从剪贴板粘贴。"
+
 msgid "Can receive: %1"
 msgstr "可接收：%1"
 
@@ -249,6 +255,9 @@ msgstr "选择参与人数，以及动用钱包资金所需的签名数。"
 msgid "Choose which Krypton server your wallet connects to."
 msgstr "选择钱包连接的 Krypton 服务器。"
 
+msgid "Clipboard contents too large."
+msgstr "剪贴板内容过大。"
+
 msgid "Close Channel"
 msgstr "关闭通道"
 
@@ -314,6 +323,9 @@ msgstr "连接模式"
 
 msgid "Connections to nostr are only made when required, and ephemerally."
 msgstr "仅在需要时临时连接 Nostr。"
+
+msgid "Continue"
+msgstr "继续"
 
 msgid "Copied!"
 msgstr "已复制！"
@@ -441,6 +453,9 @@ msgstr "设置密码以保护钱包访问"
 msgid "Enter an (optional) message for the receiver"
 msgstr "为收款方输入留言（可选）"
 
+msgid "Enter an address"
+msgstr "输入地址"
+
 msgid "Enter password"
 msgstr "输入密码"
 
@@ -561,6 +576,9 @@ msgstr "这是您的主公钥，请分享给您的共同签名人"
 msgid "Historic rates"
 msgstr "历史汇率"
 
+msgid "How do you want to enter the recipient?"
+msgstr "您想如何输入收款方？"
+
 msgid "How do you want to set up this wallet?"
 msgstr "您想如何设置此钱包？"
 
@@ -593,6 +611,9 @@ msgstr "导入更多密钥"
 
 msgid "Import addresses or private keys"
 msgstr "导入地址或私钥"
+
+msgid "Import funds from a private key"
+msgstr "从私钥导入资金"
 
 msgid "Imported addresses"
 msgstr "导入的地址"
@@ -645,6 +666,12 @@ msgstr "可导入到使用相同助记词的其他钱包。"
 msgid "KYP address"
 msgstr "KYP 地址"
 
+msgid "KYP address or payment request"
+msgstr "KYP 地址或付款请求"
+
+msgid "Keys, seed and wallet info"
+msgstr "密钥、助记词和钱包信息"
+
 msgid "Krypton Wallet connects to a single server in order to receive your transaction history. This server will learn your wallet addresses."
 msgstr "Krypton Wallet 通过单个服务器获取您的交易历史，该服务器会知道您的钱包地址。"
 
@@ -662,6 +689,9 @@ msgstr "LNURL 付款请求"
 
 msgid "LNURL Withdraw request"
 msgstr "LNURL 提现请求"
+
+msgid "Language, units and security"
+msgstr "语言、单位与安全"
 
 msgid "Last month"
 msgstr "上个月"
@@ -867,6 +897,9 @@ msgstr "打开闪电通道？"
 msgid "Open Wallet"
 msgstr "打开钱包"
 
+msgid "Open, create or switch wallets"
+msgstr "打开、创建或切换钱包"
+
 msgid "Opening Channel..."
 msgstr "正在打开通道..."
 
@@ -902,6 +935,9 @@ msgstr "两次输入的密码不一致"
 
 msgid "Paste"
 msgstr "粘贴"
+
+msgid "Paste from clipboard"
+msgstr "从剪贴板粘贴"
 
 msgid "Paste or scan node uri/pubkey"
 msgstr "粘贴或扫描节点 URI/公钥"
@@ -972,6 +1008,9 @@ msgstr "防止截屏泄露敏感信息"
 msgid "Protect your wallet"
 msgstr "保护您的钱包"
 
+msgid "Prove you own an address"
+msgstr "证明您拥有某个地址"
+
 msgid "Provider"
 msgstr "提供方"
 
@@ -1013,6 +1052,9 @@ msgstr "已收到"
 
 msgid "Receiving this payment will purchase a Lightning channel from your service provider."
 msgstr "接收此付款将从服务商处购买一条闪电通道。"
+
+msgid "Recipient"
+msgstr "收款方"
 
 msgid "Recipient Pubkey"
 msgstr "收款方公钥"
@@ -1074,8 +1116,14 @@ msgstr "保存通道备份并强制关闭"
 msgid "Saved Invoices"
 msgstr "已保存的发票"
 
+msgid "Saved invoices"
+msgstr "已保存的账单"
+
 msgid "Scan a KYP address, a payment request or a PSBT"
 msgstr "扫描 KYP 地址、付款请求或 PSBT"
+
+msgid "Scan a QR code"
+msgstr "扫描二维码"
 
 msgid "Scan a QR code."
 msgstr "扫描二维码。"
@@ -1139,6 +1187,9 @@ msgstr "服务器高度："
 
 msgid "Server Settings"
 msgstr "服务器设置"
+
+msgid "Server and synchronization"
+msgstr "服务器与同步"
 
 msgid "Server fee"
 msgstr "服务器手续费"
@@ -1259,6 +1310,9 @@ msgstr "使用条款"
 
 msgid "The channel you created is not recoverable from seed."
 msgstr "您创建的通道无法通过助记词恢复。"
+
+msgid "The clipboard is empty"
+msgstr "剪贴板为空"
 
 msgid "The maximum withdrawable amount (%1) is larger than what your channels can receive (%2)."
 msgstr "最大可提现金额（%1）超过了您的通道可接收的金额（%2）。"
@@ -1431,6 +1485,9 @@ msgstr "Trustedcoin"
 msgid "Tx Output"
 msgstr "交易输出"
 
+msgid "Type or paste a KYP address manually"
+msgstr "手动输入或粘贴 KYP 地址"
+
 msgid "Unavailable"
 msgstr "不可用"
 
@@ -1455,6 +1512,9 @@ msgstr "未支付"
 msgid "Unsupported wallet type"
 msgstr "不支持的钱包类型"
 
+msgid "Use the camera to scan an address or a payment request"
+msgstr "使用相机扫描地址或付款请求"
+
 msgid "Use the password of any existing wallet."
 msgstr "请使用任一现有钱包的密码。"
 
@@ -1472,6 +1532,9 @@ msgstr "验证消息"
 
 msgid "Version %1"
 msgstr "版本 %1"
+
+msgid "Version and project links"
+msgstr "版本与项目链接"
 
 msgid "Very Strong"
 msgstr "非常强"
@@ -1496,6 +1559,9 @@ msgstr "钱包详情"
 
 msgid "Wallet unlock required"
 msgstr "需要解锁钱包"
+
+msgid "Warning:"
+msgstr "警告："
 
 msgid "Warning: Some data (prev txs / \"full utxos\") was left out of the QR code as it would not fit."
 msgstr "警告：部分数据（前序交易 / “完整 UTXO”）因容量不足未包含在二维码中。"
@@ -1574,6 +1640,9 @@ msgstr "您应至少持有 %1 的链上资金，才能转出通道输出。"
 
 msgid "You still need to sign and broadcast this transaction."
 msgstr "您仍需签名并广播此交易。"
+
+msgid "Your addresses and coins"
+msgstr "您的地址和币"
 
 msgid "Your channels cannot be recovered from seed, because they were created with an old version of Electrum."
 msgstr "您的通道是用旧版本创建的，无法通过助记词恢复。"

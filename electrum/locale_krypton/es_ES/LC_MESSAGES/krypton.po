@@ -36,6 +36,9 @@ msgstr "Una blockchain Proof-of-Work rápida, ligera y justa."
 msgid "A fork of Electrum, adapted for the Krypton network. Not affiliated with Electrum Technologies GmbH."
 msgstr "Un fork de Electrum, adaptado a la red Krypton. No afiliado a Electrum Technologies GmbH."
 
+msgid "About"
+msgstr "Acerca de"
+
 msgid "About Krypton Wallet"
 msgstr "Acerca de Krypton Wallet"
 
@@ -165,6 +168,9 @@ msgstr "CPFP - el hijo paga por el padre"
 msgid "CPFP fee bump transaction created."
 msgstr "Transacción CPFP de aumento de comisión creada."
 
+msgid "Camera access was denied. You can still paste from the clipboard."
+msgstr "Se denegó el acceso a la cámara. Aún puedes pegar desde el portapapeles."
+
 msgid "Can receive: %1"
 msgstr "Puede recibir: %1"
 
@@ -249,6 +255,9 @@ msgstr "Elige el número de participantes y de firmas necesarias para desbloquea
 msgid "Choose which Krypton server your wallet connects to."
 msgstr "Elige a qué servidor Krypton se conecta tu monedero."
 
+msgid "Clipboard contents too large."
+msgstr "El contenido del portapapeles es demasiado grande."
+
 msgid "Close Channel"
 msgstr "Cerrar canal"
 
@@ -314,6 +323,9 @@ msgstr "Modo de conexión"
 
 msgid "Connections to nostr are only made when required, and ephemerally."
 msgstr "Las conexiones a Nostr solo se hacen cuando es necesario y de forma efímera."
+
+msgid "Continue"
+msgstr "Continuar"
 
 msgid "Copied!"
 msgstr "¡Copiado!"
@@ -441,6 +453,9 @@ msgstr "Introduce una contraseña para proteger el acceso a tu monedero"
 msgid "Enter an (optional) message for the receiver"
 msgstr "Escribe un mensaje (opcional) para el destinatario"
 
+msgid "Enter an address"
+msgstr "Introducir una dirección"
+
 msgid "Enter password"
 msgstr "Introduce la contraseña"
 
@@ -561,6 +576,9 @@ msgstr "Esta es tu clave pública maestra. Compártela con tus cofirmantes"
 msgid "Historic rates"
 msgstr "Tipos históricos"
 
+msgid "How do you want to enter the recipient?"
+msgstr "¿Cómo quieres indicar el destinatario?"
+
 msgid "How do you want to set up this wallet?"
 msgstr "¿Cómo quieres configurar este monedero?"
 
@@ -593,6 +611,9 @@ msgstr "Importar más claves"
 
 msgid "Import addresses or private keys"
 msgstr "Importar direcciones o claves privadas"
+
+msgid "Import funds from a private key"
+msgstr "Importar fondos desde una clave privada"
 
 msgid "Imported addresses"
 msgstr "Direcciones importadas"
@@ -645,6 +666,12 @@ msgstr "Puede importarse en otro monedero con la misma semilla."
 msgid "KYP address"
 msgstr "Dirección KYP"
 
+msgid "KYP address or payment request"
+msgstr "Dirección KYP o solicitud de pago"
+
+msgid "Keys, seed and wallet info"
+msgstr "Claves, semilla e información"
+
 msgid "Krypton Wallet connects to a single server in order to receive your transaction history. This server will learn your wallet addresses."
 msgstr "Krypton Wallet se conecta a un único servidor para recibir el historial de tus transacciones. Ese servidor conocerá las direcciones de tu monedero."
 
@@ -662,6 +689,9 @@ msgstr "Solicitud de pago LNURL"
 
 msgid "LNURL Withdraw request"
 msgstr "Solicitud de retiro LNURL"
+
+msgid "Language, units and security"
+msgstr "Idioma, unidades y seguridad"
 
 msgid "Last month"
 msgstr "El mes pasado"
@@ -867,6 +897,9 @@ msgstr "¿Abrir un canal Lightning?"
 msgid "Open Wallet"
 msgstr "Abrir monedero"
 
+msgid "Open, create or switch wallets"
+msgstr "Abrir, crear o cambiar de monedero"
+
 msgid "Opening Channel..."
 msgstr "Abriendo canal..."
 
@@ -902,6 +935,9 @@ msgstr "Las contraseñas no coinciden"
 
 msgid "Paste"
 msgstr "Pegar"
+
+msgid "Paste from clipboard"
+msgstr "Pegar desde el portapapeles"
 
 msgid "Paste or scan node uri/pubkey"
 msgstr "Pega o escanea la URI/clave pública del nodo"
@@ -972,6 +1008,9 @@ msgstr "Proteger los secretos de las capturas de pantalla"
 msgid "Protect your wallet"
 msgstr "Protege tu monedero"
 
+msgid "Prove you own an address"
+msgstr "Demuestra que una dirección es tuya"
+
 msgid "Provider"
 msgstr "Proveedor"
 
@@ -1013,6 +1052,9 @@ msgstr "Recibido"
 
 msgid "Receiving this payment will purchase a Lightning channel from your service provider."
 msgstr "Recibir este pago comprará un canal Lightning a tu proveedor."
+
+msgid "Recipient"
+msgstr "Destinatario"
 
 msgid "Recipient Pubkey"
 msgstr "Clave pública del destinatario"
@@ -1074,8 +1116,14 @@ msgstr "Guardar copia y forzar cierre"
 msgid "Saved Invoices"
 msgstr "Facturas guardadas"
 
+msgid "Saved invoices"
+msgstr "Facturas guardadas"
+
 msgid "Scan a KYP address, a payment request or a PSBT"
 msgstr "Escanea una dirección KYP, una solicitud de pago o un PSBT"
+
+msgid "Scan a QR code"
+msgstr "Escanear un código QR"
 
 msgid "Scan a QR code."
 msgstr "Escanea un código QR."
@@ -1139,6 +1187,9 @@ msgstr "Altura del servidor:"
 
 msgid "Server Settings"
 msgstr "Ajustes del servidor"
+
+msgid "Server and synchronization"
+msgstr "Servidor y sincronización"
 
 msgid "Server fee"
 msgstr "Comisión del servidor"
@@ -1259,6 +1310,9 @@ msgstr "Condiciones de uso"
 
 msgid "The channel you created is not recoverable from seed."
 msgstr "El canal que creaste no se puede recuperar desde la semilla."
+
+msgid "The clipboard is empty"
+msgstr "El portapapeles está vacío"
 
 msgid "The maximum withdrawable amount (%1) is larger than what your channels can receive (%2)."
 msgstr "El importe máximo retirable (%1) supera lo que tus canales pueden recibir (%2)."
@@ -1431,6 +1485,9 @@ msgstr "Trustedcoin"
 msgid "Tx Output"
 msgstr "Salida de la transacción"
 
+msgid "Type or paste a KYP address manually"
+msgstr "Escribe o pega una dirección KYP manualmente"
+
 msgid "Unavailable"
 msgstr "No disponible"
 
@@ -1455,6 +1512,9 @@ msgstr "Sin pagar"
 msgid "Unsupported wallet type"
 msgstr "Tipo de monedero no compatible"
 
+msgid "Use the camera to scan an address or a payment request"
+msgstr "Usa la cámara para escanear una dirección o una solicitud de pago"
+
 msgid "Use the password of any existing wallet."
 msgstr "Usa la contraseña de cualquier monedero existente."
 
@@ -1472,6 +1532,9 @@ msgstr "Verificar mensaje"
 
 msgid "Version %1"
 msgstr "Versión %1"
+
+msgid "Version and project links"
+msgstr "Versión y enlaces del proyecto"
 
 msgid "Very Strong"
 msgstr "Muy fuerte"
@@ -1496,6 +1559,9 @@ msgstr "Detalles del monedero"
 
 msgid "Wallet unlock required"
 msgstr "Es necesario desbloquear el monedero"
+
+msgid "Warning:"
+msgstr "Advertencia:"
 
 msgid "Warning: Some data (prev txs / \"full utxos\") was left out of the QR code as it would not fit."
 msgstr "Aviso: algunos datos (transacciones previas / «UTXO completos») no caben en el código QR y se omitieron."
@@ -1574,6 +1640,9 @@ msgstr "Deberías tener al menos %1 on-chain para poder barrer las salidas de ca
 
 msgid "You still need to sign and broadcast this transaction."
 msgstr "Aún debes firmar y emitir esta transacción."
+
+msgid "Your addresses and coins"
+msgstr "Tus direcciones y monedas"
 
 msgid "Your channels cannot be recovered from seed, because they were created with an old version of Electrum."
 msgstr "Tus canales no se pueden recuperar desde la semilla porque se crearon con una versión antigua."

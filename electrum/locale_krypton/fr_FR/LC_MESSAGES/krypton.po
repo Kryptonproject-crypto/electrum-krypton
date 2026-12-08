@@ -36,6 +36,9 @@ msgstr "Une blockchain Proof-of-Work rapide, légère et équitable."
 msgid "A fork of Electrum, adapted for the Krypton network. Not affiliated with Electrum Technologies GmbH."
 msgstr "Un fork d'Electrum, adapté au réseau Krypton. Non affilié à Electrum Technologies GmbH."
 
+msgid "About"
+msgstr "À propos"
+
 msgid "About Krypton Wallet"
 msgstr "À propos de Krypton Wallet"
 
@@ -165,6 +168,9 @@ msgstr "CPFP - l'enfant paie pour le parent"
 msgid "CPFP fee bump transaction created."
 msgstr "Transaction CPFP d'augmentation des frais créée."
 
+msgid "Camera access was denied. You can still paste from the clipboard."
+msgstr "L'accès à la caméra a été refusé. Vous pouvez toujours coller depuis le presse-papiers."
+
 msgid "Can receive: %1"
 msgstr "Peut recevoir : %1"
 
@@ -249,6 +255,9 @@ msgstr "Choisissez le nombre de participants et le nombre de signatures nécessa
 msgid "Choose which Krypton server your wallet connects to."
 msgstr "Choisissez le serveur Krypton auquel votre portefeuille se connecte."
 
+msgid "Clipboard contents too large."
+msgstr "Le contenu du presse-papiers est trop volumineux."
+
 msgid "Close Channel"
 msgstr "Fermer le canal"
 
@@ -314,6 +323,9 @@ msgstr "Mode de connexion"
 
 msgid "Connections to nostr are only made when required, and ephemerally."
 msgstr "Les connexions à Nostr ne sont établies qu'au besoin, et de façon éphémère."
+
+msgid "Continue"
+msgstr "Continuer"
 
 msgid "Copied!"
 msgstr "Copié !"
@@ -441,6 +453,9 @@ msgstr "Choisissez un mot de passe pour sécuriser l'accès à votre portefeuill
 msgid "Enter an (optional) message for the receiver"
 msgstr "Saisissez un message (facultatif) pour le destinataire"
 
+msgid "Enter an address"
+msgstr "Saisir une adresse"
+
 msgid "Enter password"
 msgstr "Saisissez le mot de passe"
 
@@ -561,6 +576,9 @@ msgstr "Voici votre clé publique maîtresse. Partagez-la avec vos cosignataires
 msgid "Historic rates"
 msgstr "Taux historiques"
 
+msgid "How do you want to enter the recipient?"
+msgstr "Comment voulez-vous saisir le destinataire ?"
+
 msgid "How do you want to set up this wallet?"
 msgstr "Comment voulez-vous configurer ce portefeuille ?"
 
@@ -593,6 +611,9 @@ msgstr "Importer d'autres clés"
 
 msgid "Import addresses or private keys"
 msgstr "Importer des adresses ou des clés privées"
+
+msgid "Import funds from a private key"
+msgstr "Importer des fonds depuis une clé privée"
 
 msgid "Imported addresses"
 msgstr "Adresses importées"
@@ -645,6 +666,12 @@ msgstr "Elle peut être importée dans un autre portefeuille ayant la même phra
 msgid "KYP address"
 msgstr "Adresse KYP"
 
+msgid "KYP address or payment request"
+msgstr "Adresse KYP ou demande de paiement"
+
+msgid "Keys, seed and wallet info"
+msgstr "Clés, phrase de récupération et infos"
+
 msgid "Krypton Wallet connects to a single server in order to receive your transaction history. This server will learn your wallet addresses."
 msgstr "Krypton Wallet se connecte à un serveur unique pour recevoir l'historique de vos transactions. Ce serveur connaîtra les adresses de votre portefeuille."
 
@@ -662,6 +689,9 @@ msgstr "Demande de paiement LNURL"
 
 msgid "LNURL Withdraw request"
 msgstr "Demande de retrait LNURL"
+
+msgid "Language, units and security"
+msgstr "Langue, unités et sécurité"
 
 msgid "Last month"
 msgstr "Le mois dernier"
@@ -867,6 +897,9 @@ msgstr "Ouvrir un canal Lightning ?"
 msgid "Open Wallet"
 msgstr "Ouvrir le portefeuille"
 
+msgid "Open, create or switch wallets"
+msgstr "Ouvrir, créer ou changer de portefeuille"
+
 msgid "Opening Channel..."
 msgstr "Ouverture du canal..."
 
@@ -902,6 +935,9 @@ msgstr "Les mots de passe ne correspondent pas"
 
 msgid "Paste"
 msgstr "Coller"
+
+msgid "Paste from clipboard"
+msgstr "Coller depuis le presse-papiers"
 
 msgid "Paste or scan node uri/pubkey"
 msgstr "Collez ou scannez l'URI/la clé publique du nœud"
@@ -972,6 +1008,9 @@ msgstr "Protéger les secrets des captures d'écran"
 msgid "Protect your wallet"
 msgstr "Protégez votre portefeuille"
 
+msgid "Prove you own an address"
+msgstr "Prouvez que vous possédez une adresse"
+
 msgid "Provider"
 msgstr "Fournisseur"
 
@@ -1013,6 +1052,9 @@ msgstr "Reçu"
 
 msgid "Receiving this payment will purchase a Lightning channel from your service provider."
 msgstr "Recevoir ce paiement achètera un canal Lightning auprès de votre fournisseur."
+
+msgid "Recipient"
+msgstr "Destinataire"
 
 msgid "Recipient Pubkey"
 msgstr "Clé publique du destinataire"
@@ -1074,8 +1116,14 @@ msgstr "Enregistrer la sauvegarde et forcer la fermeture"
 msgid "Saved Invoices"
 msgstr "Factures enregistrées"
 
+msgid "Saved invoices"
+msgstr "Factures enregistrées"
+
 msgid "Scan a KYP address, a payment request or a PSBT"
 msgstr "Scannez une adresse KYP, une demande de paiement ou un PSBT"
+
+msgid "Scan a QR code"
+msgstr "Scanner un QR code"
 
 msgid "Scan a QR code."
 msgstr "Scannez un QR code."
@@ -1139,6 +1187,9 @@ msgstr "Hauteur du serveur :"
 
 msgid "Server Settings"
 msgstr "Paramètres du serveur"
+
+msgid "Server and synchronization"
+msgstr "Serveur et synchronisation"
 
 msgid "Server fee"
 msgstr "Frais du serveur"
@@ -1259,6 +1310,9 @@ msgstr "Conditions d'utilisation"
 
 msgid "The channel you created is not recoverable from seed."
 msgstr "Le canal que vous avez créé ne peut pas être récupéré depuis la phrase de récupération."
+
+msgid "The clipboard is empty"
+msgstr "Le presse-papiers est vide"
 
 msgid "The maximum withdrawable amount (%1) is larger than what your channels can receive (%2)."
 msgstr "Le montant maximal retirable (%1) dépasse ce que vos canaux peuvent recevoir (%2)."
@@ -1431,6 +1485,9 @@ msgstr "Trustedcoin"
 msgid "Tx Output"
 msgstr "Sortie de transaction"
 
+msgid "Type or paste a KYP address manually"
+msgstr "Tapez ou collez une adresse KYP manuellement"
+
 msgid "Unavailable"
 msgstr "Indisponible"
 
@@ -1455,6 +1512,9 @@ msgstr "Impayé"
 msgid "Unsupported wallet type"
 msgstr "Type de portefeuille non pris en charge"
 
+msgid "Use the camera to scan an address or a payment request"
+msgstr "Utilisez la caméra pour scanner une adresse ou une demande de paiement"
+
 msgid "Use the password of any existing wallet."
 msgstr "Utilisez le mot de passe d'un portefeuille existant."
 
@@ -1472,6 +1532,9 @@ msgstr "Vérifier un message"
 
 msgid "Version %1"
 msgstr "Version %1"
+
+msgid "Version and project links"
+msgstr "Version et liens du projet"
 
 msgid "Very Strong"
 msgstr "Très fort"
@@ -1496,6 +1559,9 @@ msgstr "Détails du portefeuille"
 
 msgid "Wallet unlock required"
 msgstr "Déverrouillage du portefeuille requis"
+
+msgid "Warning:"
+msgstr "Attention :"
 
 msgid "Warning: Some data (prev txs / \"full utxos\") was left out of the QR code as it would not fit."
 msgstr "Attention : certaines données (transactions précédentes / « UTXO complets ») ont été omises du QR code faute de place."
@@ -1574,6 +1640,9 @@ msgstr "Vous devriez avoir au moins %1 on-chain pour pouvoir récupérer les sor
 
 msgid "You still need to sign and broadcast this transaction."
 msgstr "Vous devez encore signer et diffuser cette transaction."
+
+msgid "Your addresses and coins"
+msgstr "Vos adresses et vos pièces"
 
 msgid "Your channels cannot be recovered from seed, because they were created with an old version of Electrum."
 msgstr "Vos canaux ne peuvent pas être récupérés depuis la phrase de récupération, car ils ont été créés avec une ancienne version."

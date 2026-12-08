@@ -55,28 +55,13 @@ ApplicationWindow
 
     property var pluginobjects: ({})
 
-    property QtObject appMenu: Menu {
+    property QtObject appMenu: KryptonMenu {
         id: menu
+        alignRight: true
 
-        parent: Overlay.overlay
-        dim: true
-        modal: true
-        Overlay.modal: Rectangle {
-            color: "#66000000"
-        }
-        background: Rectangle {
-            implicitWidth: 200
-            color: constants.dialogColor
-            radius: constants.paddingMedium
-            border.color: constants.brandOutline
-        }
-
-        property int implicitChildrenWidth: 64
-        width: implicitChildrenWidth + 60 + constants.paddingLarge
-
-        MenuItem {
-            icon.color: action.enabled ? 'transparent' : Material.iconDisabledColor
-            icon.source: '../../icons/network.png'
+        KryptonMenuItem {
+            iconSource: Qt.resolvedUrl('../../icons/krypton/network.svg')
+            description: qsTr('Server and synchronization')
             action: Action {
                 text: qsTr('Network')
                 onTriggered: menu.openPage(Qt.resolvedUrl('NetworkOverview.qml'))
@@ -84,9 +69,9 @@ ApplicationWindow
             }
         }
 
-        MenuItem {
-            icon.color: action.enabled ? 'transparent' : Material.iconDisabledColor
-            icon.source: '../../icons/preferences.png'
+        KryptonMenuItem {
+            iconSource: Qt.resolvedUrl('../../icons/krypton/settings.svg')
+            description: qsTr('Language, units and security')
             action: Action {
                 text: qsTr('Preferences')
                 onTriggered: menu.openPage(Qt.resolvedUrl('Preferences.qml'))
@@ -94,11 +79,11 @@ ApplicationWindow
             }
         }
 
-        MenuItem {
-            icon.color: action.enabled ? 'transparent' : Material.iconDisabledColor
-            icon.source: '../../icons/krypton_logo.png'
+        KryptonMenuItem {
+            iconSource: Qt.resolvedUrl('../../icons/krypton/about.svg')
+            description: qsTr('Version and project links')
             action: Action {
-                text: qsTr('About');
+                text: qsTr('About')
                 onTriggered: menu.openPage(Qt.resolvedUrl('About.qml'))
                 enabled: stack.currentItem.objectName != 'About'
             }
@@ -108,31 +93,10 @@ ApplicationWindow
             stack.pushOnRoot(url)
             currentIndex = -1
         }
-
-        // determine widest element and store in implicitChildrenWidth
-        function updateImplicitWidth() {
-            for (let i = 0; i < menu.count; i++) {
-                var item = menu.itemAt(i)
-                var txt = item.text
-                var txtwidth = fontMetrics.advanceWidth(txt)
-                if (txtwidth > menu.implicitChildrenWidth) {
-                    menu.implicitChildrenWidth = txtwidth
-                }
-            }
-        }
-
-        FontMetrics {
-            id: fontMetrics
-            font: menu.font
-        }
-
-        Component.onCompleted: updateImplicitWidth()
     }
 
     function openAppMenu() {
-        appMenu.open()
-        appMenu.x = app.width - appMenu.width
-        appMenu.y = toolbar.height
+        appMenu.openAt(toolbar.height)
     }
 
     header: ToolBar {
@@ -179,8 +143,7 @@ ApplicationWindow
                         enabled: Daemon.currentWallet &&
                             (!stack.currentItem || !stack.currentItem.title || stack.currentItem.title == Daemon.currentWallet.name)
                         onClicked: {
-                            stack.getRoot().menu.open()  // open wallet-menu
-                            stack.getRoot().menu.y = toolbar.height
+                            stack.getRoot().menu.openAt(toolbar.height)  // open wallet-menu
                         }
                     }
 
@@ -346,6 +309,18 @@ ApplicationWindow
 
         z: 1000
         color: appconstants.brandBackground
+
+        // same logo, at about the same size, as the Android splash screen,
+        // so the hand-over from the system splash to the app is seamless
+        Image {
+            anchors.centerIn: parent
+            width: Math.min(300, Math.min(parent.width, parent.height) * 0.75)
+            height: width
+            sourceSize.width: 432
+            sourceSize.height: 432
+            fillMode: Image.PreserveAspectFit
+            source: '../../icons/android_electrum_icon_foreground.png'
+        }
 
         Behavior on opacity {
             enabled: AppController ? AppController.isAndroid() : false

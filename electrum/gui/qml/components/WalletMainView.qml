@@ -33,37 +33,61 @@ Item {
         return dialog
     }
 
+    property bool _lastSendFromScanner: false
+
+    // Send button: let the user choose camera, clipboard or manual entry
     function openSendDialog() {
-        // Qt based send dialog if not on android
+        var chooser = sendChooserDialog.createObject(mainView, {
+            busy: invoiceParser.busy || piResolver.busy
+        })
+        chooser.scanRequested.connect(openScanner)
+        chooser.recipientEntered.connect(function(data) {
+            _lastSendFromScanner = false
+            handleSendData(data)
+        })
+        chooser.invoicesRequested.connect(function() {
+            app.stack.push(Qt.resolvedUrl('Invoices.qml'))
+        })
+        chooser.open()
+    }
+
+    function handleSendData(data) {
+        data = data.trim()
+        if (!data)
+            return
+        if (bitcoin.isRawTx(data)) {
+            app.stack.push(Qt.resolvedUrl('TxDetails.qml'), { rawtx: data })
+        } else if (Daemon.currentWallet.isValidChannelBackup(data)) {
+            var dialog = app.messageDialog.createObject(app, {
+                title: qsTr('Import Channel Backup?'),
+                yesno: true
+            })
+            dialog.accepted.connect(function() {
+                Daemon.currentWallet.importChannelBackup(data)
+            })
+            dialog.open()
+        } else {
+            piResolver.recipient = data
+        }
+    }
+
+    function openScanner() {
+        // Qt based scanner if not on android
         if (!AppController.isAndroid()) {
             _sendDialog = qtSendDialog.createObject(mainView, {invoiceParser: invoiceParser, piResolver: piResolver})
             _sendDialog.open()
             return
         }
 
-        // Android based send dialog if on android
+        // Android native scanner activity
         var scanner = app.scanDialog.createObject(mainView, {
             hint: Daemon.currentWallet.isLightning
                 ? qsTr('Scan an Invoice, an Address, an LNURL, a PSBT or a Channel Backup')
                 : qsTr('Scan a KYP address, a payment request or a PSBT')
         })
         scanner.onFoundText.connect(function(data) {
-            data = data.trim()
-            if (bitcoin.isRawTx(data)) {
-                app.stack.push(Qt.resolvedUrl('TxDetails.qml'), { rawtx: data })
-            } else if (Daemon.currentWallet.isValidChannelBackup(data)) {
-                var dialog = app.messageDialog.createObject(app, {
-                    title: qsTr('Import Channel Backup?'),
-                    yesno: true
-                })
-                dialog.accepted.connect(function() {
-                    Daemon.currentWallet.importChannelBackup(data)
-                })
-                dialog.open()
-            } else {
-                piResolver.recipient = data
-            }
-            //scanner.destroy()  // TODO
+            _lastSendFromScanner = true
+            handleSendData(data)
         })
         scanner.open()
     }
@@ -83,6 +107,8 @@ Item {
                 _sendDialog.restart()
             }
             return
+        } else if (_lastSendFromScanner) {
+            openScanner()
         } else {
             openSendDialog()
         }
@@ -170,48 +196,32 @@ Item {
         dialog.open()
     }
 
-    property QtObject menu: Menu {
+    property QtObject menu: KryptonMenu {
         id: menu
 
-        parent: Overlay.overlay
-        dim: true
-        modal: true
-        Overlay.modal: Rectangle {
-            color: "#66000000"
-        }
-        background: Rectangle {
-            implicitWidth: 200
-            color: constants.dialogColor
-            radius: constants.paddingMedium
-            border.color: constants.brandOutline
-        }
-
-        property int implicitChildrenWidth: 64
-        width: implicitChildrenWidth + 60 + constants.paddingLarge
-
-        MenuItem {
-            icon.color: action.enabled ? 'transparent' : Material.iconDisabledColor
-            icon.source: '../../icons/wallet.png'
+        KryptonMenuItem {
+            iconSource: Qt.resolvedUrl('../../icons/krypton/wallet.svg')
+            description: qsTr('Keys, seed and wallet info')
             action: Action {
                 text: qsTr('Wallet details')
                 enabled: app.stack.currentItem.objectName != 'WalletDetails'
                 onTriggered: menu.openPage(Qt.resolvedUrl('WalletDetails.qml'))
             }
         }
-        MenuItem {
-            icon.color: action.enabled ? 'transparent' : Material.iconDisabledColor
-            icon.source: '../../icons/tab_addresses.png'
+        KryptonMenuItem {
+            iconSource: Qt.resolvedUrl('../../icons/krypton/addresses.svg')
+            description: qsTr('Your addresses and coins')
             action: Action {
-                text: qsTr('Addresses/Coins');
-                onTriggered: menu.openPage(Qt.resolvedUrl('Addresses.qml'));
+                text: qsTr('Addresses/Coins')
+                onTriggered: menu.openPage(Qt.resolvedUrl('Addresses.qml'))
                 enabled: app.stack.currentItem.objectName != 'Addresses'
             }
         }
         // Krypton : pas de reseau Lightning, entree 'Channels' retiree
 
-        MenuItem {
-            icon.color: action.enabled ? 'transparent' : Material.iconDisabledColor
-            icon.source: '../../icons/pen.png'
+        KryptonMenuItem {
+            iconSource: Qt.resolvedUrl('../../icons/krypton/sign.svg')
+            description: qsTr('Prove you own an address')
             action: Action {
                 text: Daemon.currentWallet.canSignMessage
                     ? qsTr('Sign/Verify Message')
@@ -224,9 +234,9 @@ Item {
             }
         }
 
-        MenuItem {
-            icon.color: action.enabled ? 'transparent' : Material.iconDisabledColor
-            icon.source: '../../icons/sweep.png'
+        KryptonMenuItem {
+            iconSource: Qt.resolvedUrl('../../icons/krypton/sweep.svg')
+            description: qsTr('Import funds from a private key')
             action: Action {
                 text: qsTr('Sweep key(s)')
                 onTriggered: {
@@ -236,11 +246,16 @@ Item {
             }
         }
 
-        MenuSeparator { }
+        MenuSeparator {
+            contentItem: Rectangle {
+                implicitHeight: 1
+                color: constants.brandOutline
+            }
+        }
 
-        MenuItem {
-            icon.color: action.enabled ? 'transparent' : Material.iconDisabledColor
-            icon.source: '../../icons/file.png'
+        KryptonMenuItem {
+            iconSource: Qt.resolvedUrl('../../icons/krypton/wallets.svg')
+            description: qsTr('Open, create or switch wallets')
             action: Action {
                 text: qsTr('Other wallets')
                 enabled: app.stack.currentItem.objectName != 'Wallets'
@@ -252,29 +267,6 @@ Item {
             stack.pushOnRoot(url)
             deselect()
         }
-
-        function deselect() {
-            currentIndex = -1
-        }
-
-        // determine widest element and store in implicitChildrenWidth
-        function updateImplicitWidth() {
-            for (let i = 0; i < menu.count; i++) {
-                var item = menu.itemAt(i)
-                var txt = item.text
-                var txtwidth = fontMetrics.advanceWidth(txt)
-                if (txtwidth > menu.implicitChildrenWidth) {
-                    menu.implicitChildrenWidth = txtwidth
-                }
-            }
-        }
-
-        FontMetrics {
-            id: fontMetrics
-            font: menu.font
-        }
-
-        Component.onCompleted: updateImplicitWidth()
     }
 
     ColumnLayout {
@@ -594,6 +586,13 @@ Item {
                     _invoiceDialog.close()
                 }
             }
+        }
+    }
+
+    Component {
+        id: sendChooserDialog
+        SendChooserDialog {
+            onClosed: destroy()
         }
     }
 
