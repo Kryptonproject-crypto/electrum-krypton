@@ -99,7 +99,7 @@ ElDialog {
                             }
                             Label {
                                 text: qsTr('Pubkey')
-                                color: Material.accentColor
+                                color: constants.mutedForeground
                             }
                             Label {
                                 Layout.fillWidth: true
@@ -110,7 +110,7 @@ ElDialog {
                             }
                             Label {
                                 text: qsTr('Fee')
-                                color: Material.accentColor
+                                color: constants.mutedForeground
                             }
                             Label {
                                 Layout.fillWidth: true
@@ -118,7 +118,7 @@ ElDialog {
                             }
                             Label {
                                 text: qsTr('Last seen')
-                                color: Material.accentColor
+                                color: constants.mutedForeground
                             }
                             Label {
                                 Layout.fillWidth: true
@@ -127,7 +127,7 @@ ElDialog {
                             }
                             Label {
                                 text: qsTr('Max Forward')
-                                color: Material.accentColor
+                                color: constants.mutedForeground
                             }
                             RowLayout{
                                 Layout.fillWidth: true
@@ -141,7 +141,7 @@ ElDialog {
                             }
                             Label {
                                 text: qsTr('Max Reverse')
-                                color: Material.accentColor
+                                color: constants.mutedForeground
                             }
                             RowLayout{
                                 Layout.fillWidth: true

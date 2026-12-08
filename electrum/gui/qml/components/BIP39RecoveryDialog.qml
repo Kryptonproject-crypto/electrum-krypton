@@ -120,7 +120,7 @@ ElDialog {
                             }
                             Label {
                                 text: qsTr('script type')
-                                color: Material.accentColor
+                                color: constants.mutedForeground
                             }
                             Label {
                                 Layout.fillWidth: true
@@ -128,7 +128,7 @@ ElDialog {
                             }
                             Label {
                                 text: qsTr('derivation path')
-                                color: Material.accentColor
+                                color: constants.mutedForeground
                             }
                             Label {
                                 Layout.fillWidth: true

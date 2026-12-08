@@ -124,7 +124,7 @@ Item {
                             Layout.topMargin: constants.paddingXSmall
                             Layout.leftMargin: constants.paddingSmall
                             font.pixelSize: constants.fontSizeMedium
-                            color: Material.accentColor
+                            color: constants.mutedForeground
                         }
                     }
 

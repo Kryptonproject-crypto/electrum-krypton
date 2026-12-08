@@ -44,7 +44,7 @@ Pane {
 
             Label {
                 text: qsTr('Date')
-                color: Material.accentColor
+                color: constants.mutedForeground
             }
 
             Label {
@@ -55,7 +55,7 @@ Pane {
                 text: lnpaymentdetails.amount.msatsInt > 0
                         ? qsTr('Amount received')
                         : qsTr('Amount sent')
-                color: Material.accentColor
+                color: constants.mutedForeground
             }
 
             FormattedAmount {
@@ -66,7 +66,7 @@ Pane {
             Label {
                 visible: lnpaymentdetails.amount.msatsInt < 0
                 text: qsTr('Transaction fee')
-                color: Material.accentColor
+                color: constants.mutedForeground
             }
 
             FormattedAmount {
@@ -79,7 +79,7 @@ Pane {
                 Layout.columnSpan: 2
                 Layout.topMargin: constants.paddingSmall
                 text: qsTr('Label')
-                color: Material.accentColor
+                color: constants.mutedForeground
             }
 
             TextHighlightPane {
@@ -143,7 +143,7 @@ Pane {
                 Layout.columnSpan: 2
                 Layout.topMargin: constants.paddingSmall
                 text: qsTr('Payment hash')
-                color: Material.accentColor
+                color: constants.mutedForeground
                 visible: lnpaymentdetails.paymentHash
             }
 
@@ -178,7 +178,7 @@ Pane {
                 Layout.columnSpan: 2
                 Layout.topMargin: constants.paddingSmall
                 text: qsTr('Preimage')
-                color: Material.accentColor
+                color: constants.mutedForeground
                 visible: lnpaymentdetails.preimage
             }
 

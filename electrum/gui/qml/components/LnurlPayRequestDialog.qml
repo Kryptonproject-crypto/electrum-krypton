@@ -48,7 +48,7 @@ ElDialog {
 
             Label {
                 text: qsTr('Provider')
-                color: Material.accentColor
+                color: constants.mutedForeground
             }
             Label {
                 Layout.fillWidth: true
@@ -56,7 +56,7 @@ ElDialog {
             }
             Label {
                 text: qsTr('Description')
-                color: Material.accentColor
+                color: constants.mutedForeground
             }
             Label {
                 Layout.fillWidth: true
@@ -66,7 +66,7 @@ ElDialog {
 
             Label {
                 text: qsTr('Amount')
-                color: Material.accentColor
+                color: constants.mutedForeground
             }
 
             RowLayout {
@@ -107,7 +107,7 @@ ElDialog {
                 Layout.columnSpan: 2
                 visible: invoiceParser.lnurlData['comment_allowed'] > 0
                 text: qsTr('Message')
-                color: Material.accentColor
+                color: constants.mutedForeground
             }
             ElTextArea {
                 id: comment

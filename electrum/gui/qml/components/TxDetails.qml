@@ -181,7 +181,7 @@ Pane {
                         text: txdetails.amount.satsInt > 0
                                 ? qsTr('Amount received onchain')
                                 : qsTr('Amount sent onchain')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                         wrapMode: Text.Wrap
                     }
 
@@ -199,7 +199,7 @@ Pane {
                         text: txdetails.lnAmount.satsInt > 0
                                 ? qsTr('Amount received in channels')
                                 : qsTr('Amount withdrawn from channels')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                         wrapMode: Text.Wrap
                     }
 
@@ -214,7 +214,7 @@ Pane {
                     Label {
                         visible: !txdetails.fee.isEmpty
                         text: qsTr('Transaction fee')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                     }
 
                     RowLayout {
@@ -232,7 +232,7 @@ Pane {
                         Layout.fillWidth: true
                         visible: txdetails.feeRateStr != ""
                         text: qsTr('Transaction fee rate')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                         wrapMode: Text.Wrap
                     }
 
@@ -245,7 +245,7 @@ Pane {
                     Label {
                         Layout.fillWidth: true
                         text: qsTr('Status')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                     }
 
                     Label {
@@ -255,7 +255,7 @@ Pane {
 
                     Label {
                         text: qsTr('Mempool depth')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                         visible: txdetails.mempoolDepth
                     }
 
@@ -267,7 +267,7 @@ Pane {
                     Label {
                         visible: txdetails.isMined
                         text: qsTr('Date')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                     }
 
                     Label {
@@ -280,7 +280,7 @@ Pane {
                         Layout.topMargin: constants.paddingSmall
                         visible: !txdetails.isUnrelated
                         text: qsTr('Label')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                     }
 
                     TextHighlightPane {
@@ -345,7 +345,7 @@ Pane {
                     Label {
                         visible: txdetails.isMined
                         text: qsTr('Mined at')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                     }
 
                     Label {
@@ -357,7 +357,7 @@ Pane {
                         Layout.columnSpan: 2
                         Layout.topMargin: constants.paddingSmall
                         text: qsTr('Transaction ID')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                     }
 
                     TextHighlightPane {
@@ -494,6 +494,7 @@ Pane {
                 Layout.preferredWidth: 1
                 icon.source: '../../icons/tab_send.png'
                 text: qsTr('Broadcast')
+                primary: true
                 visible: txdetails.canBroadcast
                 enabled: !txdetails.lockDelay
                 onClicked: txdetails.broadcast()
@@ -543,6 +544,7 @@ Pane {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 icon.source: '../../icons/delete.png'
+                destructive: true
                 text: qsTr('Remove...')
                 visible: txdetails.canRemove
                 onClicked: txdetails.removeLocalTx()

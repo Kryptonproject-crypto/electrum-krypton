@@ -49,7 +49,7 @@ Pane {
                     Layout.columnSpan: 2
                     Label {
                         text: qsTr('Address')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                     }
 
                     Tag {
@@ -87,7 +87,7 @@ Pane {
 
                 Label {
                     text: qsTr('Balance')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 FormattedAmount {
@@ -96,7 +96,7 @@ Pane {
 
                 Label {
                     text: qsTr('Transactions')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 Label {
@@ -107,7 +107,7 @@ Pane {
                     Layout.columnSpan: 2
                     Layout.topMargin: constants.paddingSmall
                     text: qsTr('Label')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 TextHighlightPane {
@@ -170,7 +170,7 @@ Pane {
                 Label {
                     Layout.topMargin: constants.paddingSmall
                     text: qsTr('Script type')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 Label {
@@ -182,7 +182,7 @@ Pane {
                 Label {
                     visible: addressdetails.derivationPath
                     text: qsTr('Derivation path')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 Label {
@@ -197,7 +197,7 @@ Pane {
                     text: addressdetails.pubkeys.length > 1
                         ? qsTr('Public keys')
                         : qsTr('Public key')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 Repeater {
@@ -235,7 +235,7 @@ Pane {
                     Layout.topMargin: constants.paddingSmall
                     visible: !Daemon.currentWallet.isWatchOnly
                     text: qsTr('Private key')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 TextHighlightPane {
@@ -260,7 +260,8 @@ Pane {
                             horizontalAlignment: Text.AlignHCenter
                             text: qsTr('Tap to show private key')
                             wrapMode: Text.Wrap
-                            font.pixelSize: constants.fontSizeLarge
+                            font.pixelSize: constants.fontSizeMedium
+                            color: constants.brandCyan
                         }
                         ToolButton {
                             icon.source: '../../icons/share.png'
@@ -311,6 +312,7 @@ Pane {
                 Layout.preferredWidth: 1
                 visible: addressdetails.canDelete
                 text: qsTr('Delete')
+                destructive: true
                 onClicked: {
                     var confirmdialog = app.messageDialog.createObject(root, {
                         text: qsTr('Are you sure you want to delete this address from the wallet?'),

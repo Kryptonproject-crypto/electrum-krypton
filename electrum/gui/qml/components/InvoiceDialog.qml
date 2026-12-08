@@ -77,7 +77,7 @@ ElDialog {
                     Layout.topMargin: constants.paddingSmall
                     visible: invoice.invoiceType == Invoice.OnchainInvoice
                     text: qsTr('Address')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 DialogHighlightPane {
@@ -114,7 +114,7 @@ ElDialog {
                     Layout.topMargin: constants.paddingSmall
                     text: qsTr('Description')
                     visible: invoice.message
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 DialogHighlightPane {
@@ -137,7 +137,7 @@ ElDialog {
                     Layout.columnSpan: 2
                     Layout.topMargin: constants.paddingSmall
                     text: qsTr('Amount to send')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 DialogHighlightPane {
@@ -321,7 +321,7 @@ ElDialog {
                     Layout.topMargin: constants.paddingSmall
                     visible: invoice.invoiceType == Invoice.LightningInvoice
                     text: qsTr('Recipient Pubkey')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 DialogHighlightPane {
@@ -359,7 +359,7 @@ ElDialog {
                     Layout.topMargin: constants.paddingSmall
                     visible: invoice.invoiceType == Invoice.LightningInvoice
                     text: qsTr('Payment hash')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 DialogHighlightPane {
@@ -398,7 +398,7 @@ ElDialog {
                     Layout.topMargin: constants.paddingSmall
                     visible: 'r' in invoice.lnprops && invoice.lnprops.r.length
                     text: qsTr('Routing hints')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 Repeater {
@@ -429,7 +429,7 @@ ElDialog {
                     Layout.topMargin: constants.paddingSmall
                     visible: invoice.invoiceType == Invoice.LightningInvoice && invoice.address
                     text: qsTr('Fallback address')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 DialogHighlightPane {

@@ -36,12 +36,12 @@ Pane {
             Label {
                 Layout.columnSpan: 2
                 text: qsTr('You have %1 open channels').arg(Daemon.currentWallet.channelModel.numOpenChannels)
-                color: Material.accentColor
+                color: constants.mutedForeground
             }
 
             Label {
                 text: qsTr('You can send') + ':'
-                color: Material.accentColor
+                color: constants.mutedForeground
             }
 
             FormattedAmount {
@@ -50,7 +50,7 @@ Pane {
 
             Label {
                 text: qsTr('You can receive') + ':'
-                color: Material.accentColor
+                color: constants.mutedForeground
             }
 
             FormattedAmount {
@@ -90,7 +90,7 @@ Pane {
                             Layout.alignment: Qt.AlignHCenter
                             Layout.topMargin: constants.paddingLarge
                             font.pixelSize: constants.fontSizeSmall
-                            color: Material.accentColor
+                            color: constants.mutedForeground
                         }
                     }
 

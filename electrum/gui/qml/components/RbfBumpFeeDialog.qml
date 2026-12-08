@@ -52,7 +52,7 @@ ElDialog {
                 Label {
                     Layout.fillWidth: true
                     text: qsTr('Method')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 RowLayout {
@@ -76,7 +76,7 @@ ElDialog {
 
                 Label {
                     text: qsTr('Old fee')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 FormattedAmount {
@@ -85,7 +85,7 @@ ElDialog {
 
                 Label {
                     text: qsTr('Old fee rate')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 RowLayout {
@@ -105,7 +105,7 @@ ElDialog {
                     Layout.columnSpan: 2
                     Layout.topMargin: constants.paddingSmall
                     text: qsTr('New fee')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 DialogHighlightPane {

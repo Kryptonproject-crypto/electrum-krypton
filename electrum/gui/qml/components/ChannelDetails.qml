@@ -46,7 +46,7 @@ Pane {
                     Label {
                         visible: channeldetails.name
                         text: qsTr('Node name')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                     }
 
                     Label {
@@ -57,7 +57,7 @@ Pane {
 
                     Label {
                         text: qsTr('State')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                     }
 
                     Label {
@@ -71,7 +71,7 @@ Pane {
                         Layout.columnSpan: 2
                         Layout.topMargin: constants.paddingSmall
                         text: qsTr('Capacity and ratio')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                     }
 
                     TextHighlightPane {
@@ -103,7 +103,7 @@ Pane {
 
                             Label {
                                 text: qsTr('Capacity')
-                                color: Material.accentColor
+                                color: constants.mutedForeground
                             }
 
                             FormattedAmount {
@@ -112,7 +112,7 @@ Pane {
 
                             Label {
                                 text: qsTr('Local balance')
-                                color: Material.accentColor
+                                color: constants.mutedForeground
                             }
 
                             FormattedAmount {
@@ -127,7 +127,7 @@ Pane {
 
                             Label {
                                 text: qsTr('Can send')
-                                color: Material.accentColor
+                                color: constants.mutedForeground
                             }
 
                             RowLayout {
@@ -159,7 +159,7 @@ Pane {
 
                             Label {
                                 text: qsTr('Can receive')
-                                color: Material.accentColor
+                                color: constants.mutedForeground
                             }
 
                             RowLayout {
@@ -199,7 +199,7 @@ Pane {
 
                     Label {
                         text: qsTr('Short channel ID')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                     }
 
                     Label {
@@ -209,7 +209,7 @@ Pane {
 
                     Label {
                         text: qsTr('Local SCID alias')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                         visible: channeldetails.localScidAlias
                     }
 
@@ -221,7 +221,7 @@ Pane {
 
                     Label {
                         text: qsTr('Remote SCID alias')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                         visible: channeldetails.remoteScidAlias
                     }
 
@@ -234,7 +234,7 @@ Pane {
                     Label {
                         visible: !channeldetails.isBackup
                         text: qsTr('Initiator')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                     }
 
                     Label {
@@ -244,7 +244,7 @@ Pane {
 
                     Label {
                         text: qsTr('Channel type')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                     }
 
                     Label {
@@ -255,7 +255,7 @@ Pane {
 
                     Label {
                         text: qsTr('Current feerate')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                         visible: channeldetails.currentFeerate
                     }
 
@@ -268,7 +268,7 @@ Pane {
                     Label {
                         visible: channeldetails.isBackup
                         text: qsTr('Backup type')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                     }
 
                     Label {
@@ -284,7 +284,7 @@ Pane {
                         Layout.columnSpan: 2
                         Layout.topMargin: constants.paddingSmall
                         text: qsTr('Remote node ID')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                     }
 
                     TextHighlightPane {
@@ -318,7 +318,7 @@ Pane {
                         Layout.columnSpan: 2
                         Layout.topMargin: constants.paddingSmall
                         text: qsTr('Funding Outpoint')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                     }
 
                     TextHighlightPane {
@@ -361,7 +361,7 @@ Pane {
                         Layout.topMargin: constants.paddingSmall
                         visible: channeldetails.closingTxid
                         text: qsTr('Closing transaction')
-                        color: Material.accentColor
+                        color: constants.mutedForeground
                     }
 
                     TextHighlightPane {
