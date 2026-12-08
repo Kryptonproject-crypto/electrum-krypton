@@ -2,9 +2,10 @@ from datetime import datetime, timedelta
 from typing import TYPE_CHECKING, Dict, Any
 
 from PyQt6.QtCore import pyqtProperty, pyqtSignal, pyqtSlot
-from PyQt6.QtCore import Qt, QAbstractListModel, QModelIndex
+from PyQt6.QtCore import Qt, QAbstractListModel, QModelIndex, QDateTime, QLocale
 
 from electrum.logging import get_logger
+from electrum.i18n import get_language_code
 from electrum.util import Satoshis, TxMinedInfo
 from electrum.address_synchronizer import TX_HEIGHT_FUTURE, TX_HEIGHT_LOCAL
 
@@ -181,17 +182,28 @@ class QETransactionListModel(QAbstractListModel, QtEventListener):
 
     @staticmethod
     def format_date_by_section(section: str, date: datetime):
-        # TODO: l10n
-        dfmt = {
-            'today': '%H:%M',
-            'yesterday': '%H:%M',
-            'lastweek': '%a, %H:%M',
-            'lastmonth': '%a %d, %H:%M',
-            'older': '%Y-%m-%d %H:%M'
-        }
+        # day and month names follow the language selected in the app
+        lang = get_language_code()
+        if lang.startswith('zh'):
+            dfmt = {
+                'today': 'HH:mm',
+                'yesterday': 'HH:mm',
+                'lastweek': 'dddd HH:mm',
+                'lastmonth': 'M月d日 ddd HH:mm',
+                'older': 'yyyy-MM-dd HH:mm',
+            }
+        else:
+            dfmt = {
+                'today': 'HH:mm',
+                'yesterday': 'HH:mm',
+                'lastweek': 'dddd HH:mm',
+                'lastmonth': 'd MMM, HH:mm',
+                'older': 'yyyy-MM-dd HH:mm',
+            }
         if section not in dfmt:
             section = 'older'
-        return date.strftime(dfmt[section])
+        locale = QLocale(lang) if lang and not lang.startswith('en') else QLocale('en_GB')
+        return locale.toString(QDateTime(date), dfmt[section])
 
     @staticmethod
     def _tx_mined_info_from_tx_item(tx_item: Dict[str, Any]) -> TxMinedInfo:

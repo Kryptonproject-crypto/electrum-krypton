@@ -22,7 +22,7 @@ def get_default_language(*, gui_name: Optional[str] = None) -> str:
     if gui_name == "qt":
         from PyQt6.QtCore import QLocale
         name = QLocale.system().name()
-        return name if name in languages else "en_UK"
+        return _match_language(name) or "en_UK"
     elif gui_name == "qml":
         from PyQt6.QtCore import QLocale
         # On Android QLocale does not return the system locale
@@ -30,5 +30,18 @@ def get_default_language(*, gui_name: Optional[str] = None) -> str:
             name = str(jLocale.getDefault().toString())
         except Exception:
             name = QLocale.system().name()
-        return name if name in languages else "en_GB"
+        return _match_language(name) or "en_GB"
     return ""
+
+
+def _match_language(name: str) -> Optional[str]:
+    """Maps a system locale (e.g. 'fr_CA', 'es_MX', 'zh_CN_#Hans') to a supported language code."""
+    if name in languages:
+        return name
+    prefix = name.split('_')[0].split('-')[0].lower()
+    if not prefix:
+        return None
+    for code in languages:
+        if code and code.split('_')[0] == prefix:
+            return code
+    return None

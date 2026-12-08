@@ -35,6 +35,9 @@ from .logging import get_logger
 
 _logger = get_logger(__name__)
 LOCALE_DIR = os.path.join(os.path.dirname(__file__), 'locale', 'locale')
+# Krypton Wallet specific catalogs (domain 'krypton'). They are consulted first,
+# and fall back to the upstream Electrum catalogs found in LOCALE_DIR.
+KRYPTON_LOCALE_DIR = os.path.join(os.path.dirname(__file__), 'locale_krypton')
 
 
 def _get_null_translations():
@@ -63,7 +66,10 @@ def _ensure_translation_keeps_format_string_syntax_similar(translator):
                 f"rejected translation string: failed to parse. original={msg!r}. {translation=!r}",
                 only_once=True)
             return msg
-        # num of replacement fields must match:
+        # num of replacement fields must match (literal-only chunks are ignored, so that
+        # translations may move a field to the start or end of the sentence):
+        parsed1 = [tupl for tupl in parsed1 if tupl[1] is not None]
+        parsed2 = [tupl for tupl in parsed2 if tupl[1] is not None]
         if len(parsed1) != len(parsed2):
             _logger.warning(
                 f"rejected translation string: num replacement fields mismatch. original={msg!r}. {translation=!r}",
@@ -113,17 +119,29 @@ def _(msg: str, *, context=None) -> str:
     return _language.gettext(msg)
 
 
+_language_code = ''  # type: str
+
+
+def get_language_code() -> str:
+    """Returns the language code last passed to set_language (e.g. 'fr_FR'), or '' if none."""
+    return _language_code
+
+
 def set_language(x: Optional[str]) -> None:
     _logger.info(f"setting language to {x!r}")
-    global _language
+    global _language, _language_code
     if not x:
         return
+    _language_code = x
     if x.startswith("en_"):
         # Setting the language to "English" is a protected special-case:
         # we disable all translations and use the source strings.
         _language = _get_null_translations()
     else:
-        _language = gettext.translation('electrum', LOCALE_DIR, fallback=True, languages=[x])
+        upstream = gettext.translation('electrum', LOCALE_DIR, fallback=True, languages=[x])
+        krypton = gettext.translation('krypton', KRYPTON_LOCALE_DIR, fallback=True, languages=[x])
+        krypton.add_fallback(upstream)
+        _language = krypton
 
 
 # note: The values (human-visible lang names) should be either in English or in their own lang,
@@ -132,46 +150,15 @@ def set_language(x: Optional[str]) -> None:
 #       but it is evil to show it as "Franzosisch". How am I supposed to switch back to English from Korean??? :)
 languages = {
     '': _('Default'),
-    'ar_SA': 'Arabic',
-    'bg_BG': 'Bulgarian',
-    'cs_CZ': 'Czech',
-    'da_DK': 'Danish',
-    'de_DE': 'German',
-    'el_GR': 'Greek',
-    'eo_UY': 'Esperanto',
     'en_UK': 'English',  # selecting this guarantees seeing the untranslated source strings
-    'es_ES': 'Spanish',
-    'fa_IR': 'Persian',
-    'fr_FR': 'French',
-    'hu_HU': 'Hungarian',
-    'hy_AM': 'Armenian',
-    'id_ID': 'Indonesian',
-    'it_IT': 'Italian',
-    'ja_JP': 'Japanese',
-    'ky_KG': 'Kyrgyz',
-    'lv_LV': 'Latvian',
-    'nb_NO': 'Norwegian Bokmal',
-    'nl_NL': 'Dutch',
-    'pl_PL': 'Polish',
-    'pt_BR': 'Portuguese (Brazil)',
-    'pt_PT': 'Portuguese',
-    'ro_RO': 'Romanian',
-    'ru_RU': 'Russian',
-    'sk_SK': 'Slovak',
-    'sl_SI': 'Slovenian',
-    'sv_SE': 'Swedish',
-    'ta_IN': 'Tamil',
-    'th_TH': 'Thai',
-    'tr_TR': 'Turkish',
-    'uk_UA': 'Ukrainian',
-    'vi_VN': 'Vietnamese',
-    'zh_CN': 'Chinese Simplified',
-    'zh_TW': 'Chinese Traditional',
+    'es_ES': 'Español',
+    'fr_FR': 'Français',
+    'zh_CN': '简体中文',
 }
 assert '' in languages
 
 
-def get_gui_lang_names(*, show_completion_percent: bool = True) -> dict[str, str]:
+def get_gui_lang_names(*, show_completion_percent: bool = False) -> dict[str, str]:
     """Returns a  lang_code -> lang_name  mapping, sorted.
 
     If show_completion_percent is True, lang_name includes a % estimate for translation completeness.
