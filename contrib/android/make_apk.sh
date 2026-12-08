@@ -25,6 +25,8 @@ info "preparing electrum-locale."
     "$CONTRIB/locale/build_cleanlocale.sh"
     # we want the binary to have only compiled (.mo) locale files; not source (.po) files
     rm -r "$PROJECT_ROOT/electrum/locale/locale"/*/electrum.po
+    # Krypton Wallet catalogs (French, Spanish, Chinese)
+    "$CONTRIB/locale/build_krypton_locale.sh"
 )
 
 pushd "$CONTRIB_ANDROID"

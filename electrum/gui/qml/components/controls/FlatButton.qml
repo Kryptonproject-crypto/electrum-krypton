@@ -12,6 +12,8 @@ TabButton {
     property bool pressAndHoldIndicator: false
     // primary action (e.g. Next / Finish / Pay): brand cyan, bold
     property bool primary: false
+    // destructive action (e.g. Delete): red text
+    property bool destructive: false
 
     font.bold: primary
 
@@ -36,9 +38,11 @@ TabButton {
         font: control.font
         color: !control.enabled
             ? control.Material.hintTextColor
-            : control.primary || control.down || control.checked
-                ? constants.brandCyan
-                : control.Material.foreground
+            : control.destructive
+                ? constants.colorDebit
+                : control.primary || control.down || control.checked
+                    ? constants.brandCyan
+                    : control.Material.foreground
     }
 
     Rectangle {
