@@ -234,6 +234,9 @@ msgstr "Type de canal"
 msgid "Child tx fee"
 msgstr "Frais de la transaction enfant"
 
+msgid "Choose a name to recognize this wallet. It is only stored on this device."
+msgstr "Choisissez un nom pour reconnaître ce portefeuille. Il est uniquement enregistré sur cet appareil."
+
 msgid "Choose closing method"
 msgstr "Choisissez la méthode de fermeture"
 
@@ -747,6 +750,9 @@ msgstr "Déplacez le curseur pour augmenter les frais de votre transaction. Cela
 msgid "Move the slider to set the amount and direction of the swap."
 msgstr "Déplacez le curseur pour régler le montant et le sens de l'échange."
 
+msgid "Name your wallet"
+msgstr "Nommez votre portefeuille"
+
 msgid "Network Configuration"
 msgstr "Configuration réseau"
 
@@ -1106,6 +1112,9 @@ msgstr "Sécurité"
 
 msgid "Seed Extension"
 msgstr "Extension de la phrase"
+
+msgid "Seed extension (advanced)"
+msgstr "Extension de la phrase (avancé)"
 
 msgid "Select Swap Provider"
 msgstr "Choisir un fournisseur d'échange"

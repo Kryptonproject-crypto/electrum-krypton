@@ -13,9 +13,22 @@ WizardComponent {
 
     ColumnLayout {
         width: parent.width
+        spacing: constants.paddingMedium
 
         Label {
-            text: qsTr('Wallet name')
+            Layout.fillWidth: true
+            text: qsTr('Name your wallet')
+            font.pixelSize: constants.fontSizeLarge
+            font.bold: true
+            wrapMode: Text.Wrap
+        }
+
+        Label {
+            Layout.fillWidth: true
+            Layout.bottomMargin: constants.paddingSmall
+            text: qsTr('Choose a name to recognize this wallet. It is only stored on this device.')
+            color: constants.mutedForeground
+            wrapMode: Text.Wrap
         }
 
         TextField {
@@ -23,6 +36,7 @@ WizardComponent {
             Layout.fillWidth: true
             focus: true
             text: Daemon.suggestWalletName()
+            placeholderText: qsTr('Wallet name')
             inputMethodHints: Qt.ImhNoPredictiveText
         }
     }

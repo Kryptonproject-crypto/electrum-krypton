@@ -46,7 +46,7 @@ Item {
     property color darkerDialogBackground: '#080d22'
     property color highlightBackground: brandSurface
     property color dialogColor: '#0c1229'
-    property color seedTextAreaBackground: '#050814'
+    property color seedTextAreaBackground: '#0f1630'
     property color notificationBackground: brandSurfaceHigh
 
     property color colorCredit: "#3ee0a0"

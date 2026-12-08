@@ -234,6 +234,9 @@ msgstr "通道类型"
 msgid "Child tx fee"
 msgstr "子交易手续费"
 
+msgid "Choose a name to recognize this wallet. It is only stored on this device."
+msgstr "设置一个便于识别的钱包名称，它只保存在本设备上。"
+
 msgid "Choose closing method"
 msgstr "选择关闭方式"
 
@@ -747,6 +750,9 @@ msgstr "拖动滑块提高交易手续费，以提升其在内存池中的排序
 msgid "Move the slider to set the amount and direction of the swap."
 msgstr "拖动滑块设置兑换的金额和方向。"
 
+msgid "Name your wallet"
+msgstr "为钱包命名"
+
 msgid "Network Configuration"
 msgstr "网络配置"
 
@@ -1106,6 +1112,9 @@ msgstr "安全"
 
 msgid "Seed Extension"
 msgstr "助记词扩展"
+
+msgid "Seed extension (advanced)"
+msgstr "助记词扩展（高级）"
 
 msgid "Select Swap Provider"
 msgstr "选择兑换服务商"

@@ -10,7 +10,7 @@ Pane {
     property int keycode: -1
 
     property QtObject kbd
-    padding: 1
+    padding: 2
 
     function emitKeyEvent() {
         if (keycode == -1) {
@@ -19,8 +19,16 @@ Pane {
         kbd.keyEvent(keycode, key)
     }
 
-    background: Rectangle {
-        color: constants.darkerDialogBackground
+    // Krypton style: rounded key caps
+    background: Item {
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: 2
+            radius: 8
+            color: constants.brandSurfaceHigh
+            border.width: 1
+            border.color: constants.brandOutline
+        }
     }
 
     FlatButton {
@@ -44,7 +52,8 @@ Pane {
         Label {
             anchors.centerIn: parent
             text: key
-            font.pixelSize: Math.max(root.height * 0.67, constants.fontSizeSmall)
+            font.pixelSize: Math.max(root.height * 0.5, constants.fontSizeSmall)
+            color: constants.brandText
             verticalAlignment: Text.AlignVCenter
         }
     }
