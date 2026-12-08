@@ -1,3 +1,29 @@
+# Krypton Wallet 1.2.0 - Languages and polish (December 2026)
+ * Languages: the app is now fully available in English, French, Spanish and
+   Simplified Chinese (Preferences > Language, or automatic from the phone
+   language: fr_CA -> French, es_MX -> Spanish, zh -> Chinese...)
+    - Krypton translation catalogs (electrum/locale_krypton) cover every screen,
+      dialog, wizard step, error and status message, plus the Terms of Use
+    - they take priority over the upstream Electrum catalogs, which fixes some
+      wrong upstream wordings (e.g. "Block height" shown as "block size")
+    - history dates use localized day and month names
+    - the language list only offers fully translated languages
+ * Design, every page reviewed:
+    - Preferences: grouped settings cards, switches and pill selectors aligned
+      on the right, app version in the footer
+    - Wallet details: gradient header card with logo, name (rename in place)
+      and wallet tags; seed reveal row; red Delete action
+    - Network: status card with block height, server / mempool / proxy cards,
+      clear message when the mempool is empty instead of "NaN sat/vB"
+    - transaction, address, invoice and dialog details: grey keys and white
+      values, primary (Broadcast) and destructive (Delete / Remove) actions
+    - text areas and lists drawn as outlined cards; password strength as a
+      4-segment meter; full-width password fields
+    - wizard: wallet name and password steps with a title and explanation,
+      seed extension step with a warning box, rounded seed keyboard keys and
+      suggestion chips
+    - amounts never end with a dangling decimal point ("25. KYP" -> "25 KYP")
+
 # Krypton Wallet 1.1.0 - New look (December 2026)
  * Design: the whole app now follows the Krypton identity (whitepaper / website)
     - Krypton palette: cyan #00b4ff, blue #2c64ff, violet #5a0aff on deep navy,

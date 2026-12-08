@@ -969,6 +969,9 @@ msgstr "Problème à l'ouverture du canal"
 msgid "Protect secrets from screenshots"
 msgstr "Protéger les secrets des captures d'écran"
 
+msgid "Protect your wallet"
+msgstr "Protégez votre portefeuille"
+
 msgid "Provider"
 msgstr "Fournisseur"
 

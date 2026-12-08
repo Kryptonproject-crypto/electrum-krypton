@@ -43,15 +43,27 @@ WizardComponent {
     ColumnLayout {
         anchors.fill: parent
 
+        spacing: constants.paddingMedium
+
+        Label {
+            Layout.fillWidth: true
+            text: qsTr('Protect your wallet')
+            font.pixelSize: constants.fontSizeLarge
+            font.bold: true
+            wrapMode: Text.Wrap
+        }
+
         Label {
             Layout.fillWidth: true
             Layout.bottomMargin: constants.paddingSmall
+            color: constants.mutedForeground
             text: !enforceExistingPassword ? qsTr('Enter a password to secure access to your wallet') : qsTr('Enter your existing wallet password')
             wrapMode: Text.Wrap
         }
 
         PasswordField {
             id: password1
+            Layout.fillWidth: true
             placeholderText: qsTr('Enter password')
             onTextChanged: {
                 if (enforceExistingPassword) {
@@ -63,6 +75,7 @@ WizardComponent {
 
         PasswordField {
             id: password2
+            Layout.fillWidth: true
             showReveal: false
             echoMode: password1.echoMode
             visible: !enforceExistingPassword
@@ -88,20 +101,15 @@ WizardComponent {
             }
         }
 
-        Item {
-            Layout.preferredWidth: 1
-            Layout.fillHeight: true
-        }
-
         InfoTextArea {
-            Layout.alignment: Qt.AlignCenter
+            Layout.fillWidth: true
             text: qsTr('Passwords don\'t match')
-            visible: (password1.text != password2.text) && !enforceExistingPassword
+            visible: password2.text != '' && (password1.text != password2.text) && !enforceExistingPassword
             iconStyle: InfoTextArea.IconStyle.Warn
             backgroundColor: constants.darkerDialogBackground
         }
         InfoTextArea {
-            Layout.alignment: Qt.AlignCenter
+            Layout.fillWidth: true
             text: qsTr('Password too short')
             visible: (password1.text == password2.text) && password1.text != '' && !valid && !enforceExistingPassword
             iconStyle: InfoTextArea.IconStyle.Warn
