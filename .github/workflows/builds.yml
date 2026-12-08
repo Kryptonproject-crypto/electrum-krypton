@@ -97,24 +97,37 @@ jobs:
           sudo docker image prune --all --force || true
           df -h
 
-      - name: Cache python packages
-        uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
+      # Caches: restored here, saved after the build (see the 'Save' steps below).
+      # - python packages and Gradle: saved even when the build fails, so a
+      #   failed run does not have to download everything again
+      # - buildozer / p4a (compiled Python, Qt, PyQt...: the longest part of the
+      #   build): restored from the most recent cache even when its key changed,
+      #   p4a then only rebuilds what is missing
+      - name: Restore python packages
+        id: cache-packages
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
         with:
           path: packages
-          key: android-packages-${{ env.APK_ARCH }}-${{ hashFiles('contrib/deterministic-build/**', 'contrib/make_packages.sh', 'contrib/android/**', '!contrib/android/.cache') }}
+          key: android-packages-${{ env.APK_ARCH }}-${{ hashFiles('contrib/deterministic-build/**', 'contrib/make_packages.sh') }}
+          restore-keys: |
+            android-packages-${{ env.APK_ARCH }}-
 
-      - name: Cache buildozer (p4a)
-        uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
+      - name: Restore buildozer (p4a)
+        id: cache-buildozer
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
         with:
           path: |
             .buildozer_qml/android/platform/build-${{ env.APK_ARCH }}/packages
             .buildozer_qml/android/platform/build-${{ env.APK_ARCH }}/build
-          key: android-buildozer-${{ env.APK_ARCH }}-${{ hashFiles('contrib/android/**', '!contrib/android/.cache') }}
+          key: android-buildozer-${{ env.APK_ARCH }}-${{ hashFiles('contrib/android/buildozer_qml.spec', 'contrib/android/p4a_recipes/**', 'contrib/android/Dockerfile', 'contrib/deterministic-build/**') }}
+          restore-keys: |
+            android-buildozer-${{ env.APK_ARCH }}-
 
       # Gradle dependencies and the prebuilt barcode scanner libraries: avoids
       # downloading hundreds of Maven artifacts on every run.
-      - name: Cache Gradle and barcode scanner
-        uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
+      - name: Restore Gradle and barcode scanner
+        id: cache-gradle
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
         with:
           path: |
             .buildozer/.gradle/caches/modules-2
@@ -141,7 +154,37 @@ jobs:
           fi
 
       - name: Build APK (debug)
+        id: build
         run: ./contrib/android/build.sh qml "$APK_ARCH" debug
+
+      - name: Save python packages
+        if: ${{ !cancelled() && steps.cache-packages.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
+        with:
+          path: packages
+          key: ${{ steps.cache-packages.outputs.cache-primary-key }}
+
+      - name: Save Gradle and barcode scanner
+        if: ${{ !cancelled() && steps.cache-gradle.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
+        with:
+          path: |
+            .buildozer/.gradle/caches/modules-2
+            .buildozer/.gradle/wrapper/dists
+            contrib/android/.cache/aars
+          key: ${{ steps.cache-gradle.outputs.cache-primary-key }}
+
+      - name: Save buildozer (p4a)
+        if: ${{ success() && steps.cache-buildozer.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
+        with:
+          path: |
+            .buildozer_qml/android/platform/build-${{ env.APK_ARCH }}/packages
+            .buildozer_qml/android/platform/build-${{ env.APK_ARCH }}/build
+          key: ${{ steps.cache-buildozer.outputs.cache-primary-key }}
 
       - name: List output
         run: ls -lah dist/

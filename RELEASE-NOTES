@@ -33,6 +33,10 @@
     - Gradle downloads go through Google's Maven Central mirror, with retries:
       fixes "429 Too Many Requests" from repo.maven.apache.org on CI
     - Gradle dependencies and barcode scanner libraries are cached between runs
+    - CI caches are restored from the latest run even when their key changed,
+      and downloads (python packages, Gradle) are saved even if a build fails:
+      only the first build is long, the following ones reuse the compiled
+      Python / Qt / PyQt from the previous run
 
 # Krypton Wallet 1.1.0 - New look (December 2026)
  * Design: the whole app now follows the Krypton identity (whitepaper / website)
