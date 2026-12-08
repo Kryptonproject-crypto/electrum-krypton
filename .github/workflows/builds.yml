@@ -111,6 +111,22 @@ jobs:
             .buildozer_qml/android/platform/build-${{ env.APK_ARCH }}/build
           key: android-buildozer-${{ env.APK_ARCH }}-${{ hashFiles('contrib/android/**', '!contrib/android/.cache') }}
 
+      # Android only installs an update if it is signed with the same key as the
+      # installed app. Without this secret, every run generates a new random key,
+      # and the APK cannot update an existing Krypton Wallet install.
+      # Secret ANDROID_KEYSTORE_B64 = base64 of a keystore with alias 'electrum'
+      # and store/key password 'unsafepassword' (what make_apk.sh debug expects).
+      - name: Restore Android signing key
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_B64" ]; then
+            echo "$ANDROID_KEYSTORE_B64" | base64 -d > contrib/android/android_debug.keystore
+            echo "Using the project signing key from the ANDROID_KEYSTORE_B64 secret."
+          else
+            echo "::warning::Secret ANDROID_KEYSTORE_B64 is not set: this APK gets a new random signing key and will NOT install as an update over an existing Krypton Wallet."
+          fi
+
       - name: Build APK (debug)
         run: ./contrib/android/build.sh qml "$APK_ARCH" debug
 
