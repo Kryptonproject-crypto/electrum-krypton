@@ -48,6 +48,9 @@ def _get_null_translations():
 # Set initial default language to None. i.e. translations explicitly disabled.
 # The main script or GUIs can call set_language to enable translations.
 _language = _get_null_translations()
+# Krypton Wallet catalog of the current language: its entries take priority over the
+# upstream catalog (including context-specific upstream entries).
+_krypton_catalog = {}  # type: dict
 
 
 def _ensure_translation_keeps_format_string_syntax_similar(translator):
@@ -105,6 +108,9 @@ def _ensure_translation_keeps_format_string_syntax_similar(translator):
 def _(msg: str, *, context=None) -> str:
     if msg == "":
         return ""  # empty string must not be translated. see #7158
+    out = _krypton_catalog.get(msg)
+    if out:
+        return out
     if context:
         contexts = [context]
         if context[-1] != "|":  # try with both "|" suffix and without
@@ -129,10 +135,11 @@ def get_language_code() -> str:
 
 def set_language(x: Optional[str]) -> None:
     _logger.info(f"setting language to {x!r}")
-    global _language, _language_code
+    global _language, _language_code, _krypton_catalog
     if not x:
         return
     _language_code = x
+    _krypton_catalog = {}
     if x.startswith("en_"):
         # Setting the language to "English" is a protected special-case:
         # we disable all translations and use the source strings.
@@ -142,6 +149,7 @@ def set_language(x: Optional[str]) -> None:
         krypton = gettext.translation('krypton', KRYPTON_LOCALE_DIR, fallback=True, languages=[x])
         krypton.add_fallback(upstream)
         _language = krypton
+        _krypton_catalog = getattr(krypton, '_catalog', None) or {}
 
 
 # note: The values (human-visible lang names) should be either in English or in their own lang,

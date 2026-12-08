@@ -1,6 +1,6 @@
 # Krypton Wallet - Chinese (Simplified) translations.
-# Strings specific to Krypton Wallet, or missing from the upstream Electrum catalog.
-# Loaded before the upstream catalog (electrum/locale), which is used as fallback.
+# Strings specific to Krypton Wallet, missing from, or overriding, the upstream Electrum catalog.
+# Entries here take priority; the upstream catalog (electrum/locale) is used as fallback.
 msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -11,6 +11,12 @@ msgstr "%1（深度约 %2）"
 
 msgid "%1 characters remaining"
 msgstr "还可输入 %1 个字符"
+
+msgid "(lagging)"
+msgstr "（落后）"
+
+msgid "(syncing...)"
+msgstr "（同步中...）"
 
 msgid "2FA"
 msgstr "双重验证"
@@ -134,6 +140,9 @@ msgstr "生物识别验证"
 
 msgid "Biometric authentication disabled. You can enable it again in the settings."
 msgstr "生物识别验证已关闭，可在设置中重新开启。"
+
+msgid "Block height"
+msgstr "区块高度"
 
 msgid "Both"
 msgstr "全部"
@@ -350,6 +359,9 @@ msgstr "创建请求"
 
 msgid "Creating new wallets with different passwords is not supported."
 msgstr "不支持使用不同的密码创建新钱包。"
+
+msgid "Currency"
+msgstr "货币"
 
 msgid "Current"
 msgstr "当前"
@@ -756,6 +768,9 @@ msgstr "未选择兑换服务商。"
 msgid "No swap providers found"
 msgstr "未找到兑换服务商"
 
+msgid "No transactions waiting in the mempool"
+msgstr "内存池中没有待处理的交易"
+
 msgid "No transactions yet"
 msgstr "暂无交易"
 
@@ -1121,6 +1136,9 @@ msgstr "显示"
 
 msgid "Show Used"
 msgstr "显示已使用"
+
+msgid "Show fiat amounts"
+msgstr "显示法币金额"
 
 msgid "Sign and send on-chain transaction?"
 msgstr "签名并发送链上交易？"
@@ -1583,6 +1601,9 @@ msgstr "正在广播"
 
 msgid "derivation path"
 msgstr "派生路径"
+
+msgid "disabled"
+msgstr "已停用"
 
 msgid "disabled (can sign without server)"
 msgstr "已停用（无需服务器即可签名）"

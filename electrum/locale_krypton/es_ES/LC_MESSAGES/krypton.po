@@ -1,6 +1,6 @@
 # Krypton Wallet - Spanish translations.
-# Strings specific to Krypton Wallet, or missing from the upstream Electrum catalog.
-# Loaded before the upstream catalog (electrum/locale), which is used as fallback.
+# Strings specific to Krypton Wallet, missing from, or overriding, the upstream Electrum catalog.
+# Entries here take priority; the upstream catalog (electrum/locale) is used as fallback.
 msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -11,6 +11,12 @@ msgstr "%1 cerca de la profundidad %2"
 
 msgid "%1 characters remaining"
 msgstr "Quedan %1 caracteres"
+
+msgid "(lagging)"
+msgstr "(con retraso)"
+
+msgid "(syncing...)"
+msgstr "(sincronizando...)"
 
 msgid "2FA"
 msgstr "2FA"
@@ -134,6 +140,9 @@ msgstr "Autenticación biométrica"
 
 msgid "Biometric authentication disabled. You can enable it again in the settings."
 msgstr "Autenticación biométrica desactivada. Puedes volver a activarla en los ajustes."
+
+msgid "Block height"
+msgstr "Altura de bloque"
 
 msgid "Both"
 msgstr "Ambas"
@@ -350,6 +359,9 @@ msgstr "Crear solicitud"
 
 msgid "Creating new wallets with different passwords is not supported."
 msgstr "No se admite crear monederos con contraseñas distintas."
+
+msgid "Currency"
+msgstr "Moneda"
 
 msgid "Current"
 msgstr "Actual"
@@ -756,6 +768,9 @@ msgstr "No hay proveedor de intercambio seleccionado."
 msgid "No swap providers found"
 msgstr "No se encontraron proveedores de intercambio"
 
+msgid "No transactions waiting in the mempool"
+msgstr "No hay transacciones esperando en el mempool"
+
 msgid "No transactions yet"
 msgstr "Aún no hay transacciones"
 
@@ -1121,6 +1136,9 @@ msgstr "Mostrar"
 
 msgid "Show Used"
 msgstr "Mostrar usadas"
+
+msgid "Show fiat amounts"
+msgstr "Mostrar importes en fiat"
 
 msgid "Sign and send on-chain transaction?"
 msgstr "¿Firmar y enviar la transacción on-chain?"
@@ -1583,6 +1601,9 @@ msgstr "emitiendo"
 
 msgid "derivation path"
 msgstr "ruta de derivación"
+
+msgid "disabled"
+msgstr "desactivado"
 
 msgid "disabled (can sign without server)"
 msgstr "desactivado (puede firmar sin servidor)"

@@ -31,6 +31,7 @@ ElDialog {
 
         ColumnLayout {
             id: password_layout
+            Layout.fillWidth: true
             Layout.leftMargin: constants.paddingXXLarge
             Layout.rightMargin: constants.paddingXXLarge
 
@@ -45,12 +46,14 @@ ElDialog {
 
             PasswordField {
                 id: pw_1
+                Layout.fillWidth: true
                 Layout.bottomMargin: constants.paddingSmall
                 placeholderText: qsTr('Password')
             }
 
             PasswordField {
                 id: pw_2
+                Layout.fillWidth: true
                 Layout.bottomMargin: constants.paddingSmall
                 visible: confirmPassword
                 showReveal: false
@@ -60,20 +63,20 @@ ElDialog {
 
             RowLayout {
                 Layout.fillWidth: true
-                Layout.rightMargin: constants.paddingXLarge
-                Layout.topMargin: constants.paddingLarge
+                Layout.topMargin: constants.paddingSmall
                 Layout.bottomMargin: constants.paddingLarge
+                spacing: constants.paddingMedium
 
                 visible: confirmPassword
 
                 Label {
                     text: qsTr('Strength')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                     font.pixelSize: constants.fontSizeSmall
                 }
 
                 PasswordStrengthIndicator {
-                    Layout.preferredWidth: passworddialog.width / 2
+                    Layout.fillWidth: true
                     password: pw_1.text
                 }
             }
@@ -84,8 +87,8 @@ ElDialog {
                 text: errorMessage
                 wrapMode: Text.Wrap
                 visible: errorMessage
-                color: constants.colorError
-                font.pixelSize: constants.fontSizeLarge
+                color: constants.colorDebit
+                font.pixelSize: constants.fontSizeMedium
             }
         }
 
@@ -95,6 +98,7 @@ ElDialog {
             FlatButton {
                 Layout.fillWidth: true
                 text: qsTr("Ok")
+                primary: true
                 icon.source: '../../icons/confirmed.png'
                 enabled: confirmPassword ? pw_1.text.length >= 6 && pw_1.text == pw_2.text : true
                 onClicked: {
