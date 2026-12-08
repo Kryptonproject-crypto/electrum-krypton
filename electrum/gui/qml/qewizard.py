@@ -9,6 +9,7 @@ from electrum import mnemonic
 from electrum.wizard import NewWalletWizard, ServerConnectWizard, TermsOfUseWizard
 from electrum.util import UserFacingException
 from electrum.gui import messages
+from electrum.i18n import _
 
 if TYPE_CHECKING:
     from electrum.gui.qml.qedaemon import QEDaemon
@@ -177,4 +178,4 @@ class QETermsOfUseWizard(TermsOfUseWizard, QEAbstractWizard):
     termsOfUseChanged = pyqtSignal()
     @pyqtProperty(str, notify=termsOfUseChanged)
     def termsOfUseText(self):
-        return messages.MSG_TERMS_OF_USE
+        return _(messages.MSG_TERMS_OF_USE)

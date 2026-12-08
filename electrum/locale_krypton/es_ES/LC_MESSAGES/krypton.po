@@ -18,6 +18,9 @@ msgstr "(con retraso)"
 msgid "(syncing...)"
 msgstr "(sincronizando...)"
 
+msgid "1. Krypton Wallet is free software, distributed under the MIT licence. It is a fork of Electrum, adapted for the Krypton network, and is not affiliated with Electrum Technologies GmbH. The software is provided as is, without warranty of any kind.\n\n2. This is not a bank and not a financial service. Your keys stay on your device: nobody else can access your funds, and nobody can freeze them or reverse a transaction. A payment sent to the wrong address is lost for good.\n\n3. Back up your seed phrase. It is the only way to recover your wallet if you lose or reset your device. Write it down offline and never share it or type it into a website.\n\n4. There is no private support. Questions are answered publicly, on GitHub or in the community channels. Anyone contacting you privately claiming to be 'Krypton support' and asking for your seed phrase is trying to steal your coins."
+msgstr "1. Krypton Wallet es software libre, distribuido bajo la licencia MIT. Es un fork de Electrum, adaptado a la red Krypton, y no está afiliado a Electrum Technologies GmbH. El software se proporciona tal cual, sin garantía de ningún tipo.\n\n2. Esto no es un banco ni un servicio financiero. Tus claves se quedan en tu dispositivo: nadie más puede acceder a tus fondos, ni congelarlos, ni revertir una transacción. Un pago enviado a una dirección equivocada se pierde para siempre.\n\n3. Haz una copia de tu frase semilla. Es la única forma de recuperar tu monedero si pierdes o restableces tu dispositivo. Anótala sin conexión y nunca la compartas ni la escribas en un sitio web.\n\n4. No hay soporte privado. Las preguntas se responden públicamente, en GitHub o en los canales de la comunidad. Cualquiera que te contacte en privado diciendo ser el «soporte de Krypton» y te pida tu frase semilla intenta robar tus monedas."
+
 msgid "2FA"
 msgstr "2FA"
 
@@ -594,6 +597,9 @@ msgstr "Direcciones importadas"
 msgid "Imported keys"
 msgstr "Claves importadas"
 
+msgid "In addition to your history server, Krypton Wallet will try to maintain connections with extra servers, in order to download block headers and find out the longest blockchain. These servers are only used for block header notifications and fee estimates; they do not learn your wallet addresses. Getting block headers from multiple sources is useful to detect lagging servers and forks. Fork detection is security-critical for determining number of confirmations."
+msgstr "Además de tu servidor de historial, Krypton Wallet mantiene conexiones con otros servidores para descargar cabeceras de bloque y encontrar la cadena más larga. Estos servidores solo se usan para notificaciones de cabeceras y estimaciones de comisión; no conocen tus direcciones. Obtener cabeceras de varias fuentes ayuda a detectar servidores retrasados y bifurcaciones, algo esencial para contar confirmaciones."
+
 msgid "Increase brightness when displaying QR codes"
 msgstr "Aumentar el brillo al mostrar códigos QR"
 
@@ -635,6 +641,18 @@ msgstr "Puede importarse en otro monedero con la misma semilla."
 
 msgid "KYP address"
 msgstr "Dirección KYP"
+
+msgid "Krypton Wallet connects to a single server in order to receive your transaction history. This server will learn your wallet addresses."
+msgstr "Krypton Wallet se conecta a un único servidor para recibir el historial de tus transacciones. Ese servidor conocerá las direcciones de tu monedero."
+
+msgid "Krypton Wallet will always use a history server that is on the longest blockchain. If your current server is unresponsive or lagging, Krypton Wallet will switch to another server."
+msgstr "Krypton Wallet siempre usa un servidor de historial que está en la cadena más larga. Si tu servidor no responde o va retrasado, Krypton Wallet cambiará a otro."
+
+msgid "Krypton Wallet will stay with the server you selected, and it will not connect to additional nodes. This will disable fork detection. This mode is only intended for connecting to your own fully trusted server. Using this option on a public server is a security risk and is discouraged."
+msgstr "Krypton Wallet se quedará con el servidor elegido y no se conectará a otros nodos, lo que desactiva la detección de bifurcaciones. Este modo solo está pensado para tu propio servidor de confianza; usarlo con un servidor público es arriesgado y no se recomienda."
+
+msgid "Krypton Wallet will stay with the server you selected. It will warn you if your server is lagging."
+msgstr "Krypton Wallet se quedará con el servidor elegido y te avisará si va retrasado."
 
 msgid "LNURL Payment request"
 msgstr "Solicitud de pago LNURL"
@@ -1481,6 +1499,12 @@ msgstr "Débil"
 
 msgid "Welcome to Krypton Wallet"
 msgstr "Bienvenido a Krypton Wallet"
+
+msgid "When you freeze a coin, it will not be used for sending KYP."
+msgstr "Al congelar una moneda, no se usará para enviar KYP."
+
+msgid "When you freeze an address, the funds in that address will not be used for sending KYP."
+msgstr "Al congelar una dirección, sus fondos no se usarán para enviar KYP."
 
 msgid "Withdraw..."
 msgstr "Retirar..."

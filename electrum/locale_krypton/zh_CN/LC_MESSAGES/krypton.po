@@ -18,6 +18,9 @@ msgstr "（落后）"
 msgid "(syncing...)"
 msgstr "（同步中...）"
 
+msgid "1. Krypton Wallet is free software, distributed under the MIT licence. It is a fork of Electrum, adapted for the Krypton network, and is not affiliated with Electrum Technologies GmbH. The software is provided as is, without warranty of any kind.\n\n2. This is not a bank and not a financial service. Your keys stay on your device: nobody else can access your funds, and nobody can freeze them or reverse a transaction. A payment sent to the wrong address is lost for good.\n\n3. Back up your seed phrase. It is the only way to recover your wallet if you lose or reset your device. Write it down offline and never share it or type it into a website.\n\n4. There is no private support. Questions are answered publicly, on GitHub or in the community channels. Anyone contacting you privately claiming to be 'Krypton support' and asking for your seed phrase is trying to steal your coins."
+msgstr "1. Krypton Wallet 是基于 MIT 许可证发布的自由软件。它是 Electrum 的分支，专为 Krypton 网络改编，与 Electrum Technologies GmbH 无关。本软件按“原样”提供，不附带任何形式的担保。\n\n2. 这不是银行，也不是金融服务。您的密钥保存在您的设备上：任何人都无法访问、冻结您的资金，也无法撤销交易。发送到错误地址的付款将永久丢失。\n\n3. 请备份您的助记词。如果设备丢失或被重置，这是恢复钱包的唯一方式。请离线抄写，切勿分享，也切勿在任何网站上输入。\n\n4. 没有私人客服。所有问题都会在 GitHub 或社区频道中公开解答。任何私下联系您、自称“Krypton 客服”并索要助记词的人，都是想盗取您的资产。"
+
 msgid "2FA"
 msgstr "双重验证"
 
@@ -594,6 +597,9 @@ msgstr "导入的地址"
 msgid "Imported keys"
 msgstr "导入的密钥"
 
+msgid "In addition to your history server, Krypton Wallet will try to maintain connections with extra servers, in order to download block headers and find out the longest blockchain. These servers are only used for block header notifications and fee estimates; they do not learn your wallet addresses. Getting block headers from multiple sources is useful to detect lagging servers and forks. Fork detection is security-critical for determining number of confirmations."
+msgstr "除历史服务器外，Krypton Wallet 还会连接其他服务器，以下载区块头并找出最长链。这些服务器只用于区块头通知和手续费估算，不会知道您的钱包地址。从多个来源获取区块头有助于发现落后的服务器和分叉，这对确认数的计算至关重要。"
+
 msgid "Increase brightness when displaying QR codes"
 msgstr "显示二维码时提高亮度"
 
@@ -635,6 +641,18 @@ msgstr "可导入到使用相同助记词的其他钱包。"
 
 msgid "KYP address"
 msgstr "KYP 地址"
+
+msgid "Krypton Wallet connects to a single server in order to receive your transaction history. This server will learn your wallet addresses."
+msgstr "Krypton Wallet 通过单个服务器获取您的交易历史，该服务器会知道您的钱包地址。"
+
+msgid "Krypton Wallet will always use a history server that is on the longest blockchain. If your current server is unresponsive or lagging, Krypton Wallet will switch to another server."
+msgstr "Krypton Wallet 始终使用位于最长链上的历史服务器。如果当前服务器无响应或落后，Krypton Wallet 会自动切换到其他服务器。"
+
+msgid "Krypton Wallet will stay with the server you selected, and it will not connect to additional nodes. This will disable fork detection. This mode is only intended for connecting to your own fully trusted server. Using this option on a public server is a security risk and is discouraged."
+msgstr "Krypton Wallet 将只连接您选择的服务器，不连接其他节点，因此会关闭分叉检测。此模式仅适用于您完全信任的自有服务器，在公共服务器上使用存在安全风险，不建议这样做。"
+
+msgid "Krypton Wallet will stay with the server you selected. It will warn you if your server is lagging."
+msgstr "Krypton Wallet 将保持连接您选择的服务器，并在其落后时提醒您。"
 
 msgid "LNURL Payment request"
 msgstr "LNURL 付款请求"
@@ -1481,6 +1499,12 @@ msgstr "弱"
 
 msgid "Welcome to Krypton Wallet"
 msgstr "欢迎使用 Krypton Wallet"
+
+msgid "When you freeze a coin, it will not be used for sending KYP."
+msgstr "冻结币后，它将不会用于发送 KYP。"
+
+msgid "When you freeze an address, the funds in that address will not be used for sending KYP."
+msgstr "冻结地址后，该地址中的资金将不会用于发送 KYP。"
 
 msgid "Withdraw..."
 msgstr "提现..."
