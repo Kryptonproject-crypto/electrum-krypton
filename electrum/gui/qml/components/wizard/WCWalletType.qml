@@ -12,7 +12,7 @@ WizardComponent {
         // sets the first radio button or the last selected one when going back
         wizard_data['wallet_type'] = wallettypegroup.checkedButton.wallettype
         delete wizard_data['seed_type']
-        if (wizard_data['wallet_type'] == 'standard')
+        if (wizard_data['wallet_type'] == 'standard' || wizard_data['wallet_type'] == 'krypton_core')
             wizard_data['seed_type'] = 'segwit'
         else if (wizard_data['wallet_type'] == '2fa')
             wizard_data['seed_type'] = '2fa_segwit'
@@ -43,6 +43,13 @@ WizardComponent {
             checked: true
             text: qsTr('Standard wallet')
             description: qsTr('Recommended. A single seed phrase protects and restores your KYP.')
+        }
+        OptionCard {
+            Layout.fillWidth: true
+            ButtonGroup.group: wallettypegroup
+            property string wallettype: 'krypton_core'
+            text: qsTr('Import from Krypton Core')
+            description: qsTr('Move the KYP of your Krypton Core wallet to a new wallet with a recovery phrase.')
         }
         OptionCard {
             Layout.fillWidth: true

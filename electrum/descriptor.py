@@ -1067,7 +1067,7 @@ def create_dummy_descriptor_from_address(addr: Optional[str]) -> 'Descriptor':
         addrtype, hash_160_ = bitcoin.b58_address_to_hash160(addr)
         if addrtype == constants.net.ADDRTYPE_P2PKH:
             return 'p2pkh'
-        elif addrtype == constants.net.ADDRTYPE_P2SH:
+        elif addrtype in (constants.net.ADDRTYPE_P2SH, *constants.net.ADDRTYPE_P2SH_ALT):
             return 'p2wpkh-p2sh'
         raise Exception(f'unrecognized address: {repr(addr)}')
 

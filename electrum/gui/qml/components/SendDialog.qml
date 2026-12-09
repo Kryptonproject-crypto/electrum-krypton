@@ -73,7 +73,7 @@ ElDialog {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 enabled: !invoiceParser.busy && !piResolver.busy
-                icon.source: '../../icons/copy_bw.png'
+                icon.source: '../../icons/krypton/copy.svg'
                 text: qsTr('Paste')
                 onClicked: {
                     qrscan.stop()

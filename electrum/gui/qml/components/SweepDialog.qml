@@ -10,132 +10,177 @@ ElDialog {
     id: root
 
     title: qsTr('Sweep private keys')
-    iconSource: Qt.resolvedUrl('../../icons/sweep.png')
+    iconSource: Qt.resolvedUrl('../../icons/krypton/sweep.svg')
 
     property bool valid: false
+    property bool _isAddress: false
+    property int _keyCount: 0
     property string privateKeys
 
     width: parent.width
     height: parent.height
     padding: 0
 
-    function verifyPrivateKey(key) {
-        valid = false
-        validationtext.text = ''
-        key = key.trim()
-
-        if (!key) {
-            return false
-        }
-
-        if (!bitcoin.isPrivateKeyList(key)) {
-            validationtext.text = qsTr('Error: invalid private key(s)')
-            return false
-        }
-
-        return valid = true
+    function verify(text) {
+        var t = text.trim()
+        _isAddress = t != '' && bitcoin.isAddressList(t)
+        valid = t != '' && bitcoin.isPrivateKeyList(t)
+        _keyCount = valid ? t.split(/\s+/).filter(function(k) { return k != '' }).length : 0
     }
 
-    function addPrivateKey(key) {
-        if (sweepkeys.text.includes(key))
+    function addText(data) {
+        data = data.trim()
+        if (data == '' || sweepkeys.text.includes(data))
             return
-        if (sweepkeys.text && !sweepkeys.text.endsWith('\n'))
-            sweepkeys.text = sweepkeys.text + '\n'
-        sweepkeys.text = sweepkeys.text + key + '\n'
+        if (sweepkeys.text.trim() != '')
+            sweepkeys.text = sweepkeys.text.trim() + '\n' + data
+        else
+            sweepkeys.text = data
     }
 
     ColumnLayout {
         anchors.fill: parent
         spacing: 0
 
-        ColumnLayout {
-            Layout.leftMargin: constants.paddingLarge
-            Layout.rightMargin: constants.paddingLarge
+        Flickable {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            contentHeight: content.height
+            clip: true
+            interactive: height < contentHeight
 
             ColumnLayout {
-                Layout.fillWidth: true
-                Layout.fillHeight: true
+                id: content
+                x: constants.paddingLarge
+                width: parent.width - 2 * constants.paddingLarge
+                spacing: constants.paddingMedium
 
-                RowLayout {
+                Label {
                     Layout.fillWidth: true
+                    Layout.topMargin: constants.paddingSmall
+                    text: qsTr('All the KYP held by these private keys will be sent to this wallet, in a single transaction.')
+                    color: constants.mutedForeground
+                    wrapMode: Text.Wrap
+                }
 
-                    DialogHighlightPane {
-                        Layout.fillWidth: true
+                // where the keys come from
+                Rectangle {
+                    Layout.fillWidth: true
+                    implicitHeight: hints.implicitHeight + 2 * constants.paddingLarge
+                    radius: constants.paddingMedium
+                    color: constants.brandSurface
+                    border.width: 1
+                    border.color: constants.brandOutline
 
-                        Label {
-                            text: qsTr('Enter the list of private keys to sweep into this wallet')
-                            width: parent.width
-                            wrapMode: Text.Wrap
+                    ColumnLayout {
+                        id: hints
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.margins: constants.paddingLarge
+                        spacing: constants.paddingSmall
+
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: constants.paddingMedium
+                            Image {
+                                Layout.alignment: Qt.AlignTop
+                                source: Qt.resolvedUrl('../../icons/krypton/key.svg')
+                                sourceSize.width: 22
+                                sourceSize.height: 22
+                            }
+                            Label {
+                                Layout.fillWidth: true
+                                text: qsTr('Paste a private key exported from Krypton Core (dumpprivkey). Funds are looked for on all the addresses of the key: K..., k... and kyp1...')
+                                font.pixelSize: constants.fontSizeSmall
+                                color: constants.brandText
+                                wrapMode: Text.Wrap
+                            }
                         }
-                    }
-                    HelpButton {
-                        heading: qsTr('Sweep private keys')
-                        helptext: qsTr('This will create a transaction sending all funds associated with the private keys to the current wallet') +
-                        '<br/><br/>' + qsTr('WIF keys are typed in Krypton Wallet, based on script type.') + '<br/><br/>' +
-                        qsTr('A few examples') + ':<br/>' +
-                        '<tt><b>p2pkh</b>:KxZcY47uGp9a...       \t-> 1DckmggQM...<br/>' +
-                        '<b>p2wpkh-p2sh</b>:KxZcY47uGp9a... \t-> 3NhNeZQXF...<br/>' +
-                        '<b>p2wpkh</b>:KxZcY47uGp9a...      \t-> bc1q3fjfk...</tt>'
                     }
                 }
+
                 RowLayout {
                     Layout.fillWidth: true
-                    Layout.fillHeight: true
+                    Layout.topMargin: constants.paddingSmall
+                    spacing: 0
 
-                    ElTextArea {
-                        id: sweepkeys
+                    Label {
                         Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        Layout.minimumHeight: 160
-                        font.family: FixedFont
-                        wrapMode: TextEdit.WrapAnywhere
-                        onTextChanged: {
-                            if (anyActiveFocus) {
-                                verifyPrivateKey(text)
-                            }
-                        }
-                        inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
-                        background: PaneInsetBackground {
-                            baseColor: constants.darkerDialogBackground
+                        text: qsTr('Private keys')
+                        font.bold: true
+                        color: constants.brandText
+                    }
+                    ToolButton {
+                        icon.source: '../../icons/krypton/paste.svg'
+                        icon.color: 'transparent'
+                        icon.height: constants.iconSizeMedium
+                        icon.width: constants.iconSizeMedium
+                        onClicked: addText(AppController.clipboardToText())
+                    }
+                    ToolButton {
+                        icon.source: '../../icons/krypton/scan.svg'
+                        icon.color: 'transparent'
+                        icon.height: constants.iconSizeMedium
+                        icon.width: constants.iconSizeMedium
+                        onClicked: {
+                            var dialog = app.scanDialog.createObject(app, {
+                                hint: qsTr('Scan a private key')
+                            })
+                            dialog.onFoundText.connect(function(data) {
+                                addText(data)
+                                dialog.close()
+                            })
+                            dialog.open()
                         }
                     }
-                    ColumnLayout {
-                        Layout.alignment: Qt.AlignTop
-                        ToolButton {
-                            icon.source: '../../icons/paste.png'
-                            icon.height: constants.iconSizeMedium
-                            icon.width: constants.iconSizeMedium
-                            onClicked: {
-                                if (verifyPrivateKey(AppController.clipboardToText()))
-                                    addPrivateKey(AppController.clipboardToText())
-                            }
-                        }
-                        ToolButton {
-                            icon.source: '../../icons/qrcode.png'
-                            icon.height: constants.iconSizeMedium
-                            icon.width: constants.iconSizeMedium
-                            onClicked: {
-                                var dialog = app.scanDialog.createObject(app, {
-                                    hint: qsTr('Scan a private key')
-                                })
-                                dialog.onFoundText.connect(function(data) {
-                                    if (verifyPrivateKey(data))
-                                        addPrivateKey(data)
-                                    dialog.close()
-                                })
-                                dialog.open()
-                            }
-                        }
+                    ToolButton {
+                        enabled: sweepkeys.text != ''
+                        opacity: enabled ? 1 : 0.35
+                        icon.source: '../../icons/krypton/clear.svg'
+                        icon.color: 'transparent'
+                        icon.height: constants.iconSizeMedium
+                        icon.width: constants.iconSizeMedium
+                        onClicked: sweepkeys.text = ''
                     }
+                }
+
+                ElTextArea {
+                    id: sweepkeys
+                    Layout.fillWidth: true
+                    Layout.minimumHeight: 140
+                    font.family: FixedFont
+                    wrapMode: TextEdit.WrapAnywhere
+                    placeholderText: qsTr('One key per line')
+                    onTextChanged: verify(text)
+                    inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
+                    background: PaneInsetBackground {
+                        baseColor: constants.darkerDialogBackground
+                    }
+                }
+
+                // validation feedback
+                Label {
+                    Layout.fillWidth: true
+                    visible: sweepkeys.text.trim() != ''
+                    wrapMode: Text.Wrap
+                    font.pixelSize: constants.fontSizeSmall
+                    color: valid ? constants.brandCyan : constants.colorError
+                    text: valid
+                        ? '✓ ' + (_keyCount > 1
+                            ? qsTr('%1 private keys ready').arg(_keyCount)
+                            : qsTr('1 private key ready'))
+                        : _isAddress
+                            ? qsTr('This is an address, not a private key. In Krypton Core, use dumpprivkey to get the key of this address.')
+                            : qsTr('This is not a valid Krypton private key.')
                 }
 
                 InfoTextArea {
-                    id: validationtext
-                    iconStyle: InfoTextArea.IconStyle.Warn
                     Layout.fillWidth: true
-                    Layout.margins: constants.paddingMedium
-                    backgroundColor: constants.darkerDialogBackground
-                    visible: text
+                    Layout.bottomMargin: constants.paddingLarge
+                    compact: true
+                    iconStyle: InfoTextArea.IconStyle.Warn
+                    text: qsTr('Never share your private keys. They are only used on this device to move your funds, and are not stored.')
                 }
             }
         }
@@ -148,11 +193,10 @@ ElDialog {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 enabled: valid
-                icon.source: '../../icons/tab_send.png'
-                text: qsTr('Sweep...')
+                icon.source: '../../icons/krypton/sweep.svg'
+                text: qsTr('Continue')
                 onClicked: {
-                    console.log('sweeping')
-                    root.privateKeys = sweepkeys.text
+                    root.privateKeys = sweepkeys.text.trim()
                     root.accept()
                 }
             }

@@ -119,7 +119,7 @@ Item {
                                 '../../../icons/clock3.png',
                                 '../../../icons/clock4.png',
                                 '../../../icons/clock5.png',
-                                '../../../icons/confirmed_bw.png'
+                                '../../../icons/krypton/check.svg'
                             ]
                             anchors.centerIn: parent
                             width: 14

@@ -73,7 +73,7 @@ Pane {
                             wrapMode: Text.Wrap
                         }
                         ToolButton {
-                            icon.source: '../../icons/share.png'
+                            icon.source: '../../icons/krypton/share.svg'
                             icon.color: 'transparent'
                             onClicked: {
                                 var dialog = app.genericShareDialog.createObject(root,
@@ -129,7 +129,7 @@ Pane {
                         }
                         ToolButton {
                             visible: !labelContent.editmode
-                            icon.source: '../../icons/pen.png'
+                            icon.source: '../../icons/krypton/edit.svg'
                             icon.color: 'transparent'
                             onClicked: {
                                 labelEdit.text = addressdetails.label
@@ -155,7 +155,7 @@ Pane {
                         }
                         ToolButton {
                             visible: labelContent.editmode
-                            icon.source: '../../icons/closebutton.png'
+                            icon.source: '../../icons/krypton/close.svg'
                             icon.color: 'transparent'
                             onClicked: labelContent.editmode = false
                         }
@@ -216,7 +216,7 @@ Pane {
                                 font.family: FixedFont
                             }
                             ToolButton {
-                                icon.source: '../../icons/share.png'
+                                icon.source: '../../icons/krypton/share.svg'
                                 enabled: modelData
                                 onClicked: {
                                     var dialog = app.genericShareDialog.createObject(root, {
@@ -264,7 +264,7 @@ Pane {
                             color: constants.brandCyan
                         }
                         ToolButton {
-                            icon.source: '../../icons/share.png'
+                            icon.source: '../../icons/krypton/share.svg'
                             visible: addressdetails.privkey
                             onClicked: {
                                 var dialog = app.genericShareDialog.createObject(root, {
@@ -292,20 +292,7 @@ Pane {
                 Layout.preferredWidth: 1
                 text: addressdetails.isFrozen ? qsTr('Unfreeze address') : qsTr('Freeze address')
                 onClicked: addressdetails.freeze(!addressdetails.isFrozen)
-                icon.source: '../../icons/freeze.png'
-            }
-            FlatButton {
-                Layout.fillWidth: true
-                Layout.preferredWidth: 1
-                visible: Daemon.currentWallet.canSignMessage
-                text: qsTr('Sign/Verify')
-                icon.source: '../../icons/pen.png'
-                onClicked: {
-                    var dialog = app.signVerifyMessageDialog.createObject(app, {
-                        address: root.address
-                    })
-                    dialog.open()
-                }
+                icon.source: '../../icons/krypton/freeze.svg'
             }
             FlatButton {
                 Layout.fillWidth: true
@@ -327,7 +314,7 @@ Pane {
                     })
                     confirmdialog.open()
                 }
-                icon.source: '../../icons/delete.png'
+                icon.source: '../../icons/krypton/delete.svg'
             }
         }
     }

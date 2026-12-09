@@ -301,7 +301,7 @@ Pane {
                                 wrapMode: Text.Wrap
                             }
                             ToolButton {
-                                icon.source: '../../icons/share.png'
+                                icon.source: '../../icons/krypton/share.svg'
                                 icon.color: 'transparent'
                                 onClicked: {
                                     var dialog = app.genericShareDialog.createObject(root, {
@@ -343,7 +343,7 @@ Pane {
                                 }
                             }
                             ToolButton {
-                                icon.source: '../../icons/share.png'
+                                icon.source: '../../icons/krypton/share.svg'
                                 icon.color: 'transparent'
                                 onClicked: {
                                     var dialog = app.genericShareDialog.createObject(root, {
@@ -387,7 +387,7 @@ Pane {
                                 }
                             }
                             ToolButton {
-                                icon.source: '../../icons/share.png'
+                                icon.source: '../../icons/krypton/share.svg'
                                 icon.color: 'transparent'
                                 onClicked: {
                                     var dialog = app.genericShareDialog.createObject(root, {
@@ -412,13 +412,13 @@ Pane {
                 Layout.preferredWidth: 1
                 visible: !channeldetails.isBackup
                 text: qsTr('Backup')
-                icon.source: '../../icons/file.png'
+                icon.source: '../../icons/krypton/file.svg'
                 onClicked: {
                     var dialog = app.genericShareDialog.createObject(root, {
                         title: qsTr('Channel Backup for %1').arg(channeldetails.shortCid),
                         text_qr: channeldetails.channelBackup(),
                         text_help: channeldetails.channelBackupHelpText(),
-                        iconSource: Qt.resolvedUrl('../../icons/file.png')
+                        iconSource: Qt.resolvedUrl('../../icons/krypton/file.svg')
                     })
                     dialog.open()
                 }
@@ -429,7 +429,7 @@ Pane {
                 Layout.preferredWidth: 1
                 text: qsTr('Close channel');
                 visible: channeldetails.canClose
-                icon.source: '../../icons/closebutton.png'
+                icon.source: '../../icons/krypton/close.svg'
                 onClicked: {
                     var dialog = closechannel.createObject(root, { channelid: channelid })
                     dialog.open()
@@ -441,7 +441,7 @@ Pane {
                 Layout.preferredWidth: 1
                 text: qsTr('Delete channel');
                 visible: channeldetails.canDelete
-                icon.source: '../../icons/delete.png'
+                icon.source: '../../icons/krypton/delete.svg'
                 onClicked: {
                     var dialog = app.messageDialog.createObject(root, {
                         title: qsTr('Are you sure?'),

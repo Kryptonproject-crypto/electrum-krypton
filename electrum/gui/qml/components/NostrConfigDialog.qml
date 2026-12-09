@@ -84,7 +84,7 @@ ElDialog {
                 ColumnLayout {
                     Layout.alignment: Qt.AlignTop
                     ToolButton {
-                        icon.source: '../../icons/paste.png'
+                        icon.source: '../../icons/krypton/paste.svg'
                         icon.height: constants.iconSizeMedium
                         icon.width: constants.iconSizeMedium
                         onClicked: {

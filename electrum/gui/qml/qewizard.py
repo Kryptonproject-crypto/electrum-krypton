@@ -83,6 +83,7 @@ class QENewWalletWizard(NewWalletWizard, QEAbstractWizard):
             'multisig_cosigner_have_ext': {'gui': 'WCEnterExt'},
             'multisig_cosigner_script_and_derivation': {'gui': 'WCScriptAndDerivation'},
             'imported': {'gui': 'WCImport'},
+            'krypton_core_keys': {'gui': 'WCKryptonCoreKeys'},
             'wallet_password': {'gui': 'WCWalletPassword'}
         })
 

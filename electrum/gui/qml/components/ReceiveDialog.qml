@@ -12,7 +12,7 @@ ElDialog {
     id: dialog
 
     title: qsTr('Receive Payment')
-    iconSource: Qt.resolvedUrl('../../icons/tab_receive.png')
+    iconSource: Qt.resolvedUrl('../../icons/krypton/receive.svg')
 
     property string key
     property bool isLightning: request.isLightning
@@ -111,7 +111,7 @@ ElDialog {
                         Image {
                             Layout.preferredWidth: constants.iconSizeMedium
                             Layout.preferredHeight: constants.iconSizeMedium
-                            source: '../../icons/copy_bw.png'
+                            source: '../../icons/krypton/copy.svg'
                         }
                     }
                     TapHandler {
@@ -188,7 +188,7 @@ ElDialog {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
 
-                icon.source: '../../icons/copy_bw.png'
+                icon.source: '../../icons/krypton/copy.svg'
                 icon.color: 'transparent'
                 text: qsTr('Copy')
                 onClicked: {
@@ -205,7 +205,7 @@ ElDialog {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
 
-                icon.source: '../../icons/share.png'
+                icon.source: '../../icons/krypton/share.svg'
                 text: qsTr('Share')
                 onClicked: {
                     enabled = false

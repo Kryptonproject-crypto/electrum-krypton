@@ -137,7 +137,7 @@ Pane {
             FlatButton {
                 Layout.fillWidth: true
                 text: qsTr('Create Wallet')
-                icon.source: '../../icons/add.png'
+                icon.source: '../../icons/krypton/add.svg'
                 onClicked: {
                     if (Daemon.availableWallets.rowCount() > 0 && Config.walletShouldUseSinglePassword
                         && (!Daemon.singlePassword || Daemon.numWalletsWithPassword(Daemon.singlePassword) < 1)) {

@@ -33,7 +33,7 @@ ElDialog
             Layout.alignment: Qt.AlignCenter
             Layout.preferredWidth: 128
             Layout.preferredHeight: 128
-            source: '../../icons/bug.png'
+            source: '../../icons/krypton/bug.svg'
         }
         Label {
             text: qsTr('Sorry!')

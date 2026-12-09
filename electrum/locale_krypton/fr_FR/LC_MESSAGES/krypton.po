@@ -12,11 +12,23 @@ msgstr "%1 vers la profondeur %2"
 msgid "%1 characters remaining"
 msgstr "%1 caractères restants"
 
+msgid "%1 private keys ready"
+msgstr "%1 clés privées prêtes"
+
+msgid "%1 transactions"
+msgstr "%1 transactions"
+
 msgid "(lagging)"
 msgstr "(en retard)"
 
 msgid "(syncing...)"
 msgstr "(synchronisation...)"
+
+msgid "1 private key ready"
+msgstr "1 clé privée prête"
+
+msgid "1 transaction"
+msgstr "1 transaction"
 
 msgid "1. Krypton Wallet is free software, distributed under the MIT licence. It is a fork of Electrum, adapted for the Krypton network, and is not affiliated with Electrum Technologies GmbH. The software is provided as is, without warranty of any kind.\n\n2. This is not a bank and not a financial service. Your keys stay on your device: nobody else can access your funds, and nobody can freeze them or reverse a transaction. A payment sent to the wrong address is lost for good.\n\n3. Back up your seed phrase. It is the only way to recover your wallet if you lose or reset your device. Write it down offline and never share it or type it into a website.\n\n4. There is no private support. Questions are answered publicly, on GitHub or in the community channels. Anyone contacting you privately claiming to be 'Krypton support' and asking for your seed phrase is trying to steal your coins."
 msgstr "1. Krypton Wallet est un logiciel libre, distribué sous licence MIT. C'est un fork d'Electrum, adapté au réseau Krypton, sans affiliation avec Electrum Technologies GmbH. Le logiciel est fourni tel quel, sans aucune garantie.\n\n2. Ce n'est ni une banque ni un service financier. Vos clés restent sur votre appareil : personne d'autre ne peut accéder à vos fonds, ni les bloquer, ni annuler une transaction. Un paiement envoyé à une mauvaise adresse est définitivement perdu.\n\n3. Sauvegardez votre phrase de récupération. C'est le seul moyen de récupérer votre portefeuille si vous perdez ou réinitialisez votre appareil. Notez-la hors ligne et ne la partagez jamais, ne la saisissez jamais sur un site web.\n\n4. Il n'y a pas de support privé. Les questions reçoivent une réponse publique, sur GitHub ou dans les canaux de la communauté. Toute personne qui vous contacte en privé en se présentant comme le « support Krypton » et vous demande votre phrase de récupération cherche à voler vos fonds."
@@ -78,6 +90,9 @@ msgstr "Adresses/Pièces"
 msgid "All on-chain funds"
 msgstr "Tous les fonds on-chain"
 
+msgid "All the KYP held by these private keys will be sent to this wallet, in a single transaction."
+msgstr "Tous les KYP détenus par ces clés privées seront envoyés vers ce portefeuille, en une seule transaction."
+
 msgid "Amount is above maximum channel size: {}"
 msgstr "Le montant dépasse la taille maximale du canal : {}"
 
@@ -98,6 +113,9 @@ msgstr "Montant envoyé on-chain"
 
 msgid "Amount to send"
 msgstr "Montant à envoyer"
+
+msgid "Amount to transfer"
+msgstr "Montant à transférer"
 
 msgid "Are you sure you want to delete this address from the wallet?"
 msgstr "Voulez-vous vraiment supprimer cette adresse du portefeuille ?"
@@ -330,6 +348,9 @@ msgstr "Continuer"
 msgid "Copied!"
 msgstr "Copié !"
 
+msgid "Copy the key that is displayed and paste it below. Repeat for each address."
+msgstr "Copiez la clé affichée et collez-la ci-dessous. Recommencez pour chaque adresse."
+
 msgid "Cosigner #%1 of %2"
 msgstr "Cosignataire n°%1 sur %2"
 
@@ -429,6 +450,9 @@ msgstr "Voulez-vous effectuer un échange ?"
 msgid "Electrum seeds are the default seed type."
 msgstr "Les phrases Electrum sont le type de phrase par défaut."
 
+msgid "Empty"
+msgstr "Vide"
+
 msgid "Enable Lightning"
 msgstr "Activer Lightning"
 
@@ -470,6 +494,12 @@ msgstr "Saisissez la liste des relais Nostr"
 
 msgid "Enter the list of private keys to sweep into this wallet"
 msgstr "Saisissez la liste des clés privées à balayer vers ce portefeuille"
+
+msgid "Enter the private keys to sweep into this wallet (one per line)"
+msgstr "Saisissez les clés privées à balayer vers ce portefeuille (une par ligne)"
+
+msgid "Enter the words of your Krypton Wallet recovery phrase, separated by spaces. Your addresses will start with kyp1."
+msgstr "Saisissez les mots de votre phrase de récupération Krypton Wallet, séparés par des espaces. Vos adresses commenceront par kyp1."
 
 msgid "Enter your custom word(s)"
 msgstr "Saisissez vos mots personnalisés"
@@ -600,6 +630,9 @@ msgstr "Pour que ce portefeuille ait des canaux récupérables, fermez vos canau
 msgid "If you want to have recoverable channels, you must create a new wallet with an Electrum seed"
 msgstr "Pour avoir des canaux récupérables, créez un nouveau portefeuille avec une phrase de récupération Electrum"
 
+msgid "If your wallet is encrypted, unlock it first:"
+msgstr "Si votre portefeuille est chiffré, déverrouillez-le d'abord :"
+
 msgid "Import Channel Backup?"
 msgstr "Importer la sauvegarde de canal ?"
 
@@ -612,6 +645,9 @@ msgstr "Importer d'autres clés"
 msgid "Import addresses or private keys"
 msgstr "Importer des adresses ou des clés privées"
 
+msgid "Import from Krypton Core"
+msgstr "Importer depuis Krypton Core"
+
 msgid "Import funds from a private key"
 msgstr "Importer des fonds depuis une clé privée"
 
@@ -620,6 +656,9 @@ msgstr "Adresses importées"
 
 msgid "Imported keys"
 msgstr "Clés importées"
+
+msgid "In Krypton Core, open the menu Window > Console."
+msgstr "Dans Krypton Core, ouvrez le menu Fenêtre > Console."
 
 msgid "In addition to your history server, Krypton Wallet will try to maintain connections with extra servers, in order to download block headers and find out the longest blockchain. These servers are only used for block header notifications and fee estimates; they do not learn your wallet addresses. Getting block headers from multiple sources is useful to detect lagging servers and forks. Fork detection is security-critical for determining number of confirmations."
 msgstr "En plus de votre serveur d'historique, Krypton Wallet maintient des connexions avec d'autres serveurs pour télécharger les en-têtes de blocs et identifier la plus longue chaîne. Ces serveurs ne servent qu'aux notifications d'en-têtes et aux estimations de frais ; ils ne connaissent pas vos adresses. Obtenir les en-têtes de plusieurs sources permet de détecter les serveurs en retard et les forks, ce qui est essentiel pour compter les confirmations."
@@ -774,6 +813,9 @@ msgstr "Montant minimal requis : {}"
 msgid "Minimum withdrawal amount: %1"
 msgstr "Montant minimal de retrait : %1"
 
+msgid "Move the KYP of your Krypton Core wallet to a new wallet with a recovery phrase."
+msgstr "Transférez les KYP de votre portefeuille Krypton Core vers un nouveau portefeuille avec phrase de récupération."
+
 msgid "Move the slider to increase your transaction's fee. This will improve its position in the mempool"
 msgstr "Déplacez le curseur pour augmenter les frais de votre transaction. Cela améliorera sa position dans le mempool"
 
@@ -791,6 +833,9 @@ msgstr "Configuration réseau"
 
 msgid "Network error"
 msgstr "Erreur réseau"
+
+msgid "Never share your private keys. They are only used on this device to move your funds, and are not stored."
+msgstr "Ne partagez jamais vos clés privées. Elles servent uniquement sur cet appareil à transférer vos fonds et ne sont pas enregistrées."
 
 msgid "New Wallet"
 msgstr "Nouveau portefeuille"
@@ -855,6 +900,9 @@ msgstr "Ce n'est pas une clé maîtresse"
 msgid "Not loaded"
 msgstr "Non chargé"
 
+msgid "Not used yet"
+msgstr "Pas encore utilisée"
+
 msgid "Note: this wallet can sign, but has not signed this transaction yet"
 msgstr "Remarque : ce portefeuille peut signer, mais n'a pas encore signé cette transaction"
 
@@ -884,6 +932,9 @@ msgstr "On-chain"
 
 msgid "Onchain address"
 msgstr "Adresse on-chain"
+
+msgid "One key per line"
+msgstr "Une clé par ligne"
 
 msgid "Open Channel..."
 msgstr "Ouvrir le canal..."
@@ -935,6 +986,9 @@ msgstr "Les mots de passe ne correspondent pas"
 
 msgid "Paste"
 msgstr "Coller"
+
+msgid "Paste a private key exported from Krypton Core (dumpprivkey). Funds are looked for on all the addresses of the key: K..., k... and kyp1..."
+msgstr "Collez une clé privée exportée de Krypton Core (dumpprivkey). Les fonds sont recherchés sur toutes les adresses de la clé : K..., k... et kyp1..."
 
 msgid "Paste from clipboard"
 msgstr "Coller depuis le presse-papiers"
@@ -995,6 +1049,9 @@ msgstr "Présentez cette transaction au cosignataire suivant."
 
 msgid "Present this transaction to the signing wallet."
 msgstr "Présentez cette transaction au portefeuille signataire."
+
+msgid "Private keys"
+msgstr "Clés privées"
 
 msgid "Problem deleting wallet"
 msgstr "Problème lors de la suppression du portefeuille"
@@ -1157,6 +1214,9 @@ msgstr "Scannez pour payer avec n'importe quel portefeuille Krypton"
 
 msgid "Scanning for accounts..."
 msgstr "Recherche de comptes..."
+
+msgid "Search an address or a label"
+msgstr "Rechercher une adresse ou une étiquette"
 
 msgid "Security"
 msgstr "Sécurité"
@@ -1350,6 +1410,15 @@ msgstr "Ce canal sera utilisable après %1 confirmations"
 msgid "This invoice was already paid"
 msgstr "Cette facture a déjà été payée"
 
+msgid "This is an address, not a private key. In Krypton Core, use dumpprivkey to get the key of this address."
+msgstr "Ceci est une adresse, pas une clé privée. Dans Krypton Core, utilisez dumpprivkey pour obtenir la clé de cette adresse."
+
+msgid "This is not a Krypton Wallet recovery phrase. Only Krypton Wallet seeds (addresses starting with kyp1) are supported."
+msgstr "Ce n'est pas une phrase de récupération Krypton Wallet. Seules les phrases Krypton Wallet (adresses commençant par kyp1) sont acceptées."
+
+msgid "This is not a valid Krypton private key."
+msgstr "Ce n'est pas une clé privée Krypton valide."
+
 msgid "This means that you must save a backup of your wallet every time you create a new channel."
 msgstr "Vous devez donc sauvegarder votre portefeuille à chaque création de canal."
 
@@ -1479,11 +1548,20 @@ msgstr "Transaction partiellement signée par ce portefeuille. Présentez ce QR 
 msgid "Transaction was broadcast successfully"
 msgstr "Transaction diffusée avec succès"
 
+msgid "Transfer"
+msgstr "Transférer"
+
+msgid "Transfer of your KYP from Krypton Core to this wallet"
+msgstr "Transfert de vos KYP depuis Krypton Core vers ce portefeuille"
+
 msgid "Trustedcoin"
 msgstr "Trustedcoin"
 
 msgid "Tx Output"
 msgstr "Sortie de transaction"
+
+msgid "Type dumpprivkey followed by the address that holds your KYP:"
+msgstr "Tapez dumpprivkey suivi de l'adresse qui contient vos KYP :"
 
 msgid "Type or paste a KYP address manually"
 msgstr "Tapez ou collez une adresse KYP manuellement"
@@ -1517,6 +1595,9 @@ msgstr "Utilisez la caméra pour scanner une adresse ou une demande de paiement"
 
 msgid "Use the password of any existing wallet."
 msgstr "Utilisez le mot de passe d'un portefeuille existant."
+
+msgid "Used"
+msgstr "Utilisées"
 
 msgid "User Interface"
 msgstr "Interface"
@@ -1640,6 +1721,9 @@ msgstr "Vous devriez avoir au moins %1 on-chain pour pouvoir récupérer les sor
 
 msgid "You still need to sign and broadcast this transaction."
 msgstr "Vous devez encore signer et diffuser cette transaction."
+
+msgid "Your KYP will be moved to a new wallet protected by a recovery phrase. Your Krypton Core wallet is not modified."
+msgstr "Vos KYP seront transférés vers un nouveau portefeuille protégé par une phrase de récupération. Votre portefeuille Krypton Core n'est pas modifié."
 
 msgid "Your addresses and coins"
 msgstr "Vos adresses et vos pièces"

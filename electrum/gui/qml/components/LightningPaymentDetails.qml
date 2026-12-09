@@ -101,7 +101,7 @@ Pane {
                     }
                     ToolButton {
                         visible: !labelContent.editmode
-                        icon.source: '../../icons/pen.png'
+                        icon.source: '../../icons/krypton/edit.svg'
                         icon.color: 'transparent'
                         onClicked: {
                             labelEdit.text = lnpaymentdetails.label
@@ -127,7 +127,7 @@ Pane {
                     }
                     ToolButton {
                         visible: labelContent.editmode
-                        icon.source: '../../icons/closebutton.png'
+                        icon.source: '../../icons/krypton/close.svg'
                         icon.color: 'transparent'
                         onClicked: labelContent.editmode = false
                     }
@@ -162,7 +162,7 @@ Pane {
                         wrapMode: Text.Wrap
                     }
                     ToolButton {
-                        icon.source: '../../icons/share.png'
+                        icon.source: '../../icons/krypton/share.svg'
                         icon.color: 'transparent'
                         onClicked: {
                             var dialog = app.genericShareDialog.createObject(root,
@@ -197,7 +197,7 @@ Pane {
                         wrapMode: Text.Wrap
                     }
                     ToolButton {
-                        icon.source: '../../icons/share.png'
+                        icon.source: '../../icons/krypton/share.svg'
                         icon.color: 'transparent'
                         onClicked: {
                             var dialog = app.genericShareDialog.createObject(root,

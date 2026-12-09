@@ -69,7 +69,7 @@ ElDialog {
                 ColumnLayout {
                     Layout.alignment: Qt.AlignTop
                     ToolButton {
-                        icon.source: '../../icons/paste.png'
+                        icon.source: '../../icons/krypton/paste.svg'
                         icon.height: constants.iconSizeMedium
                         icon.width: constants.iconSizeMedium
                         onClicked: {
@@ -81,7 +81,7 @@ ElDialog {
                         }
                     }
                     ToolButton {
-                        icon.source: '../../icons/qrcode.png'
+                        icon.source: '../../icons/krypton/qrcode.svg'
                         icon.height: constants.iconSizeMedium
                         icon.width: constants.iconSizeMedium
                         onClicked: {
@@ -112,7 +112,7 @@ ElDialog {
 
         FlatButton {
             Layout.fillWidth: true
-            icon.source: '../../icons/add.png'
+            icon.source: '../../icons/krypton/add.svg'
             text: qsTr('Import')
             enabled: valid
             onClicked: doAccept()

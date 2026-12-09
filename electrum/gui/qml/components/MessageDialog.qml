@@ -9,8 +9,8 @@ ElDialog {
     id: dialog
     title: yesno ? qsTr("Question") : qsTr("Message")
     iconSource: yesno
-        ? Qt.resolvedUrl('../../icons/question.png')
-        : Qt.resolvedUrl('../../icons/info.png')
+        ? Qt.resolvedUrl('../../icons/krypton/question.svg')
+        : Qt.resolvedUrl('../../icons/krypton/info.svg')
 
     property bool yesno: false
     property alias text: message.text
@@ -68,7 +68,7 @@ ElDialog {
                 Layout.preferredWidth: 1
                 textUnderIcon: false
                 text: qsTr('No')
-                icon.source: Qt.resolvedUrl('../../icons/closebutton.png')
+                icon.source: Qt.resolvedUrl('../../icons/krypton/close.svg')
                 visible: yesno
                 onClicked: doReject()
             }

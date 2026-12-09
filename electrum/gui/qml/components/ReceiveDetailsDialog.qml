@@ -12,7 +12,7 @@ ElDialog {
     id: dialog
 
     title: qsTr('Create Invoice')
-    iconSource: Qt.resolvedUrl('../../icons/tab_receive.png')
+    iconSource: Qt.resolvedUrl('../../icons/krypton/receive.svg')
 
     property alias amount: amountBtc.text
     property alias description: message.text

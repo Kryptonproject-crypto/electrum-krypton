@@ -17,6 +17,11 @@ on:
         default: 'arm64-v8a'
         type: choice
         options: [arm64-v8a, armeabi-v7a, x86_64]
+      release_version:
+        description: 'GitHub release: version to publish with the APK, e.g. 1.3.0 (empty = no release)'
+        required: false
+        default: ''
+        type: string
       play_track:
         description: 'Google Play: upload the AAB to this track (needs the PLAY_SERVICE_ACCOUNT_JSON secret)'
         required: false
@@ -77,6 +82,8 @@ jobs:
     name: "build: Android (${{ inputs.android_arch || 'arm64-v8a' }})"
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.target == 'all' || inputs.target == 'android' }}
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write   # only used by the 'Publish GitHub release' step
     timeout-minutes: 180
     env:
       APK_ARCH: ${{ inputs.android_arch || 'arm64-v8a' }}
@@ -217,6 +224,42 @@ jobs:
           retention-days: ${{ env.ARTIFACT_RETENTION }}
           if-no-files-found: error
           compression-level: 0
+
+      # Optional: publish a GitHub release with the APK (Actions > builds >
+      # Run workflow, fill 'release_version'). The version must match
+      # KRYPTON_WALLET_VERSION in electrum/version.py; the notes are the first
+      # section of RELEASE-NOTES.
+      - name: Publish GitHub release
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.release_version != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.release_version }}
+        run: |
+          set -euo pipefail
+          APP_VERSION=$(sed -n "s/^KRYPTON_WALLET_VERSION = '\([^']*\)'.*/\1/p" electrum/version.py)
+          if [ "$VERSION" != "$APP_VERSION" ]; then
+            echo "::error::release_version $VERSION does not match KRYPTON_WALLET_VERSION $APP_VERSION"; exit 1
+          fi
+          TAG="v$VERSION"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::error::release $TAG already exists"; exit 1
+          fi
+          APK=$(ls dist/*-release.apk | head -n 1)
+          OUT="KryptonWallet-$VERSION.apk"
+          cp "$APK" "$OUT"
+          SHA=$(sha256sum "$OUT" | cut -d' ' -f1)
+          awk 'NR==1 {print; next} /^# / {exit} {print}' RELEASE-NOTES | sed '1s/^# //' > notes.md
+          {
+            echo
+            echo "### Installation"
+            echo "Download **$OUT** below and open it on your Android phone (Android 8 or newer, 64-bit)."
+            echo "It installs over the previous Krypton Wallet versions; your wallets are kept."
+            echo "Write down your recovery phrase before updating."
+            echo
+            echo "SHA-256: \`$SHA\`"
+          } >> notes.md
+          gh release create "$TAG" "$OUT" --title "Krypton Wallet $VERSION" --notes-file notes.md --target "$GITHUB_SHA"
+          echo "Published https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG"
 
       # Optional: send the AAB to Google Play (Actions > builds > Run workflow,
       # choose a track). Needs the PLAY_SERVICE_ACCOUNT_JSON secret (see

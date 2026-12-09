@@ -26,7 +26,7 @@ ElDialog {
     implicitWidth: parent.width
 
     title: qsTr('Sign/Verify Message')
-    iconSource: Qt.resolvedUrl('../../icons/pen.png')
+    iconSource: Qt.resolvedUrl('../../icons/krypton/edit.svg')
 
     padding: 0
 
@@ -65,7 +65,7 @@ ElDialog {
                     }
                 }
                 ToolButton {
-                    icon.source: '../../icons/paste.png'
+                    icon.source: '../../icons/krypton/paste.svg'
                     icon.color: 'transparent'
                     onClicked: {
                         addressField.text = AppController.clipboardToText()
@@ -95,14 +95,14 @@ ElDialog {
                 ColumnLayout {
                     Layout.alignment: Qt.AlignTop
                     ToolButton {
-                        icon.source: '../../icons/paste.png'
+                        icon.source: '../../icons/krypton/paste.svg'
                         icon.color: 'transparent'
                         onClicked: {
                             plaintext.text = AppController.clipboardToText()
                         }
                     }
                     ToolButton {
-                        icon.source: '../../icons/share.png'
+                        icon.source: '../../icons/krypton/share.svg'
                         icon.color: enabled ? 'transparent' : Material.iconDisabledColor
                         enabled: plaintext.text
                         onClicked: {
@@ -157,14 +157,14 @@ ElDialog {
                 ColumnLayout {
                     Layout.alignment: Qt.AlignTop
                     ToolButton {
-                        icon.source: '../../icons/paste.png'
+                        icon.source: '../../icons/krypton/paste.svg'
                         icon.color: 'transparent'
                         onClicked: {
                             signature.text = AppController.clipboardToText()
                         }
                     }
                     ToolButton {
-                        icon.source: '../../icons/share.png'
+                        icon.source: '../../icons/krypton/share.svg'
                         icon.color: enabled ? 'transparent' : Material.iconDisabledColor
                         enabled: signature.text
                         onClicked: {
@@ -188,7 +188,7 @@ ElDialog {
                 text: qsTr('Sign')
                 visible: Daemon.currentWallet.canSignMessage
                 enabled: _addressMine
-                icon.source: '../../icons/seal.png'
+                icon.source: '../../icons/krypton/sign.svg'
                 onClicked: {
                     Daemon.currentWallet.signMessage(addressField.text, plaintext.text)
                     // emits messageSigned(sig)

@@ -110,7 +110,7 @@ ElDialog {
                             }
                             Image {
                                 Layout.rowSpan: 3
-                                source: Qt.resolvedUrl('../../icons/wallet.png')
+                                source: Qt.resolvedUrl('../../icons/krypton/wallet.svg')
                             }
                             Label {
                                 Layout.columnSpan: 2

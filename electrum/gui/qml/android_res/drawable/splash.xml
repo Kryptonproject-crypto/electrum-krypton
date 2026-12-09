@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Krypton Wallet start-up screen (replaces the p4a qt6 bootstrap one, which
+     drew the presplash bitmap at its raw size on black: too big, cut off).
+     Sizes are in dp, so it looks the same on every screen. Used as the window
+     background and as Qt's splash screen (android.app.splash_screen_drawable).
+     Keep in sync with the cover in components/main.qml. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/krypton_navy" />
+        </shape>
+    </item>
+    <!-- logo, centred -->
+    <item
+        android:width="150dp"
+        android:height="150dp"
+        android:gravity="center"
+        android:drawable="@drawable/krypton_splash_logo" />
+    <!-- "Krypton Wallet / KYP", its centre 139dp below the screen centre -->
+    <item
+        android:width="260dp"
+        android:height="72dp"
+        android:top="278dp"
+        android:gravity="center"
+        android:drawable="@drawable/krypton_splash_text" />
+</layer-list>

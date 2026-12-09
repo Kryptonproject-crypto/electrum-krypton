@@ -12,11 +12,23 @@ msgstr "%1（深度约 %2）"
 msgid "%1 characters remaining"
 msgstr "还可输入 %1 个字符"
 
+msgid "%1 private keys ready"
+msgstr "%1 个私钥已就绪"
+
+msgid "%1 transactions"
+msgstr "%1 笔交易"
+
 msgid "(lagging)"
 msgstr "（落后）"
 
 msgid "(syncing...)"
 msgstr "（同步中...）"
+
+msgid "1 private key ready"
+msgstr "1 个私钥已就绪"
+
+msgid "1 transaction"
+msgstr "1 笔交易"
 
 msgid "1. Krypton Wallet is free software, distributed under the MIT licence. It is a fork of Electrum, adapted for the Krypton network, and is not affiliated with Electrum Technologies GmbH. The software is provided as is, without warranty of any kind.\n\n2. This is not a bank and not a financial service. Your keys stay on your device: nobody else can access your funds, and nobody can freeze them or reverse a transaction. A payment sent to the wrong address is lost for good.\n\n3. Back up your seed phrase. It is the only way to recover your wallet if you lose or reset your device. Write it down offline and never share it or type it into a website.\n\n4. There is no private support. Questions are answered publicly, on GitHub or in the community channels. Anyone contacting you privately claiming to be 'Krypton support' and asking for your seed phrase is trying to steal your coins."
 msgstr "1. Krypton Wallet 是基于 MIT 许可证发布的自由软件。它是 Electrum 的分支，专为 Krypton 网络改编，与 Electrum Technologies GmbH 无关。本软件按“原样”提供，不附带任何形式的担保。\n\n2. 这不是银行，也不是金融服务。您的密钥保存在您的设备上：任何人都无法访问、冻结您的资金，也无法撤销交易。发送到错误地址的付款将永久丢失。\n\n3. 请备份您的助记词。如果设备丢失或被重置，这是恢复钱包的唯一方式。请离线抄写，切勿分享，也切勿在任何网站上输入。\n\n4. 没有私人客服。所有问题都会在 GitHub 或社区频道中公开解答。任何私下联系您、自称“Krypton 客服”并索要助记词的人，都是想盗取您的资产。"
@@ -78,6 +90,9 @@ msgstr "地址/币"
 msgid "All on-chain funds"
 msgstr "全部链上资金"
 
+msgid "All the KYP held by these private keys will be sent to this wallet, in a single transaction."
+msgstr "这些私钥持有的全部 KYP 将通过一笔交易发送到此钱包。"
+
 msgid "Amount is above maximum channel size: {}"
 msgstr "金额超过通道最大容量：{}"
 
@@ -98,6 +113,9 @@ msgstr "链上发送金额"
 
 msgid "Amount to send"
 msgstr "发送金额"
+
+msgid "Amount to transfer"
+msgstr "转账金额"
 
 msgid "Are you sure you want to delete this address from the wallet?"
 msgstr "确定要从钱包中删除此地址吗？"
@@ -330,6 +348,9 @@ msgstr "继续"
 msgid "Copied!"
 msgstr "已复制！"
 
+msgid "Copy the key that is displayed and paste it below. Repeat for each address."
+msgstr "复制显示的私钥并粘贴到下方。每个地址重复此操作。"
+
 msgid "Cosigner #%1 of %2"
 msgstr "共同签名人 %1/%2"
 
@@ -429,6 +450,9 @@ msgstr "是否进行兑换？"
 msgid "Electrum seeds are the default seed type."
 msgstr "Electrum 助记词是默认的助记词类型。"
 
+msgid "Empty"
+msgstr "已清空"
+
 msgid "Enable Lightning"
 msgstr "启用闪电网络"
 
@@ -470,6 +494,12 @@ msgstr "输入 Nostr 中继列表"
 
 msgid "Enter the list of private keys to sweep into this wallet"
 msgstr "输入要转入此钱包的私钥列表"
+
+msgid "Enter the private keys to sweep into this wallet (one per line)"
+msgstr "输入要扫入此钱包的私钥（每行一个）"
+
+msgid "Enter the words of your Krypton Wallet recovery phrase, separated by spaces. Your addresses will start with kyp1."
+msgstr "请输入您的 Krypton Wallet 助记词，单词之间用空格分隔。您的地址将以 kyp1 开头。"
 
 msgid "Enter your custom word(s)"
 msgstr "输入您的自定义词"
@@ -600,6 +630,9 @@ msgstr "如需让此钱包拥有可恢复的通道，请关闭现有通道并通
 msgid "If you want to have recoverable channels, you must create a new wallet with an Electrum seed"
 msgstr "如需可恢复的通道，请使用 Electrum 助记词创建新钱包"
 
+msgid "If your wallet is encrypted, unlock it first:"
+msgstr "如果您的钱包已加密，请先解锁："
+
 msgid "Import Channel Backup?"
 msgstr "导入通道备份？"
 
@@ -612,6 +645,9 @@ msgstr "导入更多密钥"
 msgid "Import addresses or private keys"
 msgstr "导入地址或私钥"
 
+msgid "Import from Krypton Core"
+msgstr "从 Krypton Core 导入"
+
 msgid "Import funds from a private key"
 msgstr "从私钥导入资金"
 
@@ -620,6 +656,9 @@ msgstr "导入的地址"
 
 msgid "Imported keys"
 msgstr "导入的密钥"
+
+msgid "In Krypton Core, open the menu Window > Console."
+msgstr "在 Krypton Core 中，打开菜单 窗口 > 控制台。"
 
 msgid "In addition to your history server, Krypton Wallet will try to maintain connections with extra servers, in order to download block headers and find out the longest blockchain. These servers are only used for block header notifications and fee estimates; they do not learn your wallet addresses. Getting block headers from multiple sources is useful to detect lagging servers and forks. Fork detection is security-critical for determining number of confirmations."
 msgstr "除历史服务器外，Krypton Wallet 还会连接其他服务器，以下载区块头并找出最长链。这些服务器只用于区块头通知和手续费估算，不会知道您的钱包地址。从多个来源获取区块头有助于发现落后的服务器和分叉，这对确认数的计算至关重要。"
@@ -774,6 +813,9 @@ msgstr "最低金额：{}"
 msgid "Minimum withdrawal amount: %1"
 msgstr "最低提现金额：%1"
 
+msgid "Move the KYP of your Krypton Core wallet to a new wallet with a recovery phrase."
+msgstr "将您 Krypton Core 钱包中的 KYP 转入一个带助记词的新钱包。"
+
 msgid "Move the slider to increase your transaction's fee. This will improve its position in the mempool"
 msgstr "拖动滑块提高交易手续费，以提升其在内存池中的排序"
 
@@ -791,6 +833,9 @@ msgstr "网络配置"
 
 msgid "Network error"
 msgstr "网络错误"
+
+msgid "Never share your private keys. They are only used on this device to move your funds, and are not stored."
+msgstr "切勿泄露您的私钥。私钥仅在本设备上用于转移资金，不会被保存。"
 
 msgid "New Wallet"
 msgstr "新建钱包"
@@ -855,6 +900,9 @@ msgstr "不是主密钥"
 msgid "Not loaded"
 msgstr "未加载"
 
+msgid "Not used yet"
+msgstr "尚未使用"
+
 msgid "Note: this wallet can sign, but has not signed this transaction yet"
 msgstr "注意：此钱包可以签名，但尚未签署此交易"
 
@@ -884,6 +932,9 @@ msgstr "链上"
 
 msgid "Onchain address"
 msgstr "链上地址"
+
+msgid "One key per line"
+msgstr "每行一个私钥"
 
 msgid "Open Channel..."
 msgstr "打开通道..."
@@ -935,6 +986,9 @@ msgstr "两次输入的密码不一致"
 
 msgid "Paste"
 msgstr "粘贴"
+
+msgid "Paste a private key exported from Krypton Core (dumpprivkey). Funds are looked for on all the addresses of the key: K..., k... and kyp1..."
+msgstr "粘贴从 Krypton Core 导出的私钥（dumpprivkey）。将在该私钥的所有地址上查找资金：K...、k... 和 kyp1..."
 
 msgid "Paste from clipboard"
 msgstr "从剪贴板粘贴"
@@ -995,6 +1049,9 @@ msgstr "请将此交易提交给下一位共同签名人。"
 
 msgid "Present this transaction to the signing wallet."
 msgstr "请将此交易提交给签名钱包。"
+
+msgid "Private keys"
+msgstr "私钥"
 
 msgid "Problem deleting wallet"
 msgstr "删除钱包时出错"
@@ -1157,6 +1214,9 @@ msgstr "使用任意 Krypton 钱包扫码付款"
 
 msgid "Scanning for accounts..."
 msgstr "正在扫描账户..."
+
+msgid "Search an address or a label"
+msgstr "搜索地址或标签"
 
 msgid "Security"
 msgstr "安全"
@@ -1350,6 +1410,15 @@ msgstr "此通道将在 %1 次确认后可用"
 msgid "This invoice was already paid"
 msgstr "此发票已支付"
 
+msgid "This is an address, not a private key. In Krypton Core, use dumpprivkey to get the key of this address."
+msgstr "这是一个地址，而不是私钥。请在 Krypton Core 中使用 dumpprivkey 获取该地址的私钥。"
+
+msgid "This is not a Krypton Wallet recovery phrase. Only Krypton Wallet seeds (addresses starting with kyp1) are supported."
+msgstr "这不是 Krypton Wallet 助记词。仅支持 Krypton Wallet 助记词（以 kyp1 开头的地址）。"
+
+msgid "This is not a valid Krypton private key."
+msgstr "这不是有效的 Krypton 私钥。"
+
 msgid "This means that you must save a backup of your wallet every time you create a new channel."
 msgstr "这意味着每次创建新通道时都必须备份钱包。"
 
@@ -1479,11 +1548,20 @@ msgstr "此钱包已部分签署交易，请将此二维码出示给下一位共
 msgid "Transaction was broadcast successfully"
 msgstr "交易广播成功"
 
+msgid "Transfer"
+msgstr "转账"
+
+msgid "Transfer of your KYP from Krypton Core to this wallet"
+msgstr "将您的 KYP 从 Krypton Core 转入此钱包"
+
 msgid "Trustedcoin"
 msgstr "Trustedcoin"
 
 msgid "Tx Output"
 msgstr "交易输出"
+
+msgid "Type dumpprivkey followed by the address that holds your KYP:"
+msgstr "输入 dumpprivkey，后接存有您 KYP 的地址："
 
 msgid "Type or paste a KYP address manually"
 msgstr "手动输入或粘贴 KYP 地址"
@@ -1517,6 +1595,9 @@ msgstr "使用相机扫描地址或付款请求"
 
 msgid "Use the password of any existing wallet."
 msgstr "请使用任一现有钱包的密码。"
+
+msgid "Used"
+msgstr "已使用"
 
 msgid "User Interface"
 msgstr "用户界面"
@@ -1640,6 +1721,9 @@ msgstr "您应至少持有 %1 的链上资金，才能转出通道输出。"
 
 msgid "You still need to sign and broadcast this transaction."
 msgstr "您仍需签名并广播此交易。"
+
+msgid "Your KYP will be moved to a new wallet protected by a recovery phrase. Your Krypton Core wallet is not modified."
+msgstr "您的 KYP 将被转入一个受助记词保护的新钱包。您的 Krypton Core 钱包不会被修改。"
 
 msgid "Your addresses and coins"
 msgstr "您的地址和币"

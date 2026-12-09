@@ -196,6 +196,40 @@ Item {
         dialog.open()
     }
 
+    // Krypton Wallet: sweep the Krypton Core keys entered in the new wallet
+    // wizard into the new wallet, once it is loaded, connected and in sync
+    function maybeStartCoreSweep() {
+        var pending = app.pendingCoreSweep
+        if (!pending || !Daemon.currentWallet)
+            return
+        if (Daemon.currentWallet.name != pending.wallet)
+            return
+        if (!Network.isConnected || Daemon.currentWallet.synchronizing)
+            return  // coreSweepTimer checks again
+        app.pendingCoreSweep = null
+        var finalizerDialog = confirmSweepDialog.createObject(mainView, {
+            privateKeys: pending.keys,
+            title: qsTr('Import from Krypton Core'),
+            message: qsTr('Transfer of your KYP from Krypton Core to this wallet'),
+            showOptions: false,
+            amountLabelText: qsTr('Amount to transfer'),
+            sendButtonText: qsTr('Transfer')
+        })
+        finalizerDialog.accepted.connect(function() {
+            console.log('Sending Krypton Core import transaction')
+            finalizerDialog.finalizer.send()
+        })
+        finalizerDialog.open()
+    }
+
+    Timer {
+        id: coreSweepTimer
+        interval: 2000
+        repeat: true
+        running: app.pendingCoreSweep !== null
+        onTriggered: maybeStartCoreSweep()
+    }
+
     property QtObject menu: KryptonMenu {
         id: menu
 
@@ -219,20 +253,9 @@ Item {
         }
         // Krypton : pas de reseau Lightning, entree 'Channels' retiree
 
-        KryptonMenuItem {
-            iconSource: Qt.resolvedUrl('../../icons/krypton/sign.svg')
-            description: qsTr('Prove you own an address')
-            action: Action {
-                text: Daemon.currentWallet.canSignMessage
-                    ? qsTr('Sign/Verify Message')
-                    : qsTr('Verify Message')
-                onTriggered: {
-                    var dialog = app.signVerifyMessageDialog.createObject(app)
-                    dialog.open()
-                    menu.deselect()
-                }
-            }
-        }
+        // Krypton : 'Sign/Verify Message' retire. Krypton Core ne verifie que
+        // les signatures d'adresses P2PKH (K...), jamais celles des adresses
+        // kyp1 de ce wallet : l'outil n'avait pas d'usage pour l'utilisateur.
 
         KryptonMenuItem {
             iconSource: Qt.resolvedUrl('../../icons/krypton/sweep.svg')
@@ -303,7 +326,7 @@ Item {
                     id: receiveButton
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
-                    icon.source: '../../icons/tab_receive.png'
+                    icon.source: '../../icons/krypton/receive.svg'
                     text: qsTr('Receive')
                     gradientStart: constants.brandCyan
                     gradientEnd: constants.brandBlue
@@ -321,7 +344,7 @@ Item {
                 KryptonActionButton {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
-                    icon.source: '../../icons/tab_send.png'
+                    icon.source: '../../icons/krypton/send.svg'
                     text: qsTr('Send')
                     gradientStart: constants.brandBlue
                     gradientEnd: constants.brandViolet

@@ -18,7 +18,7 @@ ElDialog {
     signal invoiceAmountChanged
 
     title: invoice.invoiceType == Invoice.OnchainInvoice ? qsTr('Send KYP') : qsTr('Lightning Invoice')
-    iconSource: Qt.resolvedUrl('../../icons/tab_send.png')
+    iconSource: Qt.resolvedUrl('../../icons/krypton/send.svg')
 
     padding: 0
 
@@ -96,7 +96,7 @@ ElDialog {
                             wrapMode: Text.Wrap
                         }
                         ToolButton {
-                            icon.source: '../../icons/share.png'
+                            icon.source: '../../icons/krypton/share.svg'
                             icon.color: 'transparent'
                             onClicked: {
                                 var dialog = app.genericShareDialog.createObject(app, {
@@ -341,7 +341,7 @@ ElDialog {
                             wrapMode: Text.Wrap
                         }
                         ToolButton {
-                            icon.source: '../../icons/share.png'
+                            icon.source: '../../icons/krypton/share.svg'
                             icon.color: 'transparent'
                             enabled: pubkeyLabel.text
                             onClicked: {
@@ -379,7 +379,7 @@ ElDialog {
                             wrapMode: Text.Wrap
                         }
                         ToolButton {
-                            icon.source: '../../icons/share.png'
+                            icon.source: '../../icons/krypton/share.svg'
                             icon.color: 'transparent'
                             enabled: paymenthashLabel.text
                             onClicked: {
@@ -447,7 +447,7 @@ ElDialog {
                             wrapMode: Text.Wrap
                         }
                         ToolButton {
-                            icon.source: '../../icons/share.png'
+                            icon.source: '../../icons/krypton/share.svg'
                             icon.color: 'transparent'
                             onClicked: {
                                 var dialog = app.genericShareDialog.createObject(app, {
@@ -469,7 +469,7 @@ ElDialog {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 text: qsTr('Save')
-                icon.source: '../../icons/save.png'
+                icon.source: '../../icons/krypton/save.svg'
                 enabled: !invoice.isSaved && invoice.canSave
                 onClicked: {
                     if (invoice.amount.isEmpty) {

@@ -166,6 +166,12 @@ async def sweep_preparations(
                 # WIF serialization does not distinguish p2pkh and p2pk
                 # we also search for pay-to-pubkey outputs
                 await group.spawn(find_utxos_for_privkey('p2pk', privkey, compressed))
+                if compressed:
+                    # Krypton Core exports plain WIF keys for all its address
+                    # types: also look for the P2SH-segwit ('k...'/'A...') and
+                    # native segwit ('kyp1...') addresses of the same key
+                    await group.spawn(find_utxos_for_privkey('p2wpkh-p2sh', privkey, compressed))
+                    await group.spawn(find_utxos_for_privkey('p2wpkh', privkey, compressed))
     if not inputs:
         raise UserFacingException(_('No inputs found.'))
     return inputs, keypairs

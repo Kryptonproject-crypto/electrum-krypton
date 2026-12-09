@@ -211,7 +211,7 @@ Pane {
                 text: qsTr('Lightning swap');
                 visible: Daemon.currentWallet.isLightning
                 enabled: Daemon.currentWallet.lightningCanSend.satsInt > 0 || Daemon.currentWallet.lightningCanReceive.satsInt > 0
-                icon.source: Qt.resolvedUrl('../../icons/update.png')
+                icon.source: Qt.resolvedUrl('../../icons/krypton/refresh.svg')
                 onClicked: app.startSwap()
             }
 

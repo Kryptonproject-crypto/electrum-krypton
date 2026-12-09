@@ -47,7 +47,7 @@ ElDialog {
             id: button
             Layout.fillWidth: true
             text: qsTr('Cancel')
-            icon.source: '../../icons/closebutton.png'
+            icon.source: '../../icons/krypton/close.svg'
             onClicked: doReject()
         }
     }

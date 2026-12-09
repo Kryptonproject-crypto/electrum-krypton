@@ -19,7 +19,7 @@ ElDialog {
     property alias sendButtonText: sendButton.text
 
     title: qsTr('Transaction Fee')
-    iconSource: Qt.resolvedUrl('../../icons/question.png')
+    iconSource: Qt.resolvedUrl('../../icons/krypton/question.svg')
 
     // copy these to finalizer
     onAddressChanged: finalizer.address = address

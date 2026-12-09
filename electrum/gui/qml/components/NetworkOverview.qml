@@ -80,7 +80,7 @@ Pane {
                             }
                             Label {
                                 Layout.fillWidth: true
-                                text: Network.status
+                                text: Network.isConnected ? qsTr('Connected') : qsTr('Not connected')
                                 font.pixelSize: constants.fontSizeSmall
                                 font.bold: true
                                 font.capitalization: Font.AllUppercase
@@ -286,7 +286,7 @@ Pane {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 text: qsTr('Server Settings');
-                icon.source: '../../icons/network.png'
+                icon.source: '../../icons/krypton/network.svg'
                 onClicked: {
                     var dialog = serverConfig.createObject(root)
                     dialog.open()
@@ -297,22 +297,13 @@ Pane {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 text: qsTr('Proxy Settings');
-                icon.source: '../../icons/status_connected_proxy.png'
+                icon.source: '../../icons/krypton/proxy.svg'
                 onClicked: {
                     var dialog = proxyConfig.createObject(root)
                     dialog.open()
                 }
             }
-            FlatButton {
-                Layout.fillWidth: true
-                Layout.preferredWidth: 1
-                text: qsTr('Nostr Settings');
-                icon.source: '../../icons/nostr.png'
-                onClicked: {
-                    var dialog = nostrConfig.createObject(root)
-                    dialog.open()
-                }
-            }
+            // Krypton : pas de swaps/Lightning, parametres Nostr retires
         }
     }
     property color navigationBarBackgroundColor: constants.highlightBackground

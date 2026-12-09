@@ -31,6 +31,13 @@ Wizard {
         target: wiz
         function onCreateSuccess() {
             walletwizard.path = wiz.path
+            if (wizard_data['krypton_core_keys']) {
+                app.pendingCoreSweep = {
+                    wallet: wiz.path.split(/[\\/]/).pop(),
+                    keys: wizard_data['krypton_core_keys']
+                }
+                delete wizard_data['krypton_core_keys']
+            }
             walletwizard.walletCreated()
         }
         function onCreateError(error) {
