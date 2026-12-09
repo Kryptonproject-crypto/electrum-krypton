@@ -486,6 +486,9 @@ msgstr "是否继续？"
 msgid "Do you want to perform a swap?"
 msgstr "是否进行兑换？"
 
+msgid "Economy"
+msgstr "经济"
+
 msgid "Electrum seeds are the default seed type."
 msgstr "Electrum 助记词是默认的助记词类型。"
 
@@ -599,6 +602,9 @@ msgstr "无法将生物识别验证更新为新密码："
 
 msgid "Fallback address"
 msgstr "备用地址"
+
+msgid "Fast"
+msgstr "快速"
 
 msgid "Fee for child"
 msgstr "子交易费用"
@@ -786,6 +792,9 @@ msgstr "上个月"
 msgid "Last seen"
 msgstr "最近在线"
 
+msgid "Less than 100 kvB waiting"
+msgstr "等待中少于 100 kvB"
+
 msgid "Lightning Channel"
 msgstr "闪电通道"
 
@@ -867,6 +876,9 @@ msgstr "消息签名"
 msgid "Mined at"
 msgstr "打包时间"
 
+msgid "Minimum fee"
+msgstr "最低手续费"
+
 msgid "Minimum required amount: {}"
 msgstr "最低金额：{}"
 
@@ -905,6 +917,9 @@ msgstr "新建钱包"
 
 msgid "New fee"
 msgstr "新手续费"
+
+msgid "Next blocks (mempool almost empty)"
+msgstr "接下来的区块（内存池几乎为空）"
 
 msgid "No Lightning channels yet in this wallet"
 msgstr "此钱包尚无闪电通道"
@@ -950,6 +965,9 @@ msgstr "节点公钥"
 
 msgid "Non-Trampoline channels cannot be used for sending while in trampoline mode."
 msgstr "在 Trampoline 模式下，非 Trampoline 通道无法用于发送。"
+
+msgid "Normal"
+msgstr "普通"
 
 msgid "Nostr Cosigner"
 msgstr "Nostr 共同签名"
@@ -1199,6 +1217,9 @@ msgstr "收款方"
 
 msgid "Recipient Pubkey"
 msgstr "收款方公钥"
+
+msgid "Recommended fee"
+msgstr "建议手续费"
 
 msgid "Recommended. A single seed phrase protects and restores your KYP."
 msgstr "推荐。一组助记词即可保护并恢复您的 KYP。"
@@ -1469,6 +1490,9 @@ msgstr "技术属性"
 
 msgid "Terms of Use"
 msgstr "使用条款"
+
+msgid "The Krypton server only details the waiting transactions beyond 100 kvB, so a few pending transactions do not show here."
+msgstr "Krypton 服务器仅在等待交易超过 100 kvB 时才提供明细，因此少量待确认交易不会显示在这里。"
 
 msgid "The channel you created is not recoverable from seed."
 msgstr "您创建的通道无法通过助记词恢复。"
@@ -2012,3 +2036,6 @@ msgstr "{} 笔新交易："
 
 msgid "{} seconds"
 msgstr "{} 秒"
+
+msgid "≈ %1 blocks"
+msgstr "≈ %1 个区块"

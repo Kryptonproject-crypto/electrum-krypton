@@ -30,6 +30,7 @@ class QENetwork(QObject, QtEventListener):
     torProbeFinished = pyqtSignal([str, int], arguments=['host', 'port'])
     statusChanged = pyqtSignal()
     feeHistogramUpdated = pyqtSignal()
+    feeEstimatesUpdated = pyqtSignal()
     chaintipsChanged = pyqtSignal()
     isLaggingChanged = pyqtSignal()
     gossipUpdated = pyqtSignal()
@@ -45,6 +46,7 @@ class QENetwork(QObject, QtEventListener):
     _chaintips = 1
     _islagging = False
     _fee_histogram = []
+    _fee_estimates = {'fast': 0, 'normal': 0, 'slow': 0}
     _gossipPeers = 0
     _gossipUnknownChannels = 0
     _gossipDbNodes = 0
@@ -59,6 +61,7 @@ class QENetwork(QObject, QtEventListener):
         self._height = network.get_local_height()  # init here, update event can take a while
         self._server_height = network.get_server_height()  # init here, update event can take a while
         self.register_callbacks()
+        self.on_event_fee(network.fee_estimates)
         self.destroyed.connect(lambda: self.on_destroy())
 
         QEConfig.instance.useGossipChanged.connect(self.on_gossip_setting_changed)
@@ -131,6 +134,18 @@ class QENetwork(QObject, QtEventListener):
     @event_listener
     def on_event_status(self, *args):
         self._update_status()
+
+    @event_listener
+    def on_event_fee(self, fee_estimates):
+        # Krypton: fee rates recommended by the server (blockchain.estimatefee), in sat/vB
+        data = fee_estimates.get_data() if fee_estimates else {}
+        def rate(target):
+            v = data.get(target)
+            return round(v / 1000, 1) if v is not None and v > 0 else 0
+        estimates = {'fast': rate(2), 'normal': rate(10), 'slow': rate(144)}
+        if estimates != self._fee_estimates:
+            self._fee_estimates = estimates
+            self.feeEstimatesUpdated.emit()
 
     @event_listener
     def on_event_fee_histogram(self, histogram):
@@ -291,6 +306,10 @@ class QENetwork(QObject, QtEventListener):
     @pyqtProperty('QVariant', notify=feeHistogramUpdated)
     def feeHistogram(self):
         return self._fee_histogram
+
+    @pyqtProperty('QVariantMap', notify=feeEstimatesUpdated)
+    def feeEstimates(self):
+        return self._fee_estimates
 
     @pyqtProperty('QVariantMap', notify=gossipUpdated)
     def gossipInfo(self):

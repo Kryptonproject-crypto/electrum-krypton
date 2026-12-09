@@ -359,7 +359,13 @@ class QETxDetails(QObject, QtEventListener):
             self.update_mined_status(txinfo.tx_mined_status)
         else:
             if txinfo.tx_mined_status.height() in [TX_HEIGHT_UNCONFIRMED, TX_HEIGHT_UNCONF_PARENT]:
-                self._mempool_depth = FeePolicy.depth_tooltip(txinfo.mempool_depth_bytes)
+                depth = txinfo.mempool_depth_bytes
+                if depth is not None and depth < 100_000:
+                    # Krypton: the server only details the mempool beyond ~100 kvB,
+                    # below that the depth is meaningless (always 0.00)
+                    self._mempool_depth = _('Next blocks (mempool almost empty)')
+                else:
+                    self._mempool_depth = FeePolicy.depth_tooltip(depth)
                 self._in_mempool = True
             elif txinfo.tx_mined_status.height() == TX_HEIGHT_FUTURE:
                 self._lock_delay = txinfo.tx_mined_status.wanted_height - self._wallet.wallet.adb.get_local_height()

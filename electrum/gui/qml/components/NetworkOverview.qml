@@ -158,6 +158,9 @@ Pane {
                             }
                             return minFee
                         }
+                        // fee rates recommended by the server (0 = no estimate)
+                        readonly property var est: Network.feeEstimates
+                        readonly property bool hasEstimates: est && (est.fast > 0 || est.normal > 0 || est.slow > 0)
                         // 'calm' < 0.5 MvB waiting < 'busy' < 2 MvB < 'congested'
                         readonly property int level: empty ? 0 : total < 500000 ? 0 : total < 2000000 ? 1 : 2
 
@@ -193,7 +196,7 @@ Pane {
                                 Layout.fillWidth: true
                                 horizontalAlignment: Text.AlignRight
                                 text: mempoolCard.empty
-                                    ? qsTr('No transaction waiting')
+                                    ? qsTr('Less than 100 kvB waiting')
                                     : mempoolCard.formatSize(mempoolCard.total)
                                 font.pixelSize: constants.fontSizeSmall
                                 color: constants.mutedForeground
@@ -206,11 +209,19 @@ Pane {
                             Layout.fillWidth: true
                             spacing: constants.paddingSmall
                             Repeater {
-                                model: [
-                                    { title: qsTr('Highest'), fee: mempoolCard.maxFee },
-                                    { title: qsTr('Median'), fee: mempoolCard.medianFee },
-                                    { title: qsTr('Lowest'), fee: mempoolCard.minFee }
-                                ]
+                                model: mempoolCard.hasEstimates
+                                    ? [
+                                        { title: qsTr('Fast'), fee: mempoolCard.est.fast || mempoolCard.est.normal || mempoolCard.est.slow, sub: qsTr('≈ %1 blocks').arg(2) },
+                                        { title: qsTr('Normal'), fee: mempoolCard.est.normal || mempoolCard.est.slow || mempoolCard.est.fast, sub: qsTr('≈ %1 blocks').arg(10) },
+                                        { title: qsTr('Economy'), fee: mempoolCard.est.slow || mempoolCard.est.normal || mempoolCard.est.fast, sub: qsTr('≈ %1 blocks').arg(144) }
+                                    ]
+                                    : mempoolCard.empty
+                                        ? [ { title: qsTr('Recommended fee'), fee: mempoolCard.minFee, sub: qsTr('Minimum fee') } ]
+                                        : [
+                                            { title: qsTr('Highest'), fee: mempoolCard.maxFee, sub: '' },
+                                            { title: qsTr('Median'), fee: mempoolCard.medianFee, sub: '' },
+                                            { title: qsTr('Lowest'), fee: mempoolCard.minFee, sub: '' }
+                                        ]
                                 delegate: Rectangle {
                                     Layout.fillWidth: true
                                     Layout.preferredWidth: 1
@@ -239,6 +250,15 @@ Pane {
                                             font.pixelSize: constants.fontSizeMedium
                                             font.bold: true
                                             color: constants.brandText
+                                            elide: Text.ElideRight
+                                        }
+                                        Label {
+                                            Layout.fillWidth: true
+                                            visible: modelData.sub
+                                            horizontalAlignment: Text.AlignHCenter
+                                            text: modelData.sub
+                                            font.pixelSize: constants.fontSizeXSmall
+                                            color: constants.mutedForeground
                                             elide: Text.ElideRight
                                         }
                                     }
@@ -290,9 +310,12 @@ Pane {
 
                         Label {
                             Layout.fillWidth: true
-                            text: mempoolCard.empty || mempoolCard.level == 0
+                            text: (mempoolCard.empty || mempoolCard.level == 0
                                 ? qsTr('The network is calm: the minimum fee is enough for your transaction to be confirmed in the next blocks.')
-                                : qsTr('Many transactions are waiting: a higher fee gets your transaction confirmed sooner.')
+                                : qsTr('Many transactions are waiting: a higher fee gets your transaction confirmed sooner.'))
+                                + (mempoolCard.empty
+                                    ? ' ' + qsTr('The Krypton server only details the waiting transactions beyond 100 kvB, so a few pending transactions do not show here.')
+                                    : '')
                             font.pixelSize: constants.fontSizeSmall
                             color: constants.mutedForeground
                             wrapMode: Text.Wrap
