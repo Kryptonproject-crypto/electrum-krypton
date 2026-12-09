@@ -84,11 +84,13 @@ if [[ "$3" == "release" ]] ; then
 elif [[ "$3" == "release-ci" ]] ; then
     # Release build signed with the project key used by CI (the same key as the
     # APKs already installed, so they update in place). Builds a signed APK
-    # (direct install) and a signed AAB (Google Play upload).
+    # (direct install); with KRYPTON_BUILD_AAB=1, also a signed AAB (Google Play).
     # Key: contrib/android/android_debug.keystore (restored from the CI secret),
     # alias 'electrum', password $ANDROID_KEYSTORE_PASSWORD (default 'unsafepassword').
     TARGET="release"
-    BUILD_BOTH_APK_AND_AAB=1
+    if [ "${KRYPTON_BUILD_AAB:-0}" = "1" ] ; then
+        BUILD_BOTH_APK_AND_AAB=1
+    fi
     export P4A_RELEASE_KEYSTORE="$CONTRIB_ANDROID"/android_debug.keystore
     export P4A_RELEASE_KEYSTORE_PASSWD="${ANDROID_KEYSTORE_PASSWORD:-unsafepassword}"
     export P4A_RELEASE_KEYALIAS_PASSWD="$P4A_RELEASE_KEYSTORE_PASSWD"
