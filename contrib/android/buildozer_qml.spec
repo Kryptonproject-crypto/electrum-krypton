@@ -108,10 +108,10 @@ android.permissions = INTERNET, CAMERA, WRITE_EXTERNAL_STORAGE, POST_NOTIFICATIO
 
 # (int) Android API to use  (compileSdkVersion)
 # note: when changing, Dockerfile also needs to be changed to install corresponding build tools
-android.api = 35
+android.api = 36
 
 # (int) Android targetSdkVersion
-android.target_sdk_version = 35
+android.target_sdk_version = 36
 
 # (int) Minimum API required. You will need to set the android.ndk_api to be as low as this value.
 android.minapi = 26
@@ -208,6 +208,11 @@ android.manifest.intent_filters = contrib/android/bitcoin_intent.xml
 
 # (str) launchMode to set for the main activity
 android.manifest.launch_mode = singleTask
+
+# (str) Extra attributes of the <application> manifest tag.
+# Targeting Android 16 (API 36) turns on predictive back by default, which no longer
+# delivers the Back key to the app; keep the classic Back handling (Qt / QML).
+android.extra_manifest_application_arguments = contrib/android/manifest_application_args.xml
 
 # (list) Android additional libraries to copy into libs/armeabi
 #android.add_libs_armeabi = lib/android/*.so

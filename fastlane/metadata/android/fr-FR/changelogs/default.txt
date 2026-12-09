@@ -1,0 +1,4 @@
+• Nouvel écran Envoyer : scanner un QR code, coller depuis le presse-papiers ou saisir une adresse
+• Menus et scanner QR redessinés
+• Écran de démarrage aux couleurs Krypton, démarrage plus fiable
+• Entièrement traduit en français, anglais, espagnol et chinois

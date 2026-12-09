@@ -19,6 +19,15 @@
       lockfile left by a killed process could make the start-up wait for a
       process that no longer answers
  * Translations: new texts in French, Spanish and Chinese; "About" translated
+ * Google Play:
+    - targets Android 16 (API 36), required by Google Play for new apps and
+      updates; classic Back key handling kept (predictive back opted out)
+    - CI builds a signed release APK and a signed AAB, both with the existing
+      project key (the APK still updates current installs); optional upload of
+      the AAB to a Play track (contrib/android/upload_to_play.py)
+    - store listing in English, French, Spanish and Chinese: texts, icon,
+      feature graphic and screenshots (fastlane/metadata/android), privacy
+      policy (PRIVACY.md) and a step-by-step guide (fastlane/PLAY_STORE.md)
 
 # Krypton Wallet 1.2.0 - Languages and polish (December 2026)
  * Languages: the app is now fully available in English, French, Spanish and

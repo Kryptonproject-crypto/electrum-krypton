@@ -19,10 +19,10 @@ BUILD_UID=$(/usr/bin/stat -c %u "$PROJECT_ROOT")
 if [[ -n "$3" \
 	  && ( "$1" == "qml" ) \
 	  && ( "$2" == "all"  || "$2" == "armeabi-v7a" || "$2" == "arm64-v8a" || "$2" == "x86" || "$2" == "x86_64" ) \
-	  && ( "$3" == "debug"  || "$3" == "release" || "$3" == "release-unsigned" ) ]] ; then
+	  && ( "$3" == "debug"  || "$3" == "release" || "$3" == "release-unsigned" || "$3" == "release-ci" ) ]] ; then
     info "arguments $1 $2 $3"
 else
-    fail "usage: build.sh <qml|...> <arm64-v8a|armeabi-v7a|x86|x86_64|all> <debug|release|release-unsigned>"
+    fail "usage: build.sh <qml|...> <arm64-v8a|armeabi-v7a|x86|x86_64|all> <debug|release|release-unsigned|release-ci>"
     exit 1
 fi
 
@@ -71,6 +71,10 @@ DOCKER_RUN_FLAGS=""
 if [[ "$3" == "release" ]] ; then
     info "'release' mode selected. mounting ~/.keystore inside container."
     DOCKER_RUN_FLAGS="-v $HOME/.keystore:/home/user/.keystore"
+fi
+if [[ "$3" == "release-ci" ]] ; then
+    # signing key password (optional; the key file itself is in contrib/android)
+    DOCKER_RUN_FLAGS="$DOCKER_RUN_FLAGS -e ANDROID_KEYSTORE_PASSWORD"
 fi
 if sh -c ": >/dev/tty" >/dev/null 2>/dev/null; then
     info "/dev/tty is available and usable"

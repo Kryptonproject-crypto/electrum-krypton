@@ -116,11 +116,13 @@ RUN apt -y update -qq \
 RUN yes | ${ANDROID_SDK_MANAGER} --licenses > /dev/null
 
 
-ENV ANDROID_SDK_BUILD_TOOLS_MAJOR_V="35"
-ENV ANDROID_SDK_BUILD_TOOLS_VERSION="35.0.0"
+ENV ANDROID_SDK_BUILD_TOOLS_MAJOR_V="36"
+ENV ANDROID_SDK_BUILD_TOOLS_VERSION="36.0.0"
 
 # download platforms, API, build tools
+# (android-35 too: the barcode scanner libraries are compiled against it)
 RUN ${ANDROID_SDK_MANAGER} "platforms;android-${ANDROID_SDK_BUILD_TOOLS_MAJOR_V}" > /dev/null && \
+    ${ANDROID_SDK_MANAGER} "platforms;android-35" > /dev/null && \
     ${ANDROID_SDK_MANAGER} "build-tools;${ANDROID_SDK_BUILD_TOOLS_VERSION}" > /dev/null && \
     ${ANDROID_SDK_MANAGER} "extras;android;m2repository" > /dev/null && \
     chmod +x "${ANDROID_SDK_HOME}/cmdline-tools/bin/avdmanager"

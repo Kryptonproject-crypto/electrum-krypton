@@ -81,6 +81,26 @@ if [[ "$3" == "release" ]] ; then
         echo "p4a password not defined"
         exit 1
     fi
+elif [[ "$3" == "release-ci" ]] ; then
+    # Release build signed with the project key used by CI (the same key as the
+    # APKs already installed, so they update in place). Builds a signed APK
+    # (direct install) and a signed AAB (Google Play upload).
+    # Key: contrib/android/android_debug.keystore (restored from the CI secret),
+    # alias 'electrum', password $ANDROID_KEYSTORE_PASSWORD (default 'unsafepassword').
+    TARGET="release"
+    BUILD_BOTH_APK_AND_AAB=1
+    export P4A_RELEASE_KEYSTORE="$CONTRIB_ANDROID"/android_debug.keystore
+    export P4A_RELEASE_KEYSTORE_PASSWD="${ANDROID_KEYSTORE_PASSWORD:-unsafepassword}"
+    export P4A_RELEASE_KEYALIAS_PASSWD="$P4A_RELEASE_KEYSTORE_PASSWD"
+    export P4A_RELEASE_KEYALIAS=electrum
+    if [ ! -f "$P4A_RELEASE_KEYSTORE" ]; then
+        echo "WARNING: no signing key found, generating a new one: this build will not update existing installs"
+        keytool -genkey -v -keystore "$P4A_RELEASE_KEYSTORE" \
+            -alias "$P4A_RELEASE_KEYALIAS" -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Krypton Wallet, O=Krypton, C=FR" \
+            -storepass "$P4A_RELEASE_KEYSTORE_PASSWD" \
+            -keypass "$P4A_RELEASE_KEYALIAS_PASSWD"
+    fi
 elif [[ "$3" == "release-unsigned" ]] ; then
     # do release build, but do not sign the APKs.
     TARGET="release"
@@ -126,7 +146,15 @@ else
     export APP_ANDROID_ARCHS=$2
     export APP_ANDROID_NUMERIC_VERSION=$("$CONTRIB_ANDROID"/get_apk_versioncode.py "$APP_ANDROID_ARCHS")
     "$CONTRIB_ANDROID"/make_barcode_scanner.sh "$APP_ANDROID_ARCHS" || fail "make_barcode_scanner.sh failed"
-    make $TARGET
+    if [ -n "$BUILD_BOTH_APK_AND_AAB" ] ; then
+        # same build, packaged twice: the second run only re-runs the Gradle packaging
+        APP_ANDROID_RELEASE_ARTIFACT=apk make $TARGET
+        APP_ANDROID_RELEASE_ARTIFACT=aab make $TARGET
+        ls "$PROJECT_ROOT"/dist/*-release.apk >/dev/null 2>&1 || fail "release APK was not built"
+        ls "$PROJECT_ROOT"/dist/*-release.aab >/dev/null 2>&1 || fail "release AAB was not built"
+    else
+        make $TARGET
+    fi
 fi
 
 popd
