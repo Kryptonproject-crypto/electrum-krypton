@@ -486,6 +486,9 @@ msgstr "¿Quieres continuar?"
 msgid "Do you want to perform a swap?"
 msgstr "¿Quieres hacer un intercambio?"
 
+msgid "Economy"
+msgstr "Económica"
+
 msgid "Electrum seeds are the default seed type."
 msgstr "Las semillas Electrum son el tipo de semilla predeterminado."
 
@@ -599,6 +602,9 @@ msgstr "No se pudo actualizar la autenticación biométrica con la nueva contras
 
 msgid "Fallback address"
 msgstr "Dirección de respaldo"
+
+msgid "Fast"
+msgstr "Rápida"
 
 msgid "Fee for child"
 msgstr "Comisión para la hija"
@@ -786,6 +792,9 @@ msgstr "El mes pasado"
 msgid "Last seen"
 msgstr "Visto por última vez"
 
+msgid "Less than 100 kvB waiting"
+msgstr "Menos de 100 kvB en espera"
+
 msgid "Lightning Channel"
 msgstr "Canal Lightning"
 
@@ -867,6 +876,9 @@ msgstr "Firma del mensaje"
 msgid "Mined at"
 msgstr "Minada el"
 
+msgid "Minimum fee"
+msgstr "Comisión mínima"
+
 msgid "Minimum required amount: {}"
 msgstr "Importe mínimo requerido: {}"
 
@@ -905,6 +917,9 @@ msgstr "Nuevo monedero"
 
 msgid "New fee"
 msgstr "Nueva comisión"
+
+msgid "Next blocks (mempool almost empty)"
+msgstr "Próximos bloques (mempool casi vacío)"
 
 msgid "No Lightning channels yet in this wallet"
 msgstr "Aún no hay canales Lightning en este monedero"
@@ -950,6 +965,9 @@ msgstr "Clave pública del nodo"
 
 msgid "Non-Trampoline channels cannot be used for sending while in trampoline mode."
 msgstr "Los canales no Trampoline no pueden usarse para enviar en modo trampoline."
+
+msgid "Normal"
+msgstr "Normal"
 
 msgid "Nostr Cosigner"
 msgstr "Cofirmante Nostr"
@@ -1199,6 +1217,9 @@ msgstr "Destinatario"
 
 msgid "Recipient Pubkey"
 msgstr "Clave pública del destinatario"
+
+msgid "Recommended fee"
+msgstr "Comisión recomendada"
 
 msgid "Recommended. A single seed phrase protects and restores your KYP."
 msgstr "Recomendado. Una sola semilla protege y restaura tus KYP."
@@ -1469,6 +1490,9 @@ msgstr "Propiedades técnicas"
 
 msgid "Terms of Use"
 msgstr "Condiciones de uso"
+
+msgid "The Krypton server only details the waiting transactions beyond 100 kvB, so a few pending transactions do not show here."
+msgstr "El servidor Krypton solo detalla las transacciones en espera a partir de 100 kvB, así que unas pocas transacciones pendientes no aparecen aquí."
 
 msgid "The channel you created is not recoverable from seed."
 msgstr "El canal que creaste no se puede recuperar desde la semilla."
@@ -2012,3 +2036,6 @@ msgstr "{} transacciones nuevas:"
 
 msgid "{} seconds"
 msgstr "{} segundos"
+
+msgid "≈ %1 blocks"
+msgstr "≈ %1 bloques"
