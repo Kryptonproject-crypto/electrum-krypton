@@ -228,7 +228,8 @@ jobs:
           PLAY_TRACK: ${{ inputs.play_track }}
         run: |
           if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
-            echo "::error::Secret PLAY_SERVICE_ACCOUNT_JSON is not set"; exit 1
+            echo "::warning::Google Play upload skipped: secret PLAY_SERVICE_ACCOUNT_JSON is not set (see fastlane/PLAY_STORE.md, step 9). The APK and AAB are in the run artifacts."
+            exit 0
           fi
           python3 -m pip install --quiet "google-auth==2.40.3" "requests==2.32.4"
           python3 contrib/android/upload_to_play.py \
