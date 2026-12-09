@@ -63,7 +63,7 @@ ElDialog {
                         Layout.fillWidth: true
 
                         Label {
-                            text: qsTr('Enter the list of private keys to sweep into this wallet')
+                            text: qsTr('Enter the private keys to sweep into this wallet (one per line)')
                             width: parent.width
                             wrapMode: Text.Wrap
                         }
@@ -71,11 +71,7 @@ ElDialog {
                     HelpButton {
                         heading: qsTr('Sweep private keys')
                         helptext: qsTr('This will create a transaction sending all funds associated with the private keys to the current wallet') +
-                        '<br/><br/>' + qsTr('WIF keys are typed in Krypton Wallet, based on script type.') + '<br/><br/>' +
-                        qsTr('A few examples') + ':<br/>' +
-                        '<tt><b>p2pkh</b>:KxZcY47uGp9a...       \t-> 1DckmggQM...<br/>' +
-                        '<b>p2wpkh-p2sh</b>:KxZcY47uGp9a... \t-> 3NhNeZQXF...<br/>' +
-                        '<b>p2wpkh</b>:KxZcY47uGp9a...      \t-> bc1q3fjfk...</tt>'
+                        '<br/><br/>' + qsTr('Paste a private key exported from Krypton Core (dumpprivkey). Funds are looked for on all the addresses of the key: K..., k... and kyp1...')
                     }
                 }
                 RowLayout {

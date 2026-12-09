@@ -471,6 +471,9 @@ msgstr "Escribe la lista de relés Nostr"
 msgid "Enter the list of private keys to sweep into this wallet"
 msgstr "Escribe la lista de claves privadas que quieres barrer a este monedero"
 
+msgid "Enter the private keys to sweep into this wallet (one per line)"
+msgstr "Introduce las claves privadas que quieres barrer a este monedero (una por línea)"
+
 msgid "Enter the words of your Krypton Wallet recovery phrase, separated by spaces. Your addresses will start with kyp1."
 msgstr "Introduce las palabras de tu frase de recuperación de Krypton Wallet, separadas por espacios. Tus direcciones empezarán por kyp1."
 
@@ -938,6 +941,9 @@ msgstr "Las contraseñas no coinciden"
 
 msgid "Paste"
 msgstr "Pegar"
+
+msgid "Paste a private key exported from Krypton Core (dumpprivkey). Funds are looked for on all the addresses of the key: K..., k... and kyp1..."
+msgstr "Pega una clave privada exportada de Krypton Core (dumpprivkey). Se buscan fondos en todas las direcciones de la clave: K..., k... y kyp1..."
 
 msgid "Paste from clipboard"
 msgstr "Pegar desde el portapapeles"

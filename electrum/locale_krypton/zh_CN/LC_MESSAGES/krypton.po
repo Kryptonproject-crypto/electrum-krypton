@@ -471,6 +471,9 @@ msgstr "输入 Nostr 中继列表"
 msgid "Enter the list of private keys to sweep into this wallet"
 msgstr "输入要转入此钱包的私钥列表"
 
+msgid "Enter the private keys to sweep into this wallet (one per line)"
+msgstr "输入要扫入此钱包的私钥（每行一个）"
+
 msgid "Enter the words of your Krypton Wallet recovery phrase, separated by spaces. Your addresses will start with kyp1."
 msgstr "请输入您的 Krypton Wallet 助记词，单词之间用空格分隔。您的地址将以 kyp1 开头。"
 
@@ -938,6 +941,9 @@ msgstr "两次输入的密码不一致"
 
 msgid "Paste"
 msgstr "粘贴"
+
+msgid "Paste a private key exported from Krypton Core (dumpprivkey). Funds are looked for on all the addresses of the key: K..., k... and kyp1..."
+msgstr "粘贴从 Krypton Core 导出的私钥（dumpprivkey）。将在该私钥的所有地址上查找资金：K...、k... 和 kyp1..."
 
 msgid "Paste from clipboard"
 msgstr "从剪贴板粘贴"

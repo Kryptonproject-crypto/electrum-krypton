@@ -12,6 +12,10 @@
    Krypton Core, e.g. kTS6UN2nNPG7Yvp76SeD4J9gxgtecK6Ruh) are now accepted,
    in the Send field, QR codes and payment links, alongside K..., A... and
    kyp1... addresses
+ * Sweep private keys (menu > Sweep key(s)): a key exported from Krypton
+   Core (plain WIF) now finds its funds on all its addresses - K..., the
+   P2SH-segwit k.../A... and kyp1... - and moves them into the wallet;
+   Krypton help text instead of Bitcoin examples
  * Versioning: 1.3.1 ... 1.3.9, then 1.4
 
 # Krypton Wallet 1.3.0 - Send, menus and start-up (December 2026)

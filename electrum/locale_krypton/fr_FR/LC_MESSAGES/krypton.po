@@ -471,6 +471,9 @@ msgstr "Saisissez la liste des relais Nostr"
 msgid "Enter the list of private keys to sweep into this wallet"
 msgstr "Saisissez la liste des clés privées à balayer vers ce portefeuille"
 
+msgid "Enter the private keys to sweep into this wallet (one per line)"
+msgstr "Saisissez les clés privées à balayer vers ce portefeuille (une par ligne)"
+
 msgid "Enter the words of your Krypton Wallet recovery phrase, separated by spaces. Your addresses will start with kyp1."
 msgstr "Saisissez les mots de votre phrase de récupération Krypton Wallet, séparés par des espaces. Vos adresses commenceront par kyp1."
 
@@ -938,6 +941,9 @@ msgstr "Les mots de passe ne correspondent pas"
 
 msgid "Paste"
 msgstr "Coller"
+
+msgid "Paste a private key exported from Krypton Core (dumpprivkey). Funds are looked for on all the addresses of the key: K..., k... and kyp1..."
+msgstr "Collez une clé privée exportée de Krypton Core (dumpprivkey). Les fonds sont recherchés sur toutes les adresses de la clé : K..., k... et kyp1..."
 
 msgid "Paste from clipboard"
 msgstr "Coller depuis le presse-papiers"
