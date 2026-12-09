@@ -175,6 +175,8 @@ jobs:
         id: build
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          # the AAB is only needed for a Google Play upload
+          KRYPTON_BUILD_AAB: ${{ (github.event_name == 'workflow_dispatch' && inputs.play_track != 'none' && inputs.play_track != '') && '1' || '0' }}
         run: ./contrib/android/build.sh qml "$APK_ARCH" release-ci
 
       - name: Save python packages
@@ -227,7 +229,7 @@ jobs:
           name: krypton-wallet-aab-${{ env.APK_ARCH }}-${{ github.sha }}
           path: dist/*.aab
           retention-days: ${{ env.ARTIFACT_RETENTION }}
-          if-no-files-found: error
+          if-no-files-found: ignore
           compression-level: 0
 
       # Optional: publish a GitHub release with the APK (Actions > builds >

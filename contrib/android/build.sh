@@ -74,7 +74,7 @@ if [[ "$3" == "release" ]] ; then
 fi
 if [[ "$3" == "release-ci" ]] ; then
     # signing key password (optional; the key file itself is in contrib/android)
-    DOCKER_RUN_FLAGS="$DOCKER_RUN_FLAGS -e ANDROID_KEYSTORE_PASSWORD"
+    DOCKER_RUN_FLAGS="$DOCKER_RUN_FLAGS -e ANDROID_KEYSTORE_PASSWORD -e KRYPTON_BUILD_AAB"
 fi
 if sh -c ": >/dev/tty" >/dev/null 2>/dev/null; then
     info "/dev/tty is available and usable"
