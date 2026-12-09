@@ -10,6 +10,8 @@
    clear, checks while typing, security notice)
  * Network: connection status translated, Nostr settings removed (no
    Lightning/swaps on Krypton), new proxy icon
+ * Android build: target API 35 again (the NDK used for the native
+   libraries stops at API 35, the API 36 build failed)
  * Sign/Verify message removed: Krypton Core only verifies signatures of
    K... (P2PKH) addresses, never the kyp1 addresses of this wallet, so the
    tool had no use. Message signing now uses the Krypton Core message
