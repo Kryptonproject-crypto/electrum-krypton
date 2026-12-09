@@ -69,6 +69,8 @@ class AbstractNet:
     WIF_PREFIX: int
     ADDRTYPE_P2PKH: int
     ADDRTYPE_P2SH: int
+    # additional base58 P2SH version bytes accepted when parsing (never generated)
+    ADDRTYPE_P2SH_ALT: Sequence[int] = ()
     SEGWIT_HRP: str
     BOLT11_HRP: str
     GENESIS: str
@@ -154,6 +156,11 @@ class BitcoinMainnet(AbstractNet):
     ADDRTYPE_P2PKH = 45
     # base58Prefixes[SCRIPT_ADDRESS] = 23  -> P2SH en 'A'
     ADDRTYPE_P2SH = 23
+    # base58Prefixes[SCRIPT_ADDRESS2] = 107 -> P2SH en 'k' : c'est le prefixe
+    # qu'utilise Krypton Core pour afficher les adresses P2SH. Accepte en
+    # lecture (envoi, QR, factures) ; le wallet continue de generer le
+    # prefixe 23 pour ne pas changer les adresses des fichiers wallet existants.
+    ADDRTYPE_P2SH_ALT = (107,)
     # bech32_hrp = "kyp"  -> adresses natives kyp1...
     SEGWIT_HRP = "kyp"
     BOLT11_HRP = SEGWIT_HRP

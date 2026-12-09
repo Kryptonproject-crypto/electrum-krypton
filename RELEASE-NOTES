@@ -8,6 +8,10 @@
    give native segwit (bech32) addresses starting with kyp1; the "seed type"
    choice (Electrum / BIP39 / SLIP39) is removed to keep it simple, and other
    phrases are refused with a clear message
+ * Send: Krypton P2SH addresses starting with "k" (the format shown by
+   Krypton Core, e.g. kTS6UN2nNPG7Yvp76SeD4J9gxgtecK6Ruh) are now accepted,
+   in the Send field, QR codes and payment links, alongside K..., A... and
+   kyp1... addresses
  * Versioning: 1.3.1 ... 1.3.9, then 1.4
 
 # Krypton Wallet 1.3.0 - Send, menus and start-up (December 2026)
