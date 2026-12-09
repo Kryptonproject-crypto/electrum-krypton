@@ -42,7 +42,7 @@ TextHighlightPane {
             Layout.preferredHeight: compact ? constants.iconSizeSmall : constants.iconSizeMedium
             visible: iconStyle != InfoTextArea.IconStyle.Spinner && iconStyle != InfoTextArea.IconStyle.None
             source: iconStyle == InfoTextArea.IconStyle.Info
-                ? "../../../icons/info.png"
+                ? "../../../icons/krypton/info.svg"
                 : iconStyle == InfoTextArea.IconStyle.Warn
                     ? "../../../icons/warning.png"
                     : iconStyle == InfoTextArea.IconStyle.Error

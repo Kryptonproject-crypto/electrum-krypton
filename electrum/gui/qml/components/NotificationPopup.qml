@@ -57,7 +57,7 @@ Item {
                 spacing: constants.paddingSmall
 
                 Image {
-                    source: '../../icons/info.png'
+                    source: '../../icons/krypton/info.svg'
                     Layout.preferredWidth: constants.iconSizeLarge
                     Layout.preferredHeight: constants.iconSizeLarge
                 }
@@ -86,7 +86,7 @@ Item {
             RowLayout {
                 Layout.margins: constants.paddingSmall
                 Image {
-                    source: '../../icons/wallet.png'
+                    source: '../../icons/krypton/wallet.svg'
                     Layout.preferredWidth: constants.iconSizeXSmall
                     Layout.preferredHeight: constants.iconSizeXSmall
                 }

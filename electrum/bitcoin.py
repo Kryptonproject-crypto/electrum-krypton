@@ -873,7 +873,9 @@ def control_block_for_taproot_script_spend(
 # user message signing
 def usermessage_magic(message: bytes) -> bytes:
     length = var_int(len(message))
-    return b"\x18Bitcoin Signed Message:\n" + length + message
+    # same magic as Krypton Core (strMessageMagic), length-prefixed
+    magic = b"Krypton Signed Message:\n"
+    return bytes([len(magic)]) + magic + length + message
 
 
 def ecdsa_sign_usermessage(ec_privkey, message: Union[bytes, str], *, is_compressed: bool) -> bytes:

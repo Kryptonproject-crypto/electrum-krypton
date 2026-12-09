@@ -253,20 +253,9 @@ Item {
         }
         // Krypton : pas de reseau Lightning, entree 'Channels' retiree
 
-        KryptonMenuItem {
-            iconSource: Qt.resolvedUrl('../../icons/krypton/sign.svg')
-            description: qsTr('Prove you own an address')
-            action: Action {
-                text: Daemon.currentWallet.canSignMessage
-                    ? qsTr('Sign/Verify Message')
-                    : qsTr('Verify Message')
-                onTriggered: {
-                    var dialog = app.signVerifyMessageDialog.createObject(app)
-                    dialog.open()
-                    menu.deselect()
-                }
-            }
-        }
+        // Krypton : 'Sign/Verify Message' retire. Krypton Core ne verifie que
+        // les signatures d'adresses P2PKH (K...), jamais celles des adresses
+        // kyp1 de ce wallet : l'outil n'avait pas d'usage pour l'utilisateur.
 
         KryptonMenuItem {
             iconSource: Qt.resolvedUrl('../../icons/krypton/sweep.svg')
@@ -337,7 +326,7 @@ Item {
                     id: receiveButton
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
-                    icon.source: '../../icons/tab_receive.png'
+                    icon.source: '../../icons/krypton/receive.svg'
                     text: qsTr('Receive')
                     gradientStart: constants.brandCyan
                     gradientEnd: constants.brandBlue
@@ -355,7 +344,7 @@ Item {
                 KryptonActionButton {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
-                    icon.source: '../../icons/tab_send.png'
+                    icon.source: '../../icons/krypton/send.svg'
                     text: qsTr('Send')
                     gradientStart: constants.brandBlue
                     gradientEnd: constants.brandViolet

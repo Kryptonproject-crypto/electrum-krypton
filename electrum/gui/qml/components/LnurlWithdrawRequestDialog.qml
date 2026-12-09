@@ -11,7 +11,7 @@ ElDialog {
     id: dialog
 
     title: qsTr('LNURL Withdraw request')
-    iconSource: '../../../icons/link.png'
+    iconSource: '../../../icons/krypton/link.svg'
 
     property var wallet: Daemon.currentWallet  // type: Wallet
     property var requestDetails  // type: RequestDetails

@@ -11,7 +11,7 @@ ElDialog {
     id: dialog
 
     title: qsTr('Loading Wallet')
-    iconSource: Qt.resolvedUrl('../../icons/wallet.png')
+    iconSource: Qt.resolvedUrl('../../icons/krypton/wallet.svg')
 
     resizeWithKeyboard: false
 

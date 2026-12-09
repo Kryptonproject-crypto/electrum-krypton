@@ -1,3 +1,20 @@
+# Krypton Wallet 1.3.2 - Pages refresh (December 2026)
+ * New Krypton icon set (thin cyan line icons) on every page and dialog,
+   replacing the remaining Electrum icons: share, copy, QR code, edit,
+   delete, info, search, keys, lock, files, freeze, send/receive...
+ * Addresses: redrawn page - Addresses / Coins / Both selector, search field
+   and "Used" filter on one line, each address with a status dot, its
+   label or status ("Not used yet", "Empty", "Frozen"), its balance in KYP
+   and its number of transactions
+ * Sweep private keys: same layout as the Krypton Core import (paste, scan,
+   clear, checks while typing, security notice)
+ * Network: connection status translated, Nostr settings removed (no
+   Lightning/swaps on Krypton), new proxy icon
+ * Sign/Verify message removed: Krypton Core only verifies signatures of
+   K... (P2PKH) addresses, never the kyp1 addresses of this wallet, so the
+   tool had no use. Message signing now uses the Krypton Core message
+   prefix ("Krypton Signed Message") instead of Bitcoin's
+
 # Krypton Wallet 1.3.1 - Start-up screen and seed restore (December 2026)
  * Start-up screen redrawn: Krypton navy background with the Krypton Wallet
    logo, name and "KYP" sized in dp and centred, so it fits every screen

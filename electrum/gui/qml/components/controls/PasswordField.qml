@@ -25,7 +25,7 @@ RowLayout {
         enabled: root.showReveal
         opacity: root.showReveal ? 1 : 0
 
-        icon.source: '../../../icons/eye1.png'
+        icon.source: '../../../icons/krypton/eye.svg'
         onClicked: {
             password_tf.echoMode = password_tf.echoMode == TextInput.Password ? TextInput.Normal : TextInput.Password
         }

@@ -86,7 +86,7 @@ ElDialog {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 text: qsTr('Copy')
-                icon.source: '../../icons/copy_bw.png'
+                icon.source: '../../icons/krypton/copy.svg'
                 onClicked: {
                     AppController.textToClipboard(dialog.text)
                     toaster.show(this, qsTr('Copied!'))
@@ -96,7 +96,7 @@ ElDialog {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 text: qsTr('Share')
-                icon.source: '../../icons/share.png'
+                icon.source: '../../icons/krypton/share.svg'
                 onClicked: {
                     AppController.doShare(dialog.text, dialog.title)
                 }

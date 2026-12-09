@@ -106,7 +106,7 @@ Pane {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 text: qsTr('Delete')
-                icon.source: '../../icons/delete.png'
+                icon.source: '../../icons/krypton/delete.svg'
                 visible: listview.currentIndex >= 0
                 onClicked: {
                     Daemon.currentWallet.deleteInvoice(listview.currentItem.getKey())
@@ -116,7 +116,7 @@ Pane {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 text: qsTr('View')
-                icon.source: '../../icons/tab_receive.png'
+                icon.source: '../../icons/krypton/receive.svg'
                 visible: listview.currentIndex >= 0
                 onClicked: {
                     var dialog = app.stack.getRoot().openInvoice(listview.currentItem.getKey())

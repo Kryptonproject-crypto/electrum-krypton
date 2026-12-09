@@ -26,79 +26,139 @@ Pane {
             Pane {
                 id: filtersPane
                 Layout.fillWidth: true
-                GridLayout {
-                    columns: 3
-                    width: parent.width
+                leftPadding: constants.paddingLarge
+                rightPadding: constants.paddingLarge
+                topPadding: constants.paddingMedium
+                bottomPadding: constants.paddingMedium
+                background: null
 
-                    CheckBox {
-                        id: showUsed
-                        text: qsTr('Show Used')
-                        enabled: listview.filterModel.showAddressesCoins != 2
-                        onCheckedChanged: {
-                            listview.filterModel.showUsed = checked
-                            if (activeFocus) {
-                                Config.addresslistShowUsed = checked
+                ColumnLayout {
+                    width: parent.width
+                    spacing: constants.paddingMedium
+
+                    // Addresses / Coins / Both
+                    Rectangle {
+                        Layout.fillWidth: true
+                        implicitHeight: 40
+                        radius: 20
+                        color: constants.brandSurface
+                        border.width: 1
+                        border.color: constants.brandOutline
+
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.margins: 3
+                            spacing: 3
+
+                            Repeater {
+                                model: [
+                                    { text: qsTr('Addresses'), value: 1 },
+                                    { text: qsTr('Coins'), value: 2 },
+                                    { text: qsTr('Both'), value: 3 }
+                                ]
+                                delegate: AbstractButton {
+                                    id: segment
+                                    Layout.fillWidth: true
+                                    Layout.fillHeight: true
+                                    readonly property bool selected: listview.filterModel.showAddressesCoins == modelData.value
+                                    onClicked: {
+                                        listview.filterModel.showAddressesCoins = modelData.value
+                                        Config.addresslistShowType = modelData.value
+                                    }
+                                    background: Rectangle {
+                                        radius: height / 2
+                                        color: segment.selected
+                                            ? constants.colorAlpha(constants.brandCyan, 0.18)
+                                            : segment.down ? constants.brandSurfaceHigh : 'transparent'
+                                        border.width: segment.selected ? 1 : 0
+                                        border.color: constants.brandCyan
+                                    }
+                                    contentItem: Label {
+                                        text: modelData.text
+                                        horizontalAlignment: Text.AlignHCenter
+                                        verticalAlignment: Text.AlignVCenter
+                                        font.pixelSize: constants.fontSizeSmall
+                                        font.bold: segment.selected
+                                        color: segment.selected ? constants.brandCyan : constants.mutedForeground
+                                        elide: Text.ElideRight
+                                    }
+                                }
                             }
-                        }
-                        Component.onCompleted: {
-                            checked = Config.addresslistShowUsed
-                            listview.filterModel.showUsed = checked
                         }
                     }
 
                     RowLayout {
-                        Layout.columnSpan: 2
                         Layout.fillWidth: true
-                        Layout.alignment: Qt.AlignRight
-                        Label {
-                            text: qsTr('Show')
+                        spacing: constants.paddingSmall
+
+                        TextField {
+                            id: searchEdit
+                            Layout.fillWidth: true
+                            rightPadding: 40
+                            placeholderText: qsTr('Search an address or a label')
+                            inputMethodHints: Qt.ImhNoPredictiveText
+                            onTextChanged: listview.filterModel.filterText = text
+
+                            Image {
+                                anchors.right: parent.right
+                                anchors.rightMargin: constants.paddingMedium
+                                anchors.verticalCenter: parent.verticalCenter
+                                source: Qt.resolvedUrl('../../icons/krypton/search.svg')
+                                sourceSize.width: 20
+                                sourceSize.height: 20
+                                opacity: 0.8
+                            }
                         }
-                        ElComboBox {
-                            id: showCoinsAddresses
-                            textRole: 'text'
-                            valueRole: 'value'
-                            model: ListModel {
-                                id: showCoinsAddressesModel
-                                Component.onCompleted: {
-                                    // we need to fill the model like this, as ListElement can't evaluate script
-                                    showCoinsAddressesModel.append({'text': qsTr('Addresses'), 'value': 1})
-                                    showCoinsAddressesModel.append({'text': qsTr('Coins'), 'value': 2})
-                                    showCoinsAddressesModel.append({'text': qsTr('Both'), 'value': 3})
-                                    listview.filterModel.showAddressesCoins = Config.addresslistShowType
-                                    for (let i=0; i < showCoinsAddressesModel.count; i++) {
-                                        if (showCoinsAddressesModel.get(i).value == listview.filterModel.showAddressesCoins) {
-                                            showCoinsAddresses.currentIndex = i
-                                            break
-                                        }
+
+                        // show used addresses
+                        AbstractButton {
+                            id: showUsed
+                            checkable: true
+                            enabled: listview.filterModel.showAddressesCoins != 2
+                            opacity: enabled ? 1 : 0.4
+                            implicitHeight: searchEdit.implicitHeight - 8
+                            implicitWidth: usedRow.implicitWidth + 2 * constants.paddingMedium
+                            onCheckedChanged: {
+                                listview.filterModel.showUsed = checked
+                            }
+                            onClicked: Config.addresslistShowUsed = checked
+                            Component.onCompleted: {
+                                checked = Config.addresslistShowUsed
+                                listview.filterModel.showUsed = checked
+                            }
+                            background: Rectangle {
+                                radius: constants.paddingSmall
+                                color: showUsed.checked
+                                    ? constants.colorAlpha(constants.brandCyan, 0.18)
+                                    : constants.brandSurface
+                                border.width: 1
+                                border.color: showUsed.checked ? constants.brandCyan : constants.brandOutline
+                            }
+                            contentItem: Item {
+                                RowLayout {
+                                    id: usedRow
+                                    anchors.centerIn: parent
+                                    spacing: constants.paddingXXSmall
+                                    Label {
+                                        text: showUsed.checked ? '✓' : ''
+                                        visible: showUsed.checked
+                                        font.bold: true
+                                        color: constants.brandCyan
+                                    }
+                                    Label {
+                                        text: qsTr('Used')
+                                        font.pixelSize: constants.fontSizeSmall
+                                        font.bold: showUsed.checked
+                                        color: showUsed.checked ? constants.brandCyan : constants.mutedForeground
                                     }
                                 }
                             }
-                            onCurrentValueChanged: {
-                                if (activeFocus && currentValue) {
-                                    listview.filterModel.showAddressesCoins = currentValue
-                                    Config.addresslistShowType = currentValue
-                                }
-                            }
                         }
                     }
-                    TextField {
-                        id: searchEdit
-                        Layout.fillWidth: true
-                        Layout.columnSpan: 3
+                }
 
-                        placeholderText: qsTr('search')
-                        inputMethodHints: Qt.ImhNoPredictiveText
-
-                        onTextChanged: listview.filterModel.filterText = text
-
-                        Image {
-                            anchors.right: parent.right
-                            anchors.verticalCenter: parent.verticalCenter
-                            source: Qt.resolvedUrl('../../icons/zoom.png')
-                            sourceSize.width: constants.iconSizeMedium
-                            sourceSize.height: constants.iconSizeMedium
-                        }
-                    }
+                Component.onCompleted: {
+                    listview.filterModel.showAddressesCoins = Config.addresslistShowType
                 }
             }
 
@@ -254,7 +314,7 @@ Pane {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 text: listview.freeze ? qsTr('Freeze') : qsTr('Unfreeze')
-                icon.source: '../../icons/freeze.png'
+                icon.source: '../../icons/krypton/freeze.svg'
                 visible: listview.selectMode
                 onClicked: {
                     var items = listview.getSelectedItems()
@@ -266,7 +326,7 @@ Pane {
             //     Layout.fillWidth: true
             //     Layout.preferredWidth: 1
             //     text: qsTr('Pay from...')
-            //     icon.source: '../../icons/tab_send.png'
+            //     icon.source: '../../icons/krypton/send.svg'
             //     visible: listview.selectMode
             //     enabled: false // TODO
             //     onClicked: {

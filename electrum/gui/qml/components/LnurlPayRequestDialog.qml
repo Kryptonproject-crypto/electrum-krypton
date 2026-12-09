@@ -11,7 +11,7 @@ ElDialog {
     id: dialog
 
     title: qsTr('LNURL Payment request')
-    iconSource: '../../../icons/link.png'
+    iconSource: '../../../icons/krypton/link.svg'
 
     property var invoiceParser  // type: InvoiceParser
 

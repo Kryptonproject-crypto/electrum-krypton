@@ -54,7 +54,7 @@ WizardComponent {
                     wrapMode: Text.Wrap
                 }
                 ToolButton {
-                    icon.source: '../../../icons/share.png'
+                    icon.source: '../../../icons/krypton/share.svg'
                     icon.color: 'transparent'
                     onClicked: {
                         var dialog = app.genericShareDialog.createObject(app,

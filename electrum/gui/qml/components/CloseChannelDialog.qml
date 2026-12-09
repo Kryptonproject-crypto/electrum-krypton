@@ -163,7 +163,7 @@ ElDialog {
             FlatButton {
                 Layout.fillWidth: true
                 text: qsTr('Close channel')
-                icon.source: '../../icons/closebutton.png'
+                icon.source: '../../icons/krypton/close.svg'
                 enabled: !channeldetails.isClosing
                 onClicked: {
                     if (closetypegroup.checkedButton.closetype == 'local_force') {

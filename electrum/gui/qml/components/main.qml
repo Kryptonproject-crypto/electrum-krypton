@@ -215,7 +215,7 @@ ApplicationWindow
                                     Layout.alignment: Qt.AlignHCenter
                                     Layout.preferredWidth: constants.iconSizeSmall
                                     Layout.preferredHeight: constants.iconSizeSmall
-                                    source: "../../icons/info.png"
+                                    source: "../../icons/krypton/info.svg"
                                 }
 
                                 Label {

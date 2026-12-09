@@ -8,7 +8,7 @@ ToolButton {
     property string heading
     property string helptext
 
-    icon.source: Qt.resolvedUrl('../../../icons/info.png')
+    icon.source: Qt.resolvedUrl('../../../icons/krypton/info.svg')
     icon.color: 'transparent'
     onClicked: {
         var dialog = app.helpDialog.createObject(app, {

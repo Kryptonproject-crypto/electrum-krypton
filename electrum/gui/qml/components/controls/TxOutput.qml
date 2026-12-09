@@ -103,7 +103,7 @@ TextHighlightPane {
 
         ToolButton {
             visible: allowShare
-            icon.source: Qt.resolvedUrl('../../../icons/share.png')
+            icon.source: Qt.resolvedUrl('../../../icons/krypton/share.svg')
             icon.color: 'transparent'
             onClicked: {
                 var dialog = app.genericShareDialog.createObject(app, {

@@ -16,7 +16,7 @@ ElDialog {
     implicitWidth: parent.width
 
     title: qsTr('Lightning Swap')
-    iconSource: Qt.resolvedUrl('../../icons/update.png')
+    iconSource: Qt.resolvedUrl('../../icons/krypton/refresh.svg')
 
     padding: 0
 
@@ -297,7 +297,7 @@ ElDialog {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 text: qsTr('Cancel')
-                icon.source: Qt.resolvedUrl('../../icons/closebutton.png')
+                icon.source: Qt.resolvedUrl('../../icons/krypton/close.svg')
                 visible: swaphelper.canCancel
 
                 onClicked: {

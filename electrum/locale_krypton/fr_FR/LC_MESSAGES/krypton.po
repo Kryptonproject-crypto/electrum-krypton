@@ -15,6 +15,9 @@ msgstr "%1 caractères restants"
 msgid "%1 private keys ready"
 msgstr "%1 clés privées prêtes"
 
+msgid "%1 transactions"
+msgstr "%1 transactions"
+
 msgid "(lagging)"
 msgstr "(en retard)"
 
@@ -23,6 +26,9 @@ msgstr "(synchronisation...)"
 
 msgid "1 private key ready"
 msgstr "1 clé privée prête"
+
+msgid "1 transaction"
+msgstr "1 transaction"
 
 msgid "1. Krypton Wallet is free software, distributed under the MIT licence. It is a fork of Electrum, adapted for the Krypton network, and is not affiliated with Electrum Technologies GmbH. The software is provided as is, without warranty of any kind.\n\n2. This is not a bank and not a financial service. Your keys stay on your device: nobody else can access your funds, and nobody can freeze them or reverse a transaction. A payment sent to the wrong address is lost for good.\n\n3. Back up your seed phrase. It is the only way to recover your wallet if you lose or reset your device. Write it down offline and never share it or type it into a website.\n\n4. There is no private support. Questions are answered publicly, on GitHub or in the community channels. Anyone contacting you privately claiming to be 'Krypton support' and asking for your seed phrase is trying to steal your coins."
 msgstr "1. Krypton Wallet est un logiciel libre, distribué sous licence MIT. C'est un fork d'Electrum, adapté au réseau Krypton, sans affiliation avec Electrum Technologies GmbH. Le logiciel est fourni tel quel, sans aucune garantie.\n\n2. Ce n'est ni une banque ni un service financier. Vos clés restent sur votre appareil : personne d'autre ne peut accéder à vos fonds, ni les bloquer, ni annuler une transaction. Un paiement envoyé à une mauvaise adresse est définitivement perdu.\n\n3. Sauvegardez votre phrase de récupération. C'est le seul moyen de récupérer votre portefeuille si vous perdez ou réinitialisez votre appareil. Notez-la hors ligne et ne la partagez jamais, ne la saisissez jamais sur un site web.\n\n4. Il n'y a pas de support privé. Les questions reçoivent une réponse publique, sur GitHub ou dans les canaux de la communauté. Toute personne qui vous contacte en privé en se présentant comme le « support Krypton » et vous demande votre phrase de récupération cherche à voler vos fonds."
@@ -83,6 +89,9 @@ msgstr "Adresses/Pièces"
 
 msgid "All on-chain funds"
 msgstr "Tous les fonds on-chain"
+
+msgid "All the KYP held by these private keys will be sent to this wallet, in a single transaction."
+msgstr "Tous les KYP détenus par ces clés privées seront envoyés vers ce portefeuille, en une seule transaction."
 
 msgid "Amount is above maximum channel size: {}"
 msgstr "Le montant dépasse la taille maximale du canal : {}"
@@ -440,6 +449,9 @@ msgstr "Voulez-vous effectuer un échange ?"
 
 msgid "Electrum seeds are the default seed type."
 msgstr "Les phrases Electrum sont le type de phrase par défaut."
+
+msgid "Empty"
+msgstr "Vide"
 
 msgid "Enable Lightning"
 msgstr "Activer Lightning"
@@ -888,6 +900,9 @@ msgstr "Ce n'est pas une clé maîtresse"
 msgid "Not loaded"
 msgstr "Non chargé"
 
+msgid "Not used yet"
+msgstr "Pas encore utilisée"
+
 msgid "Note: this wallet can sign, but has not signed this transaction yet"
 msgstr "Remarque : ce portefeuille peut signer, mais n'a pas encore signé cette transaction"
 
@@ -1199,6 +1214,9 @@ msgstr "Scannez pour payer avec n'importe quel portefeuille Krypton"
 
 msgid "Scanning for accounts..."
 msgstr "Recherche de comptes..."
+
+msgid "Search an address or a label"
+msgstr "Rechercher une adresse ou une étiquette"
 
 msgid "Security"
 msgstr "Sécurité"
@@ -1577,6 +1595,9 @@ msgstr "Utilisez la caméra pour scanner une adresse ou une demande de paiement"
 
 msgid "Use the password of any existing wallet."
 msgstr "Utilisez le mot de passe d'un portefeuille existant."
+
+msgid "Used"
+msgstr "Utilisées"
 
 msgid "User Interface"
 msgstr "Interface"

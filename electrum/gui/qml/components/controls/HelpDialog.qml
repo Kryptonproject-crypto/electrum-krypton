@@ -45,7 +45,7 @@ ElDialog {
             RowLayout {
                 Layout.fillWidth: true
                 Image {
-                    source: Qt.resolvedUrl('../../../icons/info.png')
+                    source: Qt.resolvedUrl('../../../icons/krypton/info.svg')
                     Layout.preferredWidth: constants.iconSizeSmall
                     Layout.preferredHeight: constants.iconSizeSmall
                 }

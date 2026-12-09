@@ -304,7 +304,7 @@ Pane {
                             }
                             ToolButton {
                                 visible: !labelContent.editmode
-                                icon.source: '../../icons/pen.png'
+                                icon.source: '../../icons/krypton/edit.svg'
                                 icon.color: 'transparent'
                                 onClicked: {
                                     labelEdit.text = txdetails.label
@@ -330,7 +330,7 @@ Pane {
                             }
                             ToolButton {
                                 visible: labelContent.editmode
-                                icon.source: '../../icons/closebutton.png'
+                                icon.source: '../../icons/krypton/close.svg'
                                 icon.color: 'transparent'
                                 onClicked: labelContent.editmode = false
                             }
@@ -374,7 +374,7 @@ Pane {
                                 wrapMode: Text.Wrap
                             }
                             ToolButton {
-                                icon.source: '../../icons/share.png'
+                                icon.source: '../../icons/krypton/share.svg'
                                 icon.color: 'transparent'
                                 enabled: txdetails.txid
                                 onClicked: {
@@ -441,7 +441,7 @@ Pane {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 id: feebumpButton
-                icon.source: '../../icons/add.png'
+                icon.source: '../../icons/krypton/add.svg'
                 text: qsTr('Bump fee...')
                 visible: txdetails.canBump || txdetails.canCpfp
                 onClicked: {
@@ -457,7 +457,7 @@ Pane {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 id: cancelButton
-                icon.source: '../../icons/closebutton.png'
+                icon.source: '../../icons/krypton/close.svg'
                 text: qsTr('Cancel Tx...')
                 visible: txdetails.canCancel
                 onClicked: {
@@ -468,7 +468,7 @@ Pane {
             FlatButton {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
-                icon.source: '../../icons/key.png'
+                icon.source: '../../icons/krypton/key.svg'
                 text: txdetails.shouldConfirm
                     ? qsTr('Sign...')
                     : qsTr('Sign')
@@ -492,7 +492,7 @@ Pane {
             FlatButton {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
-                icon.source: '../../icons/tab_send.png'
+                icon.source: '../../icons/krypton/send.svg'
                 text: qsTr('Broadcast')
                 primary: true
                 visible: txdetails.canBroadcast
@@ -503,7 +503,7 @@ Pane {
             FlatButton {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
-                icon.source: '../../icons/qrcode_white.png'
+                icon.source: '../../icons/krypton/qrcode.svg'
                 text: qsTr('Share...')
                 enabled: !txdetails.isUnrelated && !txdetails.isRemoved
                 onClicked: {
@@ -534,7 +534,7 @@ Pane {
             FlatButton {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
-                icon.source: '../../icons/save.png'
+                icon.source: '../../icons/krypton/save.svg'
                 text: qsTr('Save')
                 visible: txdetails.canSaveAsLocal
                 onClicked: txdetails.save()
@@ -543,7 +543,7 @@ Pane {
             FlatButton {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
-                icon.source: '../../icons/delete.png'
+                icon.source: '../../icons/krypton/delete.svg'
                 destructive: true
                 text: qsTr('Remove...')
                 visible: txdetails.canRemove

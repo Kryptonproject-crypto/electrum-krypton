@@ -11,7 +11,7 @@ ElDialog {
     id: rootItem
 
     title: qsTr('Server settings')
-    iconSource: Qt.resolvedUrl('../../icons/network.png')
+    iconSource: Qt.resolvedUrl('../../icons/krypton/network.svg')
 
     width: parent.width
     height: parent.height

@@ -117,7 +117,7 @@ Pane {
                                 }
                                 ToolButton {
                                     visible: !walletNameContent.editmode
-                                    icon.source: '../../icons/pen.png'
+                                    icon.source: '../../icons/krypton/edit.svg'
                                     icon.color: 'transparent'
                                     onClicked: {
                                         walletNameEdit.text = Daemon.currentWallet.name
@@ -145,7 +145,7 @@ Pane {
                                 }
                                 ToolButton {
                                     visible: walletNameContent.editmode
-                                    icon.source: '../../icons/closebutton.png'
+                                    icon.source: '../../icons/krypton/close.svg'
                                     icon.color: 'transparent'
                                     onClicked: walletNameContent.editmode = false
                                 }
@@ -161,7 +161,7 @@ Pane {
                                     font.bold: true
                                     border.color: '#ffffff'
                                     labelcolor: '#ffffff'
-                                    iconSource: '../../../icons/wallet.png'
+                                    iconSource: '../../../icons/krypton/wallet.svg'
                                 }
                                 Tag {
                                     text: Daemon.currentWallet.txinType
@@ -187,7 +187,7 @@ Pane {
                                     font.bold: true
                                     border.color: '#ffffff'
                                     labelcolor: '#ffffff'
-                                    iconSource: '../../../icons/eye1.png'
+                                    iconSource: '../../../icons/krypton/eye.svg'
                                 }
                                 Tag {
                                     text: qsTr('Encrypted')
@@ -196,7 +196,7 @@ Pane {
                                     font.bold: true
                                     border.color: '#ffffff'
                                     labelcolor: '#ffffff'
-                                    iconSource: '../../../icons/key.png'
+                                    iconSource: '../../../icons/krypton/key.svg'
                                 }
                                 Tag {
                                     text: qsTr('HW')
@@ -205,7 +205,7 @@ Pane {
                                     font.bold: true
                                     border.color: '#ffffff'
                                     labelcolor: '#ffffff'
-                                    iconSource: '../../../icons/seed.png'
+                                    iconSource: '../../../icons/krypton/seed.svg'
                                 }
                                 Tag {
                                     text: qsTr('Lightning')
@@ -223,7 +223,7 @@ Pane {
                                     font.bold: true
                                     border.color: '#ffffff'
                                     labelcolor: '#ffffff'
-                                    iconSource: '../../../icons/seed.png'
+                                    iconSource: '../../../icons/krypton/seed.svg'
                                 }
                             }
                         }
@@ -268,7 +268,7 @@ Pane {
                                     Image {
                                         Layout.preferredWidth: constants.iconSizeMedium
                                         Layout.preferredHeight: constants.iconSizeMedium
-                                        source: '../../icons/eye1.png'
+                                        source: '../../icons/krypton/eye.svg'
                                     }
                                     Label {
                                         Layout.fillWidth: true
@@ -344,7 +344,7 @@ Pane {
                                     font.pixelSize: constants.fontSizeMedium
                                 }
                                 ToolButton {
-                                    icon.source: '../../icons/share.png'
+                                    icon.source: '../../icons/krypton/share.svg'
                                     icon.color: 'transparent'
                                     onClicked: {
                                         var dialog = app.genericShareDialog.createObject(rootItem, {
@@ -456,7 +456,7 @@ Pane {
                                     Image {
                                         Layout.preferredWidth: constants.iconSizeXSmall
                                         Layout.preferredHeight: constants.iconSizeXSmall
-                                        source: modelData.watch_only ? '../../icons/eye1.png' : '../../icons/key.png'
+                                        source: modelData.watch_only ? '../../icons/krypton/eye.svg' : '../../icons/krypton/key.svg'
                                     }
                                 }
                                 TextHighlightPane {
@@ -534,7 +534,7 @@ Pane {
                                                 font.pixelSize: constants.fontSizeMedium
                                             }
                                             ToolButton {
-                                                icon.source: '../../icons/share.png'
+                                                icon.source: '../../icons/krypton/share.svg'
                                                 icon.color: 'transparent'
                                                 onClicked: {
                                                     var dialog = app.genericShareDialog.createObject(rootItem, {
@@ -564,14 +564,14 @@ Pane {
                 text: qsTr('Delete Wallet...')
                 destructive: true
                 onClicked: Daemon.checkThenDeleteWallet(Daemon.currentWallet)
-                icon.source: '../../icons/delete.png'
+                icon.source: '../../icons/krypton/delete.svg'
             }
             FlatButton {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 text: qsTr('Change Password')
                 onClicked: Daemon.startChangePassword()
-                icon.source: '../../icons/lock.png'
+                icon.source: '../../icons/krypton/lock.svg'
             }
             FlatButton {
                 Layout.fillWidth: true
@@ -580,7 +580,7 @@ Pane {
                 text: Daemon.currentWallet.isWatchOnly
                         ? qsTr('Add addresses')
                         : qsTr('Add keys')
-                icon.source: '../../icons/add.png'
+                icon.source: '../../icons/krypton/add.svg'
                 onClicked: rootItem.importAddressesKeys()
             }
             FlatButton {
@@ -622,7 +622,7 @@ Pane {
                 var done_dialog = app.messageDialog.createObject(app, {
                     title: success ? qsTr('Success') : qsTr('Error'),
                     iconSource: success
-                        ? Qt.resolvedUrl('../../icons/info.png')
+                        ? Qt.resolvedUrl('../../icons/krypton/info.svg')
                         : Qt.resolvedUrl('../../icons/warning.png'),
                     text: success ? qsTr('Password changed') : qsTr('Password change failed')
                 })
@@ -708,7 +708,7 @@ Pane {
                 var done_dialog = app.messageDialog.createObject(app, {
                     title: success ? qsTr('Success') : qsTr('Error'),
                     iconSource: success
-                        ? Qt.resolvedUrl('../../icons/info.png')
+                        ? Qt.resolvedUrl('../../icons/krypton/info.svg')
                         : Qt.resolvedUrl('../../icons/warning.png'),
                     text: success ? qsTr('Password changed') : error_msg
                 })

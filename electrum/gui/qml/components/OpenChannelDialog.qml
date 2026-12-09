@@ -97,7 +97,7 @@ ElDialog {
                     ColumnLayout {
                         spacing: 0
                         ToolButton {
-                            icon.source: '../../icons/paste.png'
+                            icon.source: '../../icons/krypton/paste.svg'
                             icon.height: constants.iconSizeMedium
                             icon.width: constants.iconSizeMedium
                             onClicked: {
@@ -116,7 +116,7 @@ ElDialog {
                             }
                         }
                         ToolButton {
-                            icon.source: '../../icons/qrcode.png'
+                            icon.source: '../../icons/krypton/qrcode.svg'
                             icon.height: constants.iconSizeMedium
                             icon.width: constants.iconSizeMedium
                             onClicked: {
