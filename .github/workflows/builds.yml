@@ -130,8 +130,8 @@ jobs:
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
         with:
           path: |
-            .buildozer/.gradle/caches/modules-2
-            .buildozer/.gradle/wrapper/dists
+            .buildozer_qml/.gradle/caches/modules-2
+            .buildozer_qml/.gradle/wrapper/dists
             contrib/android/.cache/aars
           key: android-gradle-${{ env.APK_ARCH }}-${{ hashFiles('contrib/android/make_barcode_scanner.sh', 'contrib/android/gradle-init-maven-mirror.gradle') }}
           restore-keys: |
@@ -171,8 +171,8 @@ jobs:
         uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
         with:
           path: |
-            .buildozer/.gradle/caches/modules-2
-            .buildozer/.gradle/wrapper/dists
+            .buildozer_qml/.gradle/caches/modules-2
+            .buildozer_qml/.gradle/wrapper/dists
             contrib/android/.cache/aars
           key: ${{ steps.cache-gradle.outputs.cache-primary-key }}
 

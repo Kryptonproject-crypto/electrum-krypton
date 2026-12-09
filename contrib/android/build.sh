@@ -27,8 +27,13 @@ else
 fi
 
 # create symlink
-rm -f ${PROJECT_ROOT}/.buildozer
 mkdir -p "${PROJECT_ROOT}/.buildozer_$1"
+if [ -d "${PROJECT_ROOT}/.buildozer" ] && [ ! -L "${PROJECT_ROOT}/.buildozer" ] ; then
+    # a real directory (e.g. restored by a CI cache): merge it into the target
+    cp -a "${PROJECT_ROOT}/.buildozer/." "${PROJECT_ROOT}/.buildozer_$1/"
+    rm -rf "${PROJECT_ROOT}/.buildozer"
+fi
+rm -f ${PROJECT_ROOT}/.buildozer
 ln -s ".buildozer_$1" ${PROJECT_ROOT}/.buildozer
 
 DOCKER_BUILD_FLAGS=""
