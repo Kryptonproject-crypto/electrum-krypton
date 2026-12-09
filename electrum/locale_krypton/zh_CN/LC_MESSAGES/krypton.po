@@ -6,11 +6,17 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh_CN\n"
 
+msgid "%1 MvB waiting"
+msgstr "%1 MvB 等待中"
+
 msgid "%1 around depth %2"
 msgstr "%1（深度约 %2）"
 
 msgid "%1 characters remaining"
 msgstr "还可输入 %1 个字符"
+
+msgid "%1 kvB waiting"
+msgstr "%1 kvB 等待中"
 
 msgid "%1 private keys ready"
 msgstr "%1 个私钥已就绪"
@@ -75,6 +81,9 @@ msgstr "增加发送容量"
 msgid "Add thousands separators to KYP amounts"
 msgstr "KYP 金额显示千位分隔符"
 
+msgid "Address (e.g. 127.0.0.1)"
+msgstr "地址（例如 127.0.0.1）"
+
 msgid "Address copied!"
 msgstr "地址已复制！"
 
@@ -129,8 +138,14 @@ msgstr "可改为复制到剪贴板或使用“分享”功能。"
 msgid "Authentication"
 msgstr "身份验证"
 
+msgid "Authentication (optional)"
+msgstr "身份验证（可选）"
+
 msgid "Auto-connect"
 msgstr "自动连接"
+
+msgid "Automatic"
+msgstr "自动"
 
 msgid "BIP32 fingerprint"
 msgstr "BIP32 指纹"
@@ -165,6 +180,9 @@ msgstr "生物识别验证"
 msgid "Biometric authentication disabled. You can enable it again in the settings."
 msgstr "生物识别验证已关闭，可在设置中重新开启。"
 
+msgid "Block %1"
+msgstr "区块 %1"
+
 msgid "Block height"
 msgstr "区块高度"
 
@@ -180,11 +198,17 @@ msgstr "广播中"
 msgid "Bump fee..."
 msgstr "提高手续费..."
 
+msgid "Busy"
+msgstr "繁忙"
+
 msgid "CPFP - Child Pays For Parent"
 msgstr "CPFP - 子交易为父交易付费"
 
 msgid "CPFP fee bump transaction created."
 msgstr "已创建 CPFP 加速交易。"
+
+msgid "Calm"
+msgstr "空闲"
 
 msgid "Camera access was denied. You can still paste from the clipboard."
 msgstr "相机权限被拒绝。您仍可从剪贴板粘贴。"
@@ -321,11 +345,23 @@ msgstr "确认助记词（重新输入）"
 msgid "Confirmed"
 msgstr "已确认"
 
+msgid "Confirmed first"
+msgstr "优先确认"
+
+msgid "Confirmed later"
+msgstr "稍后确认"
+
+msgid "Congested"
+msgstr "拥堵"
+
 msgid "Connect only to a single server"
 msgstr "仅连接单个服务器"
 
 msgid "Connect through Tor or another SOCKS proxy."
 msgstr "通过 Tor 或其他 SOCKS 代理连接。"
+
+msgid "Connected"
+msgstr "已连接"
 
 msgid "Connected @%1"
 msgstr "已连接 @%1"
@@ -435,6 +471,9 @@ msgstr "检测 Tor 代理"
 msgid "Disable trampoline mode to enable sending from this channel."
 msgstr "关闭 Trampoline 模式以从此通道发送。"
 
+msgid "Disabled"
+msgstr "已停用"
+
 msgid "Do a submarine swap in the 'Channels' tab to get more incoming liquidity."
 msgstr "在“通道”页面进行潜艇兑换以获得更多入站流动性。"
 
@@ -464,6 +503,9 @@ msgstr "启用代理"
 
 msgid "Enable debug logs (for developers)"
 msgstr "启用调试日志（开发者）"
+
+msgid "Enabled"
+msgstr "已启用"
 
 msgid "Enter Authenticator code"
 msgstr "输入身份验证器代码"
@@ -603,6 +645,9 @@ msgstr "硬件"
 msgid "Here is your master public key. Please share it with your cosigners"
 msgstr "这是您的主公钥，请分享给您的共同签名人"
 
+msgid "Highest"
+msgstr "最高"
+
 msgid "Historic rates"
 msgstr "历史汇率"
 
@@ -689,6 +734,9 @@ msgstr "派生路径无效"
 
 msgid "Invalid node-id or connect string"
 msgstr "无效的节点 ID 或连接字符串"
+
+msgid "Invalid server address"
+msgstr "服务器地址无效"
 
 msgid "Invalid!"
 msgstr "无效！"
@@ -777,6 +825,12 @@ msgstr "本地 SCID 别名"
 msgid "Local balance"
 msgstr "本地余额"
 
+msgid "Lowest"
+msgstr "最低"
+
+msgid "Main server"
+msgstr "主服务器"
+
 msgid "Make sure you have a camera connected and enabled."
 msgstr "请确保已连接并启用摄像头。"
 
@@ -786,6 +840,9 @@ msgstr "手动"
 msgid "Manual server selection"
 msgstr "手动选择服务器"
 
+msgid "Many transactions are waiting: a higher fee gets your transaction confirmed sooner."
+msgstr "大量交易正在等待：更高的手续费可让您的交易更快确认。"
+
 msgid "Master public key"
 msgstr "主公钥"
 
@@ -794,6 +851,9 @@ msgstr "最大正向"
 
 msgid "Max Reverse"
 msgstr "最大反向"
+
+msgid "Median"
+msgstr "中位"
 
 msgid "Medium"
 msgstr "中"
@@ -834,6 +894,9 @@ msgstr "网络配置"
 msgid "Network error"
 msgstr "网络错误"
 
+msgid "Never connect to any other server"
+msgstr "从不连接其他服务器"
+
 msgid "Never share your private keys. They are only used on this device to move your funds, and are not stored."
 msgstr "切勿泄露您的私钥。私钥仅在本设备上用于转移资金，不会被保存。"
 
@@ -845,6 +908,9 @@ msgstr "新手续费"
 
 msgid "No Lightning channels yet in this wallet"
 msgstr "此钱包尚无闪电通道"
+
+msgid "No Tor proxy found. Is Orbot running?"
+msgstr "未找到 Tor 代理。Orbot 是否正在运行？"
 
 msgid "No address available."
 msgstr "没有可用地址。"
@@ -866,6 +932,9 @@ msgstr "未选择兑换服务商。"
 
 msgid "No swap providers found"
 msgstr "未找到兑换服务商"
+
+msgid "No transaction waiting"
+msgstr "没有等待中的交易"
 
 msgid "No transactions waiting in the mempool"
 msgstr "内存池中没有待处理的交易"
@@ -896,6 +965,9 @@ msgstr "Nostr 中继用于发送和接收潜艇兑换报价。"
 
 msgid "Not a master key"
 msgstr "不是主密钥"
+
+msgid "Not connected"
+msgstr "未连接"
 
 msgid "Not loaded"
 msgstr "未加载"
@@ -1017,6 +1089,9 @@ msgstr "待处理的收款请求"
 msgid "Performing swap..."
 msgstr "正在兑换..."
 
+msgid "Pick a server in the list below or type its address"
+msgstr "从下方列表中选择服务器或输入其地址"
+
 msgid "Please check your relays and network connection"
 msgstr "请检查中继和网络连接"
 
@@ -1040,6 +1115,12 @@ msgstr "请将这 %1 个单词抄写在纸上（顺序很重要）。"
 
 msgid "Please sign and broadcast the funding transaction."
 msgstr "请签名并广播注资交易。"
+
+msgid "Port"
+msgstr "端口"
+
+msgid "Preferred server"
+msgstr "首选服务器"
 
 msgid "Preimage"
 msgstr "原像"
@@ -1073,6 +1154,9 @@ msgstr "提供方"
 
 msgid "Proxy Settings"
 msgstr "代理设置"
+
+msgid "Proxy server"
+msgstr "代理服务器"
 
 msgid "Proxy server:"
 msgstr "代理服务器："
@@ -1152,6 +1236,9 @@ msgstr "通过助记词恢复现有钱包。"
 msgid "Restore from an extended public or private key (advanced)."
 msgstr "通过扩展公钥或私钥恢复（高级）。"
 
+msgid "Route the wallet traffic through a proxy, for example Tor (Orbot) to hide your IP address from Krypton servers."
+msgstr "通过代理（例如 Tor / Orbot）转发钱包流量，向 Krypton 服务器隐藏您的 IP 地址。"
+
 msgid "Routing hints"
 msgstr "路由提示"
 
@@ -1161,8 +1248,14 @@ msgstr "可将 SLIP39 助记词导入 Krypton Wallet，以访问其他钱包中�
 msgid "SOCKS4"
 msgstr "SOCKS4"
 
+msgid "SOCKS5 / Tor"
+msgstr "SOCKS5 / Tor"
+
 msgid "SOCKS5/TOR"
 msgstr "SOCKS5/TOR"
+
+msgid "Save"
+msgstr "保存"
 
 msgid "Save Channel Backup"
 msgstr "保存通道备份"
@@ -1218,6 +1311,9 @@ msgstr "正在扫描账户..."
 msgid "Search an address or a label"
 msgstr "搜索地址或标签"
 
+msgid "Searching for Tor..."
+msgstr "正在查找 Tor..."
+
 msgid "Security"
 msgstr "安全"
 
@@ -1241,6 +1337,9 @@ msgstr "发送 KYP"
 
 msgid "Sent"
 msgstr "已发送"
+
+msgid "Server"
+msgstr "服务器"
 
 msgid "Server Height:"
 msgstr "服务器高度："
@@ -1298,6 +1397,9 @@ msgstr "签名/验证"
 
 msgid "Sign/Verify Message"
 msgstr "签名/验证消息"
+
+msgid "Single server only"
+msgstr "仅单一服务器"
 
 msgid "Something went wrong while executing Krypton Wallet."
 msgstr "Krypton Wallet 运行时出现问题。"
@@ -1377,6 +1479,9 @@ msgstr "剪贴板为空"
 msgid "The maximum withdrawable amount (%1) is larger than what your channels can receive (%2)."
 msgstr "最大可提现金额（%1）超过了您的通道可接收的金额（%2）。"
 
+msgid "The network is calm: the minimum fee is enough for your transaction to be confirmed in the next blocks."
+msgstr "网络空闲：最低手续费即可让您的交易在接下来的区块中得到确认。"
+
 msgid "The new fee rate needs to be higher than the old fee rate."
 msgstr "新费率必须高于原费率。"
 
@@ -1391,6 +1496,9 @@ msgstr "平台二维码识别库不可用。"
 
 msgid "The proposed fee is computed using your fee/vkB settings, applied to the total size of both child and parent transactions. After you broadcast a CPFP transaction, it is normal to see a new unconfirmed transaction in your history."
 msgstr "建议的手续费根据您的 fee/vkB 设置，按子交易和父交易的总大小计算。广播 CPFP 交易后，历史记录中出现一笔新的未确认交易是正常的。"
+
+msgid "The wallet picks the best Krypton server for you"
+msgstr "钱包会为您选择最佳的 Krypton 服务器"
 
 msgid "There are still channels that are not fully closed"
 msgstr "仍有通道未完全关闭"
@@ -1491,6 +1599,9 @@ msgstr "今天"
 msgid "Too little incoming liquidity to satisfy this withdrawal request."
 msgstr "入站流动性不足，无法完成此提现请求。"
 
+msgid "Tor proxy found on %1:%2"
+msgstr "已在 %1:%2 找到 Tor 代理"
+
 msgid "Total"
 msgstr "总计"
 
@@ -1560,6 +1671,9 @@ msgstr "Trustedcoin"
 msgid "Tx Output"
 msgstr "交易输出"
 
+msgid "Type"
+msgstr "类型"
+
 msgid "Type dumpprivkey followed by the address that holds your KYP:"
 msgstr "输入 dumpprivkey，后接存有您 KYP 的地址："
 
@@ -1590,11 +1704,17 @@ msgstr "未支付"
 msgid "Unsupported wallet type"
 msgstr "不支持的钱包类型"
 
+msgid "Use a proxy"
+msgstr "使用代理"
+
 msgid "Use the camera to scan an address or a payment request"
 msgstr "使用相机扫描地址或付款请求"
 
 msgid "Use the password of any existing wallet."
 msgstr "请使用任一现有钱包的密码。"
+
+msgid "Use the server of your choice, with other servers as backup"
+msgstr "使用您选择的服务器，其他服务器作为备用"
 
 msgid "Used"
 msgstr "已使用"
@@ -1805,6 +1925,9 @@ msgstr "费率过高"
 
 msgid "high fee ratio"
 msgstr "手续费占比过高"
+
+msgid "host:port:s"
+msgstr "主机:端口:s"
 
 msgid "imported"
 msgstr "已导入"

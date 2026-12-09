@@ -6,11 +6,17 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: es_ES\n"
 
+msgid "%1 MvB waiting"
+msgstr "%1 MvB en espera"
+
 msgid "%1 around depth %2"
 msgstr "%1 cerca de la profundidad %2"
 
 msgid "%1 characters remaining"
 msgstr "Quedan %1 caracteres"
+
+msgid "%1 kvB waiting"
+msgstr "%1 kvB en espera"
 
 msgid "%1 private keys ready"
 msgstr "%1 claves privadas listas"
@@ -75,6 +81,9 @@ msgstr "Añadir capacidad de envío"
 msgid "Add thousands separators to KYP amounts"
 msgstr "Separadores de miles en los importes KYP"
 
+msgid "Address (e.g. 127.0.0.1)"
+msgstr "Dirección (ej. 127.0.0.1)"
+
 msgid "Address copied!"
 msgstr "¡Dirección copiada!"
 
@@ -129,8 +138,14 @@ msgstr "Como alternativa, copia al portapapeles o usa la opción Compartir."
 msgid "Authentication"
 msgstr "Autenticación"
 
+msgid "Authentication (optional)"
+msgstr "Autenticación (opcional)"
+
 msgid "Auto-connect"
 msgstr "Conexión automática"
+
+msgid "Automatic"
+msgstr "Automático"
 
 msgid "BIP32 fingerprint"
 msgstr "Huella BIP32"
@@ -165,6 +180,9 @@ msgstr "Autenticación biométrica"
 msgid "Biometric authentication disabled. You can enable it again in the settings."
 msgstr "Autenticación biométrica desactivada. Puedes volver a activarla en los ajustes."
 
+msgid "Block %1"
+msgstr "Bloque %1"
+
 msgid "Block height"
 msgstr "Altura de bloque"
 
@@ -180,11 +198,17 @@ msgstr "Emitiendo"
 msgid "Bump fee..."
 msgstr "Subir comisión..."
 
+msgid "Busy"
+msgstr "Ocupada"
+
 msgid "CPFP - Child Pays For Parent"
 msgstr "CPFP - el hijo paga por el padre"
 
 msgid "CPFP fee bump transaction created."
 msgstr "Transacción CPFP de aumento de comisión creada."
+
+msgid "Calm"
+msgstr "Tranquila"
 
 msgid "Camera access was denied. You can still paste from the clipboard."
 msgstr "Se denegó el acceso a la cámara. Aún puedes pegar desde el portapapeles."
@@ -321,11 +345,23 @@ msgstr "Confirma tu semilla (vuelve a escribirla)"
 msgid "Confirmed"
 msgstr "Confirmado"
 
+msgid "Confirmed first"
+msgstr "Confirmada primero"
+
+msgid "Confirmed later"
+msgstr "Confirmada después"
+
+msgid "Congested"
+msgstr "Saturada"
+
 msgid "Connect only to a single server"
 msgstr "Conectar solo a un servidor"
 
 msgid "Connect through Tor or another SOCKS proxy."
 msgstr "Conectarse a través de Tor u otro proxy SOCKS."
+
+msgid "Connected"
+msgstr "Conectado"
 
 msgid "Connected @%1"
 msgstr "Conectado a %1"
@@ -435,6 +471,9 @@ msgstr "Detectar proxy Tor"
 msgid "Disable trampoline mode to enable sending from this channel."
 msgstr "Desactiva el modo trampoline para enviar desde este canal."
 
+msgid "Disabled"
+msgstr "Desactivado"
+
 msgid "Do a submarine swap in the 'Channels' tab to get more incoming liquidity."
 msgstr "Haz un intercambio submarino en la pestaña 'Canales' para obtener más liquidez entrante."
 
@@ -464,6 +503,9 @@ msgstr "Activar proxy"
 
 msgid "Enable debug logs (for developers)"
 msgstr "Activar registros de depuración (desarrolladores)"
+
+msgid "Enabled"
+msgstr "Activado"
 
 msgid "Enter Authenticator code"
 msgstr "Introduce el código del autenticador"
@@ -603,6 +645,9 @@ msgstr "Hardware"
 msgid "Here is your master public key. Please share it with your cosigners"
 msgstr "Esta es tu clave pública maestra. Compártela con tus cofirmantes"
 
+msgid "Highest"
+msgstr "Más alta"
+
 msgid "Historic rates"
 msgstr "Tipos históricos"
 
@@ -689,6 +734,9 @@ msgstr "Ruta de derivación no válida"
 
 msgid "Invalid node-id or connect string"
 msgstr "ID de nodo o cadena de conexión no válida"
+
+msgid "Invalid server address"
+msgstr "Dirección de servidor no válida"
 
 msgid "Invalid!"
 msgstr "¡No válida!"
@@ -777,6 +825,12 @@ msgstr "Alias SCID local"
 msgid "Local balance"
 msgstr "Saldo local"
 
+msgid "Lowest"
+msgstr "Más baja"
+
+msgid "Main server"
+msgstr "Servidor principal"
+
 msgid "Make sure you have a camera connected and enabled."
 msgstr "Asegúrate de tener una cámara conectada y activada."
 
@@ -786,6 +840,9 @@ msgstr "Manual"
 msgid "Manual server selection"
 msgstr "Selección manual del servidor"
 
+msgid "Many transactions are waiting: a higher fee gets your transaction confirmed sooner."
+msgstr "Hay muchas transacciones en espera: una comisión más alta hará que tu transacción se confirme antes."
+
 msgid "Master public key"
 msgstr "Clave pública maestra"
 
@@ -794,6 +851,9 @@ msgstr "Máx. directo"
 
 msgid "Max Reverse"
 msgstr "Máx. inverso"
+
+msgid "Median"
+msgstr "Mediana"
 
 msgid "Medium"
 msgstr "Media"
@@ -834,6 +894,9 @@ msgstr "Configuración de red"
 msgid "Network error"
 msgstr "Error de red"
 
+msgid "Never connect to any other server"
+msgstr "No conectarse nunca a otro servidor"
+
 msgid "Never share your private keys. They are only used on this device to move your funds, and are not stored."
 msgstr "No compartas nunca tus claves privadas. Solo se usan en este dispositivo para transferir tus fondos y no se guardan."
 
@@ -845,6 +908,9 @@ msgstr "Nueva comisión"
 
 msgid "No Lightning channels yet in this wallet"
 msgstr "Aún no hay canales Lightning en este monedero"
+
+msgid "No Tor proxy found. Is Orbot running?"
+msgstr "No se encontró ningún proxy Tor. ¿Está Orbot en ejecución?"
 
 msgid "No address available."
 msgstr "No hay direcciones disponibles."
@@ -866,6 +932,9 @@ msgstr "No hay proveedor de intercambio seleccionado."
 
 msgid "No swap providers found"
 msgstr "No se encontraron proveedores de intercambio"
+
+msgid "No transaction waiting"
+msgstr "Ninguna transacción en espera"
 
 msgid "No transactions waiting in the mempool"
 msgstr "No hay transacciones esperando en el mempool"
@@ -896,6 +965,9 @@ msgstr "Los relés Nostr se usan para enviar y recibir ofertas de intercambio su
 
 msgid "Not a master key"
 msgstr "No es una clave maestra"
+
+msgid "Not connected"
+msgstr "No conectado"
 
 msgid "Not loaded"
 msgstr "No cargado"
@@ -1017,6 +1089,9 @@ msgstr "Solicitudes de pago pendientes"
 msgid "Performing swap..."
 msgstr "Realizando intercambio..."
 
+msgid "Pick a server in the list below or type its address"
+msgstr "Elige un servidor de la lista o escribe su dirección"
+
 msgid "Please check your relays and network connection"
 msgstr "Revisa tus relés y tu conexión de red"
 
@@ -1040,6 +1115,12 @@ msgstr "Guarda estas %1 palabras en papel (el orden es importante)."
 
 msgid "Please sign and broadcast the funding transaction."
 msgstr "Firma y emite la transacción de financiación."
+
+msgid "Port"
+msgstr "Puerto"
+
+msgid "Preferred server"
+msgstr "Servidor preferido"
 
 msgid "Preimage"
 msgstr "Preimagen"
@@ -1073,6 +1154,9 @@ msgstr "Proveedor"
 
 msgid "Proxy Settings"
 msgstr "Ajustes del proxy"
+
+msgid "Proxy server"
+msgstr "Servidor proxy"
 
 msgid "Proxy server:"
 msgstr "Servidor proxy:"
@@ -1152,6 +1236,9 @@ msgstr "Restaurar un monedero existente desde su semilla."
 msgid "Restore from an extended public or private key (advanced)."
 msgstr "Restaurar desde una clave extendida pública o privada (avanzado)."
 
+msgid "Route the wallet traffic through a proxy, for example Tor (Orbot) to hide your IP address from Krypton servers."
+msgstr "Envía el tráfico del monedero a través de un proxy, por ejemplo Tor (Orbot), para ocultar tu dirección IP a los servidores Krypton."
+
 msgid "Routing hints"
 msgstr "Pistas de enrutamiento"
 
@@ -1161,8 +1248,14 @@ msgstr "Las semillas SLIP39 pueden importarse en Krypton Wallet para acceder a f
 msgid "SOCKS4"
 msgstr "SOCKS4"
 
+msgid "SOCKS5 / Tor"
+msgstr "SOCKS5 / Tor"
+
 msgid "SOCKS5/TOR"
 msgstr "SOCKS5/TOR"
+
+msgid "Save"
+msgstr "Guardar"
 
 msgid "Save Channel Backup"
 msgstr "Guardar copia del canal"
@@ -1218,6 +1311,9 @@ msgstr "Buscando cuentas..."
 msgid "Search an address or a label"
 msgstr "Buscar una dirección o una etiqueta"
 
+msgid "Searching for Tor..."
+msgstr "Buscando Tor..."
+
 msgid "Security"
 msgstr "Seguridad"
 
@@ -1241,6 +1337,9 @@ msgstr "Enviar KYP"
 
 msgid "Sent"
 msgstr "Enviado"
+
+msgid "Server"
+msgstr "Servidor"
 
 msgid "Server Height:"
 msgstr "Altura del servidor:"
@@ -1298,6 +1397,9 @@ msgstr "Firmar/Verificar"
 
 msgid "Sign/Verify Message"
 msgstr "Firmar/Verificar mensaje"
+
+msgid "Single server only"
+msgstr "Un solo servidor"
 
 msgid "Something went wrong while executing Krypton Wallet."
 msgstr "Algo salió mal al ejecutar Krypton Wallet."
@@ -1377,6 +1479,9 @@ msgstr "El portapapeles está vacío"
 msgid "The maximum withdrawable amount (%1) is larger than what your channels can receive (%2)."
 msgstr "El importe máximo retirable (%1) supera lo que tus canales pueden recibir (%2)."
 
+msgid "The network is calm: the minimum fee is enough for your transaction to be confirmed in the next blocks."
+msgstr "La red está tranquila: la comisión mínima basta para que tu transacción se confirme en los próximos bloques."
+
 msgid "The new fee rate needs to be higher than the old fee rate."
 msgstr "La nueva tasa de comisión debe ser mayor que la anterior."
 
@@ -1391,6 +1496,9 @@ msgstr "La biblioteca de detección QR de la plataforma no está disponible."
 
 msgid "The proposed fee is computed using your fee/vkB settings, applied to the total size of both child and parent transactions. After you broadcast a CPFP transaction, it is normal to see a new unconfirmed transaction in your history."
 msgstr "La comisión propuesta se calcula con tu configuración de comisión/vkB, aplicada al tamaño total de las transacciones hija y padre. Tras emitir un CPFP, es normal ver una nueva transacción sin confirmar en tu historial."
+
+msgid "The wallet picks the best Krypton server for you"
+msgstr "El monedero elige por ti el mejor servidor Krypton"
 
 msgid "There are still channels that are not fully closed"
 msgstr "Aún hay canales que no están cerrados del todo"
@@ -1491,6 +1599,9 @@ msgstr "Hoy"
 msgid "Too little incoming liquidity to satisfy this withdrawal request."
 msgstr "Liquidez entrante insuficiente para este retiro."
 
+msgid "Tor proxy found on %1:%2"
+msgstr "Proxy Tor encontrado en %1:%2"
+
 msgid "Total"
 msgstr "Total"
 
@@ -1560,6 +1671,9 @@ msgstr "Trustedcoin"
 msgid "Tx Output"
 msgstr "Salida de la transacción"
 
+msgid "Type"
+msgstr "Tipo"
+
 msgid "Type dumpprivkey followed by the address that holds your KYP:"
 msgstr "Escribe dumpprivkey seguido de la dirección que contiene tus KYP:"
 
@@ -1590,11 +1704,17 @@ msgstr "Sin pagar"
 msgid "Unsupported wallet type"
 msgstr "Tipo de monedero no compatible"
 
+msgid "Use a proxy"
+msgstr "Usar un proxy"
+
 msgid "Use the camera to scan an address or a payment request"
 msgstr "Usa la cámara para escanear una dirección o una solicitud de pago"
 
 msgid "Use the password of any existing wallet."
 msgstr "Usa la contraseña de cualquier monedero existente."
+
+msgid "Use the server of your choice, with other servers as backup"
+msgstr "Usa el servidor que elijas, con los demás servidores como respaldo"
 
 msgid "Used"
 msgstr "Usadas"
@@ -1805,6 +1925,9 @@ msgstr "tasa de comisión alta"
 
 msgid "high fee ratio"
 msgstr "proporción de comisión alta"
+
+msgid "host:port:s"
+msgstr "host:puerto:s"
 
 msgid "imported"
 msgstr "importado"

@@ -7,57 +7,74 @@ import org.electrum 1.0
 
 ItemDelegate {
     id: root
-    height: itemLayout.height
     width: ListView.view.width
+    height: itemLayout.implicitHeight + 2 * constants.paddingMedium
 
-    GridLayout {
+    property bool selected: false
+    property bool selectable: true
+
+    background: Rectangle {
+        color: root.selected
+            ? constants.colorAlpha(constants.brandCyan, 0.10)
+            : root.pressed && root.selectable ? constants.brandSurfaceHigh : 'transparent'
+    }
+
+    RowLayout {
         id: itemLayout
         anchors {
             left: parent.left
             right: parent.right
-            leftMargin: constants.paddingXLarge
-            rightMargin: constants.paddingSmall
+            verticalCenter: parent.verticalCenter
+            leftMargin: constants.paddingLarge
+            rightMargin: constants.paddingLarge
         }
+        spacing: constants.paddingMedium
 
-        columns: 3
-
-        // topmargin
         Rectangle {
-            Layout.columnSpan: 3
-            Layout.preferredHeight: constants.paddingSmall
-            color: 'transparent'
+            Layout.preferredWidth: 10
+            Layout.preferredHeight: 10
+            radius: 5
+            color: model.is_primary
+                ? constants.brandCyan
+                : model.is_connected ? constants.colorCredit : constants.brandOutline
         }
 
-        Item {
-            Layout.preferredWidth: constants.iconSizeMedium
-            Layout.preferredHeight: constants.iconSizeMedium
-            Image {
-                source: '../../../icons/chevron-right.png'
-                width: constants.iconSizeMedium
-                height: constants.iconSizeMedium
-                visible: model.is_primary
-            }
-        }
-        Item {
-            Layout.preferredWidth: constants.iconSizeMedium
-            Layout.preferredHeight: constants.iconSizeMedium
-            Image {
-                source: '../../../icons/status_connected.png'
-                width: constants.iconSizeMedium
-                height: constants.iconSizeMedium
-                visible: model.is_connected
-            }
-        }
-        Label {
+        ColumnLayout {
             Layout.fillWidth: true
-            text: model.address
+            spacing: 2
+            Label {
+                Layout.fillWidth: true
+                text: model.address
+                font.family: FixedFont
+                font.pixelSize: constants.fontSizeMedium
+                color: constants.brandText
+                elide: Text.ElideMiddle
+            }
+            Label {
+                Layout.fillWidth: true
+                visible: text
+                text: model.is_primary
+                    ? qsTr('Main server')
+                    : model.is_connected ? qsTr('Connected') : ''
+                font.pixelSize: constants.fontSizeSmall
+                color: model.is_primary ? constants.brandCyan : constants.mutedForeground
+            }
         }
 
-        // bottommargin
-        Rectangle {
-            Layout.columnSpan: 3
-            Layout.preferredHeight: constants.paddingSmall
-            color: 'transparent'
+        Label {
+            visible: model.is_connected && model.height > 0
+            text: qsTr('Block %1').arg(model.height)
+            font.pixelSize: constants.fontSizeSmall
+            color: constants.mutedForeground
+        }
+
+        Image {
+            Layout.preferredWidth: constants.iconSizeSmall
+            Layout.preferredHeight: constants.iconSizeSmall
+            visible: root.selected
+            source: '../../../icons/krypton/check.svg'
+            sourceSize.width: constants.iconSizeSmall
+            sourceSize.height: constants.iconSizeSmall
         }
     }
 }

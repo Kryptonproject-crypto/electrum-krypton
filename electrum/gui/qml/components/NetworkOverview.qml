@@ -137,108 +137,165 @@ Pane {
                 SettingsCard {
                     title: qsTr('Mempool fees')
 
-                    Item {
+                    ColumnLayout {
+                        id: mempoolCard
                         Layout.fillWidth: true
-                        implicitHeight: (Network.feeHistogram.total > 0 ? histogramRoot.implicitHeight : noFeeData.implicitHeight) + 2 * constants.paddingLarge
+                        Layout.margins: constants.paddingLarge
+                        spacing: constants.paddingMedium
 
-                        Label {
-                            id: noFeeData
-                            visible: !(Network.feeHistogram.total > 0)
-                            x: constants.paddingLarge
-                            y: constants.paddingLarge
-                            width: parent.width - 2 * constants.paddingLarge
-                            text: qsTr('No transactions waiting in the mempool')
-                            wrapMode: Text.Wrap
-                            color: constants.mutedForeground
+                        readonly property var fh: Network.feeHistogram
+                        readonly property real total: fh && fh.total ? fh.total : 0
+                        readonly property bool empty: total < 1000
+                        readonly property real minFee: fh && fh.min_fee ? fh.min_fee : 1
+                        readonly property real maxFee: fh && fh.max_fee ? fh.max_fee : 1
+                        // feerate at half of the mempool depth
+                        readonly property real medianFee: {
+                            if (empty || !fh.histogram)
+                                return minFee
+                            for (var i = 0; i < fh.histogram.length; i++) {
+                                if (fh.histogram[i][2] >= total / 2)
+                                    return fh.histogram[i][0]
+                            }
+                            return minFee
+                        }
+                        // 'calm' < 0.5 MvB waiting < 'busy' < 2 MvB < 'congested'
+                        readonly property int level: empty ? 0 : total < 500000 ? 0 : total < 2000000 ? 1 : 2
+
+                        function formatFee(f) {
+                            return (f < 10 ? Math.round(f * 10) / 10 : Math.round(f)) + ' ' + UI_UNIT_NAME.FEERATE_SAT_PER_VB
+                        }
+                        function formatSize(vbytes) {
+                            return vbytes < 1000000
+                                ? qsTr('%1 kvB waiting').arg(Math.max(1, Math.round(vbytes / 1000)))
+                                : qsTr('%1 MvB waiting').arg((vbytes / 1000000).toFixed(1))
                         }
 
-                        Item {
-                            x: constants.paddingLarge
-                            y: constants.paddingLarge
-                            width: parent.width - 2 * constants.paddingLarge
-                            visible: Network.feeHistogram.total > 0
-                            Item {
-                                id: histogramRoot
-                                width: parent.width
-                                implicitHeight: histogramLayout.height
+                        // status
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: constants.paddingSmall
+                            Rectangle {
+                                Layout.preferredWidth: 10
+                                Layout.preferredHeight: 10
+                                radius: 5
+                                color: mempoolCard.level == 0
+                                    ? constants.colorCredit
+                                    : mempoolCard.level == 1 ? constants.colorWarning : constants.colorDebit
+                            }
+                            Label {
+                                text: mempoolCard.level == 0
+                                    ? qsTr('Calm')
+                                    : mempoolCard.level == 1 ? qsTr('Busy') : qsTr('Congested')
+                                font.bold: true
+                                color: constants.brandText
+                            }
+                            Label {
+                                Layout.fillWidth: true
+                                horizontalAlignment: Text.AlignRight
+                                text: mempoolCard.empty
+                                    ? qsTr('No transaction waiting')
+                                    : mempoolCard.formatSize(mempoolCard.total)
+                                font.pixelSize: constants.fontSizeSmall
+                                color: constants.mutedForeground
+                                elide: Text.ElideLeft
+                            }
+                        }
 
-                                ColumnLayout {
-                                    id: histogramLayout
-                                    width: parent.width
-                                    spacing: 0
-                                    RowLayout {
-                                        Layout.fillWidth: true
-                                        height: 28
-                                        spacing: 0
-                                        Repeater {
-                                            model: Network.feeHistogram.histogram
-                                            Rectangle {
-                                                Layout.preferredWidth: 300 * (modelData[1] / Network.feeHistogram.total)
-                                                Layout.fillWidth: true
-                                                height: parent.height
-                                                color: _getFeerateColor(modelData[0])
-                                                ToolTip.text: (qsTr("%1 around depth %2")
-                                                    .arg(modelData[0] + " " + UI_UNIT_NAME.FEERATE_SAT_PER_VB)
-                                                    .arg((modelData[2]/1000000).toFixed(2) + " " + UI_UNIT_NAME.MEMPOOL_MB)
-                                                )
-                                                ToolTip.visible: ma.containsMouse
-                                                MouseArea {
-                                                    id: ma
-                                                    anchors.fill: parent
-                                                    hoverEnabled: true
-                                                }
-                                            }
-                                        }
-                                    }
-                                    RowLayout {
-                                        Layout.fillWidth: true
-                                        height: 3
-                                        spacing: 0
-
-                                        Repeater {
-                                            model: Network.feeHistogram.total / 1000000
-                                            RowLayout {
-                                                height: parent.height
-                                                spacing: 0
-                                                Rectangle {
-                                                    Layout.preferredWidth: 1
-                                                    Layout.fillWidth: false
-                                                    height: parent.height
-                                                    width: 1
-                                                    color: 'white'
-                                                }
-                                                Item {
-                                                    Layout.fillWidth: true
-                                                    Layout.preferredHeight: parent.height
-                                                }
-                                            }
-                                        }
-                                        Rectangle {
-                                            Layout.preferredWidth: 1
-                                            Layout.fillWidth: false
-                                            height: parent.height
-                                            width: 1
-                                            color: 'white'
-                                        }
-                                    }
-                                    RowLayout {
-                                        Layout.fillWidth: true
+                        // highest / median / lowest feerates
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: constants.paddingSmall
+                            Repeater {
+                                model: [
+                                    { title: qsTr('Highest'), fee: mempoolCard.maxFee },
+                                    { title: qsTr('Median'), fee: mempoolCard.medianFee },
+                                    { title: qsTr('Lowest'), fee: mempoolCard.minFee }
+                                ]
+                                delegate: Rectangle {
+                                    Layout.fillWidth: true
+                                    Layout.preferredWidth: 1
+                                    implicitHeight: tile.implicitHeight + 2 * constants.paddingMedium
+                                    radius: constants.paddingSmall
+                                    color: constants.brandSurfaceHigh
+                                    ColumnLayout {
+                                        id: tile
+                                        anchors.centerIn: parent
+                                        width: parent.width - 2 * constants.paddingSmall
+                                        spacing: 2
                                         Label {
-                                            text: '← ' + Math.ceil(Network.feeHistogram.max_fee) + " " + UI_UNIT_NAME.FEERATE_SAT_PER_VB
+                                            Layout.fillWidth: true
+                                            horizontalAlignment: Text.AlignHCenter
+                                            text: modelData.title
                                             font.pixelSize: constants.fontSizeXSmall
+                                            font.capitalization: Font.AllUppercase
+                                            font.letterSpacing: 0.8
                                             color: constants.mutedForeground
+                                            elide: Text.ElideRight
                                         }
                                         Label {
                                             Layout.fillWidth: true
-                                            horizontalAlignment: Text.AlignRight
-                                            text: Math.floor(Network.feeHistogram.min_fee) + " " + UI_UNIT_NAME.FEERATE_SAT_PER_VB + ' →'
-                                            font.pixelSize: constants.fontSizeXSmall
-                                            color: constants.mutedForeground
+                                            horizontalAlignment: Text.AlignHCenter
+                                            text: mempoolCard.formatFee(modelData.fee)
+                                            font.pixelSize: constants.fontSizeMedium
+                                            font.bold: true
+                                            color: constants.brandText
+                                            elide: Text.ElideRight
                                         }
                                     }
                                 }
                             }
+                        }
 
+                        // fee histogram, highest fees on the left
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            visible: !mempoolCard.empty
+                            spacing: constants.paddingXXSmall
+                            Rectangle {
+                                Layout.fillWidth: true
+                                implicitHeight: 10
+                                radius: 5
+                                color: constants.brandSurfaceHigh
+                                clip: true
+                                layer.enabled: true
+                                RowLayout {
+                                    anchors.fill: parent
+                                    spacing: 0
+                                    Repeater {
+                                        model: mempoolCard.empty ? [] : mempoolCard.fh.histogram
+                                        Rectangle {
+                                            Layout.fillWidth: true
+                                            Layout.preferredWidth: 1000 * (modelData[1] / mempoolCard.total)
+                                            Layout.fillHeight: true
+                                            color: _getFeerateColor(modelData[0])
+                                        }
+                                    }
+                                }
+                            }
+                            RowLayout {
+                                Layout.fillWidth: true
+                                Label {
+                                    text: qsTr('Confirmed first')
+                                    font.pixelSize: constants.fontSizeXSmall
+                                    color: constants.mutedForeground
+                                }
+                                Item { Layout.fillWidth: true }
+                                Label {
+                                    text: qsTr('Confirmed later')
+                                    font.pixelSize: constants.fontSizeXSmall
+                                    color: constants.mutedForeground
+                                }
+                            }
+                        }
+
+                        Label {
+                            Layout.fillWidth: true
+                            text: mempoolCard.empty || mempoolCard.level == 0
+                                ? qsTr('The network is calm: the minimum fee is enough for your transaction to be confirmed in the next blocks.')
+                                : qsTr('Many transactions are waiting: a higher fee gets your transaction confirmed sooner.')
+                            font.pixelSize: constants.fontSizeSmall
+                            color: constants.mutedForeground
+                            wrapMode: Text.Wrap
                         }
                     }
                 }
