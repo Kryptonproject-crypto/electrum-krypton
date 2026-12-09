@@ -494,6 +494,13 @@ class NewWalletWizard(KeystoreWizard):
                 'next': 'wallet_password',
                 'last': lambda d: self.is_single_password()
             },
+            # Krypton Wallet: move the funds of Krypton Core private keys into a
+            # new standard wallet; the view stores the keys in
+            # 'krypton_core_keys' (never written to the wallet file), the GUI
+            # sweeps them once the new wallet is loaded
+            'krypton_core_keys': {
+                'next': 'create_seed'
+            },
             'wallet_password': {
                 'last': True
             },
@@ -525,7 +532,8 @@ class NewWalletWizard(KeystoreWizard):
             'standard': 'keystore_type',
             '2fa': 'trustedcoin_start',
             'multisig': 'multisig',
-            'imported': 'imported'
+            'imported': 'imported',
+            'krypton_core': 'krypton_core_keys',
         }.get(t)
 
     def on_keystore_type(self, wizard_data: dict) -> str:

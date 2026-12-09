@@ -49,6 +49,11 @@ ApplicationWindow
 
     property string pendingIntent: ""
 
+    // Krypton Wallet: Krypton Core private keys entered in the new wallet
+    // wizard, swept into that wallet once it is loaded and connected
+    // ({ wallet: <wallet file name>, keys: <keys> }); kept in memory only
+    property var pendingCoreSweep: null
+
     property variant activeDialogs: []
 
     property var _exceptionDialog

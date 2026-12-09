@@ -196,6 +196,40 @@ Item {
         dialog.open()
     }
 
+    // Krypton Wallet: sweep the Krypton Core keys entered in the new wallet
+    // wizard into the new wallet, once it is loaded, connected and in sync
+    function maybeStartCoreSweep() {
+        var pending = app.pendingCoreSweep
+        if (!pending || !Daemon.currentWallet)
+            return
+        if (Daemon.currentWallet.name != pending.wallet)
+            return
+        if (!Network.isConnected || Daemon.currentWallet.synchronizing)
+            return  // coreSweepTimer checks again
+        app.pendingCoreSweep = null
+        var finalizerDialog = confirmSweepDialog.createObject(mainView, {
+            privateKeys: pending.keys,
+            title: qsTr('Import from Krypton Core'),
+            message: qsTr('Transfer of your KYP from Krypton Core to this wallet'),
+            showOptions: false,
+            amountLabelText: qsTr('Amount to transfer'),
+            sendButtonText: qsTr('Transfer')
+        })
+        finalizerDialog.accepted.connect(function() {
+            console.log('Sending Krypton Core import transaction')
+            finalizerDialog.finalizer.send()
+        })
+        finalizerDialog.open()
+    }
+
+    Timer {
+        id: coreSweepTimer
+        interval: 2000
+        repeat: true
+        running: app.pendingCoreSweep !== null
+        onTriggered: maybeStartCoreSweep()
+    }
+
     property QtObject menu: KryptonMenu {
         id: menu
 

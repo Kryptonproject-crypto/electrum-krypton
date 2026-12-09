@@ -12,6 +12,13 @@
    Krypton Core, e.g. kTS6UN2nNPG7Yvp76SeD4J9gxgtecK6Ruh) are now accepted,
    in the Send field, QR codes and payment links, alongside K..., A... and
    kyp1... addresses
+ * New "Import from Krypton Core" option when creating a wallet: a guided
+   page explains how to export the private keys from Krypton Core
+   (Window > Console, dumpprivkey), checks them as they are pasted or
+   scanned, then creates a new wallet with a recovery phrase (kyp1
+   addresses) and, once it is connected, offers to transfer all the KYP of
+   those keys into it. The keys are only kept in memory, never written to
+   the wallet file
  * Sweep private keys (menu > Sweep key(s)): a key exported from Krypton
    Core (plain WIF) now finds its funds on all its addresses - K..., the
    P2SH-segwit k.../A... and kyp1... - and moves them into the wallet;
