@@ -1,0 +1,4 @@
+• New Send screen: scan a QR code, paste from the clipboard or type an address
+• Redesigned menus and QR scanner
+• Krypton navy splash screen and faster, more reliable start-up
+• Fully translated in English, French, Spanish and Chinese

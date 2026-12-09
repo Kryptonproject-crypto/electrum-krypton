@@ -53,104 +53,67 @@ Pane {
                     width: parent.width
                     spacing: constants.paddingLarge
 
-                    Heading {
-                        text: qsTr('Wallet details')
-                    }
-
-                    GridLayout {
-                        columns: 3
-                        Layout.alignment: Qt.AlignHCenter
-
-                        Tag {
-                            Layout.alignment: Qt.AlignHCenter
-                            text: Daemon.currentWallet.walletType
-                            font.pixelSize: constants.fontSizeSmall
-                            font.bold: true
-                            iconSource: '../../../icons/wallet.png'
-                        }
-                        Tag {
-                            Layout.alignment: Qt.AlignHCenter
-                            text: Daemon.currentWallet.txinType
-                            font.pixelSize: constants.fontSizeSmall
-                            font.bold: true
-                            iconSource: '../../../icons/script_white.png'
-                        }
-                        Tag {
-                            Layout.alignment: Qt.AlignHCenter
-                            text: qsTr('HD')
-                            visible: Daemon.currentWallet.isDeterministic
-                            font.pixelSize: constants.fontSizeSmall
-                            font.bold: true
-                            iconSource: '../../../icons/hd_white.png'
-                        }
-                        Tag {
-                            Layout.alignment: Qt.AlignHCenter
-                            text: qsTr('Watch only')
-                            visible: Daemon.currentWallet.isWatchOnly
-                            font.pixelSize: constants.fontSizeSmall
-                            font.bold: true
-                            iconSource: '../../../icons/eye1.png'
-                        }
-                        Tag {
-                            Layout.alignment: Qt.AlignHCenter
-                            text: qsTr('Encrypted')
-                            visible: Daemon.currentWallet.isEncrypted
-                            font.pixelSize: constants.fontSizeSmall
-                            font.bold: true
-                            iconSource: '../../../icons/key.png'
-                        }
-                        Tag {
-                            Layout.alignment: Qt.AlignHCenter
-                            text: qsTr('HW')
-                            visible: Daemon.currentWallet.isHardware
-                            font.pixelSize: constants.fontSizeSmall
-                            font.bold: true
-                            iconSource: '../../../icons/seed.png'
-                        }
-                        Tag {
-                            Layout.alignment: Qt.AlignHCenter
-                            text: qsTr('Lightning')
-                            visible: Daemon.currentWallet.isLightning
-                            font.pixelSize: constants.fontSizeSmall
-                            font.bold: true
-                            iconSource: '../../../icons/lightning.png'
-                        }
-                        Tag {
-                            Layout.alignment: Qt.AlignHCenter
-                            text: qsTr('Seed')
-                            visible: Daemon.currentWallet.hasSeed
-                            font.pixelSize: constants.fontSizeSmall
-                            font.bold: true
-                            iconSource: '../../../icons/seed.png'
-                        }
-                    }
-
-                    GridLayout {
-                        Layout.preferredWidth: parent.width
-                        visible: Daemon.currentWallet
-                        columns: 2
-
-                        Label {
-                            Layout.columnSpan: 2
-                            Layout.topMargin: constants.paddingSmall
-                            text: qsTr('Name')
-                            color: Material.accentColor
+                    Rectangle {
+                        id: heroCard
+                        Layout.fillWidth: true
+                        implicitHeight: hero.implicitHeight + 2 * constants.paddingXLarge
+                        radius: constants.cardRadius
+                        gradient: Gradient {
+                            orientation: Gradient.Horizontal
+                            GradientStop { position: 0.0; color: '#0a7fd6' }
+                            GradientStop { position: 0.55; color: '#2c55ee' }
+                            GradientStop { position: 1.0; color: '#5410e0' }
                         }
 
-                        TextHighlightPane {
-                            id: walletNameContent
-                            property bool editmode: false
-                            Layout.columnSpan: 2
-                            Layout.fillWidth: true
+                        ColumnLayout {
+                            id: hero
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.verticalCenter: parent.verticalCenter
+                            anchors.leftMargin: constants.paddingXLarge
+                            anchors.rightMargin: constants.paddingMedium
+                            spacing: constants.paddingMedium
 
                             RowLayout {
-                                width: parent.width
-                                Label {
-                                    visible: !walletNameContent.editmode
-                                    text: Daemon.currentWallet.name
-                                    wrapMode: Text.Wrap
+                                id: walletNameContent
+                                property bool editmode: false
+                                Layout.fillWidth: true
+                                spacing: constants.paddingMedium
+
+                                Rectangle {
+                                    Layout.preferredWidth: 52
+                                    Layout.preferredHeight: 52
+                                    radius: 26
+                                    color: '#33ffffff'
+                                    Image {
+                                        anchors.centerIn: parent
+                                        width: 40
+                                        height: 40
+                                        source: '../../icons/krypton_logo.png'
+                                        fillMode: Image.PreserveAspectFit
+                                        smooth: true
+                                        mipmap: true
+                                    }
+                                }
+
+                                ColumnLayout {
                                     Layout.fillWidth: true
-                                    font.pixelSize: constants.fontSizeLarge
+                                    spacing: 2
+                                    visible: !walletNameContent.editmode
+                                    Label {
+                                        Layout.fillWidth: true
+                                        text: Daemon.currentWallet.name
+                                        elide: Text.ElideRight
+                                        font.pixelSize: constants.fontSizeXLarge
+                                        font.bold: true
+                                        color: '#ffffff'
+                                    }
+                                    Label {
+                                        Layout.fillWidth: true
+                                        text: qsTr('Wallet details')
+                                        font.pixelSize: constants.fontSizeSmall
+                                        color: '#ccffffff'
+                                    }
                                 }
                                 ToolButton {
                                     visible: !walletNameContent.editmode
@@ -167,6 +130,8 @@ Pane {
                                     visible: walletNameContent.editmode
                                     Layout.fillWidth: true
                                     font.pixelSize: constants.fontSizeLarge
+                                    color: '#ffffff'
+                                    Material.accent: '#ffffff'
                                 }
                                 ToolButton {
                                     visible: walletNameContent.editmode
@@ -185,14 +150,100 @@ Pane {
                                     onClicked: walletNameContent.editmode = false
                                 }
                             }
+
+                            Flow {
+                                Layout.fillWidth: true
+                                spacing: constants.paddingXSmall
+
+                                Tag {
+                                    text: Daemon.currentWallet.walletType
+                                    font.pixelSize: constants.fontSizeSmall
+                                    font.bold: true
+                                    border.color: '#ffffff'
+                                    labelcolor: '#ffffff'
+                                    iconSource: '../../../icons/wallet.png'
+                                }
+                                Tag {
+                                    text: Daemon.currentWallet.txinType
+                                    font.pixelSize: constants.fontSizeSmall
+                                    font.bold: true
+                                    border.color: '#ffffff'
+                                    labelcolor: '#ffffff'
+                                    iconSource: '../../../icons/script_white.png'
+                                }
+                                Tag {
+                                    text: qsTr('HD')
+                                    visible: Daemon.currentWallet.isDeterministic
+                                    font.pixelSize: constants.fontSizeSmall
+                                    font.bold: true
+                                    border.color: '#ffffff'
+                                    labelcolor: '#ffffff'
+                                    iconSource: '../../../icons/hd_white.png'
+                                }
+                                Tag {
+                                    text: qsTr('Watch only')
+                                    visible: Daemon.currentWallet.isWatchOnly
+                                    font.pixelSize: constants.fontSizeSmall
+                                    font.bold: true
+                                    border.color: '#ffffff'
+                                    labelcolor: '#ffffff'
+                                    iconSource: '../../../icons/eye1.png'
+                                }
+                                Tag {
+                                    text: qsTr('Encrypted')
+                                    visible: Daemon.currentWallet.isEncrypted
+                                    font.pixelSize: constants.fontSizeSmall
+                                    font.bold: true
+                                    border.color: '#ffffff'
+                                    labelcolor: '#ffffff'
+                                    iconSource: '../../../icons/key.png'
+                                }
+                                Tag {
+                                    text: qsTr('HW')
+                                    visible: Daemon.currentWallet.isHardware
+                                    font.pixelSize: constants.fontSizeSmall
+                                    font.bold: true
+                                    border.color: '#ffffff'
+                                    labelcolor: '#ffffff'
+                                    iconSource: '../../../icons/seed.png'
+                                }
+                                Tag {
+                                    text: qsTr('Lightning')
+                                    visible: Daemon.currentWallet.isLightning
+                                    font.pixelSize: constants.fontSizeSmall
+                                    font.bold: true
+                                    border.color: '#ffffff'
+                                    labelcolor: '#ffffff'
+                                    iconSource: '../../../icons/lightning.png'
+                                }
+                                Tag {
+                                    text: qsTr('Seed')
+                                    visible: Daemon.currentWallet.hasSeed
+                                    font.pixelSize: constants.fontSizeSmall
+                                    font.bold: true
+                                    border.color: '#ffffff'
+                                    labelcolor: '#ffffff'
+                                    iconSource: '../../../icons/seed.png'
+                                }
+                            }
                         }
+                    }
+
+                    GridLayout {
+                        Layout.preferredWidth: parent.width
+                        visible: Daemon.currentWallet
+                        columns: 2
 
                         Label {
                             Layout.columnSpan: 2
                             Layout.topMargin: constants.paddingSmall
                             visible: Daemon.currentWallet.hasSeed
                             text: qsTr('Seed')
-                            color: Material.accentColor
+                            color: constants.mutedForeground
+                            font.pixelSize: constants.fontSizeSmall
+                            font.bold: true
+                            font.capitalization: Font.AllUppercase
+                            font.letterSpacing: 1.2
                         }
 
                         TextHighlightPane {
@@ -210,23 +261,31 @@ Pane {
                                     font.family: FixedFont
                                     font.pixelSize: constants.fontSizeMedium
                                 }
-                                Label {
+                                RowLayout {
                                     id: showSeedText
                                     Layout.fillWidth: true
-                                    horizontalAlignment: Text.AlignHCenter
-                                    text: qsTr('Tap to show seed')
-                                    wrapMode: Text.Wrap
-                                    font.pixelSize: constants.fontSizeLarge
+                                    spacing: constants.paddingSmall
+                                    Image {
+                                        Layout.preferredWidth: constants.iconSizeMedium
+                                        Layout.preferredHeight: constants.iconSizeMedium
+                                        source: '../../icons/eye1.png'
+                                    }
+                                    Label {
+                                        Layout.fillWidth: true
+                                        text: qsTr('Tap to show seed')
+                                        wrapMode: Text.Wrap
+                                        font.pixelSize: constants.fontSizeMedium
+                                        color: constants.brandCyan
+                                    }
                                 }
-                                MouseArea {
-                                    anchors.fill: parent
-                                    onClicked: {
-                                        if (showSeedText.visible) {
-                                            Daemon.currentWallet.requestShowSeed()
-                                        } else {
-                                            seedText.visible = false
-                                            showSeedText.visible = true
-                                        }
+                            }
+                            TapHandler {
+                                onTapped: {
+                                    if (showSeedText.visible) {
+                                        Daemon.currentWallet.requestShowSeed()
+                                    } else {
+                                        seedText.visible = false
+                                        showSeedText.visible = true
                                     }
                                 }
                             }
@@ -238,7 +297,11 @@ Pane {
                             Layout.topMargin: constants.paddingSmall
                             visible: seedText.visible && Daemon.currentWallet.seedPassphrase
                             text: qsTr('Seed Extension')
-                            color: Material.accentColor
+                            color: constants.mutedForeground
+                            font.pixelSize: constants.fontSizeSmall
+                            font.bold: true
+                            font.capitalization: Font.AllUppercase
+                            font.letterSpacing: 1.2
                         }
 
                         TextHighlightPane {
@@ -259,7 +322,11 @@ Pane {
                             Layout.topMargin: constants.paddingSmall
                             visible: Daemon.currentWallet.isLightning
                             text: qsTr('Lightning Node ID')
-                            color: Material.accentColor
+                            color: constants.mutedForeground
+                            font.pixelSize: constants.fontSizeSmall
+                            font.bold: true
+                            font.capitalization: Font.AllUppercase
+                            font.letterSpacing: 1.2
                         }
 
                         TextHighlightPane {
@@ -293,7 +360,7 @@ Pane {
                         Label {
                             visible: _is2fa
                             text: qsTr('2FA')
-                            color: Material.accentColor
+                            color: constants.mutedForeground
                         }
 
                         Label {
@@ -307,7 +374,7 @@ Pane {
                         Label {
                             visible: _is2fa && !Daemon.currentWallet.canSignWithoutServer
                             text: qsTr('Remaining TX')
-                            color: Material.accentColor
+                            color: constants.mutedForeground
                         }
 
                         Label {
@@ -323,7 +390,11 @@ Pane {
                             Layout.topMargin: constants.paddingSmall
                             visible: _is2fa && !Daemon.currentWallet.canSignWithoutServer
                             text: qsTr('Billing')
-                            color: Material.accentColor
+                            color: constants.mutedForeground
+                            font.pixelSize: constants.fontSizeSmall
+                            font.bold: true
+                            font.capitalization: Font.AllUppercase
+                            font.letterSpacing: 1.2
                         }
 
                         TextHighlightPane {
@@ -356,7 +427,7 @@ Pane {
                                         }
                                         Label {
                                             text: Config.baseUnit + '/tx'
-                                            color: Material.accentColor
+                                            color: constants.mutedForeground
                                         }
                                     }
                                 }
@@ -372,7 +443,11 @@ Pane {
                                 RowLayout {
                                     Label {
                                         text: qsTr('Keystore')
-                                        color: Material.accentColor
+                                        color: constants.mutedForeground
+                                        font.pixelSize: constants.fontSizeSmall
+                                        font.bold: true
+                                        font.capitalization: Font.AllUppercase
+                                        font.letterSpacing: 1.2
                                     }
                                     Label {
                                         text: '#' + index
@@ -395,7 +470,7 @@ Pane {
                                         Label {
                                             text: qsTr('Keystore type')
                                             visible: modelData.keystore_type
-                                            color: Material.accentColor
+                                            color: constants.mutedForeground
                                         }
                                         Label {
                                             Layout.fillWidth: true
@@ -408,7 +483,7 @@ Pane {
                                                 ? qsTr('Imported addresses')
                                                 : qsTr('Imported keys')
                                             visible: modelData.num_imported
-                                            color: Material.accentColor
+                                            color: constants.mutedForeground
                                         }
                                         Label {
                                             Layout.fillWidth: true
@@ -419,7 +494,7 @@ Pane {
                                         Label {
                                             text: qsTr('Derivation prefix')
                                             visible: modelData.derivation_prefix
-                                            color: Material.accentColor
+                                            color: constants.mutedForeground
                                         }
                                         Label {
                                             Layout.fillWidth: true
@@ -431,7 +506,7 @@ Pane {
                                         Label {
                                             text: qsTr('BIP32 fingerprint')
                                             visible: modelData.fingerprint
-                                            color: Material.accentColor
+                                            color: constants.mutedForeground
                                         }
                                         Label {
                                             Layout.fillWidth: true
@@ -444,7 +519,7 @@ Pane {
                                             Layout.columnSpan: 2
                                             visible: modelData.master_pubkey
                                             text: qsTr('Master Public Key')
-                                            color: Material.accentColor
+                                            color: constants.mutedForeground
                                         }
                                         RowLayout {
                                             Layout.fillWidth: true
@@ -487,6 +562,7 @@ Pane {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 text: qsTr('Delete Wallet...')
+                destructive: true
                 onClicked: Daemon.checkThenDeleteWallet(Daemon.currentWallet)
                 icon.source: '../../icons/delete.png'
             }

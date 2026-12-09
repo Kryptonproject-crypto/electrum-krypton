@@ -107,7 +107,7 @@ ElDialog {
 
             Label {
                 text: qsTr('Provider')
-                color: Material.accentColor
+                color: constants.mutedForeground
             }
             Label {
                 Layout.fillWidth: true
@@ -115,7 +115,7 @@ ElDialog {
             }
             Label {
                 text: qsTr('Description')
-                color: Material.accentColor
+                color: constants.mutedForeground
                 visible: requestDetails.lnurlData['default_description']
             }
             Label {
@@ -127,7 +127,7 @@ ElDialog {
 
             Label {
                 text: qsTr('Amount')
-                color: Material.accentColor
+                color: constants.mutedForeground
             }
 
             RowLayout {

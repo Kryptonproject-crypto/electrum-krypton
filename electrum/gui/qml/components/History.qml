@@ -14,9 +14,7 @@ Pane {
     padding: 0
     clip: true
 
-    background: PaneInsetBackground {
-        vertical: false
-    }
+    background: Item { }
 
     ElListView {
         id: listview
@@ -31,15 +29,19 @@ Pane {
         model: visualModel
 
         header: Item {
-            width: parent.width
-            height: headerLayout.height
-            ColumnLayout {
-                id: headerLayout
-                anchors.centerIn: parent
-                BalanceSummary {
-                    Layout.topMargin: constants.paddingXLarge
-                    Layout.bottomMargin: constants.paddingXLarge
-                }
+            width: ListView.view.width
+            height: balanceSummary.height + constants.paddingLarge + constants.paddingSmall
+            // the card changes height (e.g. syncing -> balance); keep it fully in view
+            // instead of leaving the list scrolled to a stale offset
+            onHeightChanged: {
+                if (listview.contentY < listview.originY + 2 * height)
+                    Qt.callLater(function() { listview.contentY = listview.originY })
+            }
+            BalanceSummary {
+                id: balanceSummary
+                x: constants.paddingLarge
+                y: constants.paddingLarge
+                width: parent.width - 2 * constants.paddingLarge
             }
         }
         headerPositioning: ListView.InlineHeader
@@ -56,15 +58,19 @@ Pane {
 
         section.property: 'section'
         section.criteria: ViewSection.FullString
-        section.delegate: RowLayout {
+        section.delegate: Item {
             width: ListView.view.width
+            height: sectionLabel.height + constants.paddingLarge + constants.paddingXSmall
             required property string section
             Label {
-                text: listview.sectionLabels[section]
-                Layout.alignment: Qt.AlignHCenter
-                Layout.topMargin: constants.paddingLarge
-                font.pixelSize: constants.fontSizeMedium
-                color: Material.accentColor
+                id: sectionLabel
+                x: constants.paddingXLarge
+                y: constants.paddingLarge
+                text: listview.sectionLabels[section].toUpperCase()
+                font.pixelSize: constants.fontSizeSmall
+                font.bold: true
+                font.letterSpacing: 1.2
+                color: constants.mutedForeground
             }
         }
 
@@ -85,15 +91,38 @@ Pane {
 
         ScrollIndicator.vertical: ScrollIndicator { }
 
-        Label {
+        ColumnLayout {
             visible: Daemon.currentWallet.historyModel.count == 0 && !Daemon.currentWallet.synchronizing
             anchors.centerIn: parent
+            anchors.verticalCenterOffset: listview.headerItem ? listview.headerItem.height / 2 : 0
             width: listview.width * 4/5
-            font.pixelSize: constants.fontSizeXXLarge
-            color: constants.mutedForeground
-            text: qsTr('No transactions in this wallet yet')
-            wrapMode: Text.Wrap
-            horizontalAlignment: Text.AlignHCenter
+            spacing: constants.paddingMedium
+
+            Image {
+                Layout.alignment: Qt.AlignHCenter
+                Layout.preferredWidth: constants.iconSizeXXLarge
+                Layout.preferredHeight: constants.iconSizeXXLarge
+                source: '../../icons/krypton_logo.png'
+                sourceSize.width: constants.iconSizeXXLarge * 2
+                sourceSize.height: constants.iconSizeXXLarge * 2
+                opacity: 0.5
+            }
+            Label {
+                Layout.fillWidth: true
+                font.pixelSize: constants.fontSizeLarge
+                font.bold: true
+                text: qsTr('No transactions yet')
+                wrapMode: Text.Wrap
+                horizontalAlignment: Text.AlignHCenter
+            }
+            Label {
+                Layout.fillWidth: true
+                font.pixelSize: constants.fontSizeMedium
+                color: constants.mutedForeground
+                text: qsTr('Tap Receive to get your KYP address and start receiving payments.')
+                wrapMode: Text.Wrap
+                horizontalAlignment: Text.AlignHCenter
+            }
         }
     }
 

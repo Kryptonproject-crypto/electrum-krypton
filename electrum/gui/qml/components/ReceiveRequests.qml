@@ -24,19 +24,23 @@ Pane {
 
             InfoTextArea {
                 Layout.fillWidth: true
-                Layout.bottomMargin: constants.paddingLarge
+                Layout.margins: constants.paddingLarge
+                Layout.bottomMargin: 0
+                compact: true
                 visible: !Config.userKnowsPressAndHold
                 text: qsTr('To access this list from the main screen, press and hold the Receive button')
             }
 
             Heading {
+                Layout.leftMargin: constants.paddingLarge
+                Layout.rightMargin: constants.paddingLarge
                 text: qsTr('Pending payment requests')
             }
 
             Frame {
-                background: PaneInsetBackground {id: bg; vertical: false}
+                background: Item { }
 
-                verticalPadding: bg.lineWidth
+                verticalPadding: 0
                 horizontalPadding: 0
                 Layout.fillHeight: true
                 Layout.fillWidth: true
@@ -79,6 +83,17 @@ Pane {
                     }
 
                     ScrollIndicator.vertical: ScrollIndicator { }
+
+                    Label {
+                        visible: listview.count == 0
+                        anchors.centerIn: parent
+                        width: listview.width * 4/5
+                        horizontalAlignment: Text.AlignHCenter
+                        wrapMode: Text.Wrap
+                        text: qsTr('No pending payment requests')
+                        color: constants.mutedForeground
+                        font.pixelSize: constants.fontSizeLarge
+                    }
                 }
             }
         }

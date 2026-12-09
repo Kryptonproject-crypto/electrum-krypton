@@ -10,6 +10,18 @@ TabButton {
 
     property bool textUnderIcon: true
     property bool pressAndHoldIndicator: false
+    // primary action (e.g. Next / Finish / Pay): brand cyan, bold
+    property bool primary: false
+    // destructive action (e.g. Delete): red text
+    property bool destructive: false
+
+    font.bold: primary
+
+    // flat, no Material tab highlight; light brand tint while pressed
+    background: Rectangle {
+        implicitHeight: 48
+        color: control.down ? constants.colorAlpha(constants.brandCyan, 0.12) : 'transparent'
+    }
 
     font.pixelSize: constants.fontSizeSmall
     icon.width: constants.iconSizeMedium
@@ -24,7 +36,13 @@ TabButton {
         icon: control.icon
         text: control.text
         font: control.font
-        color: !control.enabled ? control.Material.hintTextColor : control.down || control.checked ? control.Material.accentColor : control.Material.foreground
+        color: !control.enabled
+            ? control.Material.hintTextColor
+            : control.destructive
+                ? constants.colorDebit
+                : control.primary || control.down || control.checked
+                    ? constants.brandCyan
+                    : control.Material.foreground
     }
 
     Rectangle {

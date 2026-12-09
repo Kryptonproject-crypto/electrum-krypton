@@ -50,95 +50,132 @@ ElDialog {
                 width: parent.width
                 spacing: constants.paddingMedium
 
-                DialogHighlightPane {
+                // QR code on a rounded white card
+                Rectangle {
+                    id: qrbg
                     Layout.alignment: Qt.AlignHCenter
-                    Layout.fillWidth: true
+                    Layout.topMargin: constants.paddingLarge
+                    Layout.preferredWidth: Math.min(dialog.width * 0.82, 420)
+                    Layout.preferredHeight: Layout.preferredWidth
+                    radius: constants.cardRadius
+                    color: 'white'
 
-                    ColumnLayout {
+                    QRImage {
+                        anchors.centerIn: parent
+                        qrdata: _bolt11
+                            ? _bolt11
+                            : _bip21uri
+                                ? _bip21uri
+                                : _address
+                        render: _render_qr
+                        enableToggleText: true
+                    }
+                }
+
+                Label {
+                    Layout.alignment: Qt.AlignHCenter
+                    text: qsTr('Scan to pay with any Krypton wallet')
+                    font.pixelSize: constants.fontSizeSmall
+                    color: constants.mutedForeground
+                }
+
+                // the address itself, tap to copy
+                TextHighlightPane {
+                    id: addressPane
+                    visible: _address !== ''
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.preferredWidth: qrbg.width
+                    padding: constants.paddingMedium
+
+                    RowLayout {
                         width: parent.width
-                        Rectangle {
-                            id: qrbg
-                            Layout.alignment: Qt.AlignHCenter
-                            Layout.topMargin: constants.paddingSmall
-                            Layout.bottomMargin: constants.paddingSmall
-
-                            Layout.preferredWidth: dialog.width * 7/8
-                            Layout.preferredHeight: dialog.width * 7/8
-
-                            color: 'white'
-
-                            QRImage {
-                                anchors.centerIn: parent
-                                qrdata: _bolt11
-                                    ? _bolt11
-                                    : _bip21uri
-                                        ? _bip21uri
-                                        : _address
-                                render: _render_qr
-                                enableToggleText: true
+                        spacing: constants.paddingMedium
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: constants.paddingXXSmall
+                            Label {
+                                text: qsTr('KYP address').toUpperCase()
+                                font.pixelSize: constants.fontSizeXSmall
+                                font.bold: true
+                                font.letterSpacing: 1.5
+                                color: constants.brandCyan
                             }
+                            Label {
+                                Layout.fillWidth: true
+                                text: _address
+                                font.family: FixedFont
+                                font.pixelSize: constants.fontSizeSmall
+                                wrapMode: Text.WrapAnywhere
+                            }
+                        }
+                        Image {
+                            Layout.preferredWidth: constants.iconSizeMedium
+                            Layout.preferredHeight: constants.iconSizeMedium
+                            source: '../../icons/copy_bw.png'
+                        }
+                    }
+                    TapHandler {
+                        onTapped: {
+                            AppController.textToClipboard(_address)
+                            toaster.show(addressPane, qsTr('Address copied!'))
                         }
                     }
                 }
 
-                Rectangle {
-                    height: 1
+                // request details
+                TextHighlightPane {
                     Layout.alignment: Qt.AlignHCenter
                     Layout.preferredWidth: qrbg.width
-                    color: Material.accentColor
+                    Layout.bottomMargin: constants.paddingLarge
+                    padding: constants.paddingMedium
+
+                    GridLayout {
+                        width: parent.width
+                        columns: 2
+                        columnSpacing: constants.paddingLarge
+
+                        Label {
+                            text: qsTr('Status')
+                            color: constants.mutedForeground
+                        }
+                        Label {
+                            Layout.fillWidth: true
+                            text: request.status_str
+                            font.bold: true
+                            wrapMode: Text.Wrap
+                        }
+                        Label {
+                            text: qsTr('Message')
+                            color: constants.mutedForeground
+                        }
+                        Label {
+                            visible: request.message
+                            Layout.fillWidth: true
+                            text: request.message
+                            wrapMode: Text.Wrap
+                        }
+                        Label {
+                            visible: !request.message
+                            Layout.fillWidth: true
+                            text: qsTr('unspecified')
+                            color: constants.mutedForeground
+                        }
+                        Label {
+                            text: qsTr('Amount')
+                            color: constants.mutedForeground
+                        }
+                        FormattedAmount {
+                            visible: !request.amount.isEmpty
+                            valid: !request.amount.isEmpty
+                            amount: request.amount
+                        }
+                        Label {
+                            visible: request.amount.isEmpty
+                            text: qsTr('any amount')
+                            color: constants.mutedForeground
+                        }
+                    }
                 }
-
-                GridLayout {
-                    columns: 2
-                    Layout.maximumWidth: qrbg.width
-                    Layout.alignment: Qt.AlignHCenter
-
-                    Label {
-                        text: qsTr('Status')
-                        color: Material.accentColor
-                    }
-                    Label {
-                        text: request.status_str
-                    }
-                    Label {
-                        text: qsTr('Message')
-                        color: Material.accentColor
-                    }
-                    Label {
-                        visible: request.message
-                        Layout.fillWidth: true
-                        text: request.message
-                        wrapMode: Text.Wrap
-                    }
-                    Label {
-                        visible: !request.message
-                        Layout.fillWidth: true
-                        text: qsTr('unspecified')
-                        color: constants.mutedForeground
-                    }
-                    Label {
-                        text: qsTr('Amount')
-                        color: Material.accentColor
-                    }
-                    FormattedAmount {
-                        visible: !request.amount.isEmpty
-                        valid: !request.amount.isEmpty
-                        amount: request.amount
-                    }
-                    Label {
-                        visible: request.amount.isEmpty
-                        text: qsTr('unspecified')
-                        color: constants.mutedForeground
-                    }
-                }
-
-                Rectangle {
-                    height: 1
-                    Layout.alignment: Qt.AlignHCenter
-                    Layout.preferredWidth: qrbg.width
-                    color: Material.accentColor
-                }
-
             }
 
         }
@@ -153,7 +190,7 @@ ElDialog {
 
                 icon.source: '../../icons/copy_bw.png'
                 icon.color: 'transparent'
-                text: 'Copy'
+                text: qsTr('Copy')
                 onClicked: {
                     AppController.textToClipboard(_bolt11
                         ? _bolt11.toLowerCase()
@@ -169,7 +206,7 @@ ElDialog {
                 Layout.preferredWidth: 1
 
                 icon.source: '../../icons/share.png'
-                text: 'Share'
+                text: qsTr('Share')
                 onClicked: {
                     enabled = false
                     AppController.doShare(

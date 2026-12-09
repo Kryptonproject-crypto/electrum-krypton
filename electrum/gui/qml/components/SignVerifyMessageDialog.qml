@@ -49,7 +49,7 @@ ElDialog {
 
             Label {
                 text: qsTr('Address')
-                color: Material.accentColor
+                color: constants.mutedForeground
             }
 
             RowLayout {
@@ -75,7 +75,7 @@ ElDialog {
 
             Label {
                 text: qsTr('Message')
-                color: Material.accentColor
+                color: constants.mutedForeground
             }
 
             RowLayout {
@@ -120,7 +120,7 @@ ElDialog {
                 Layout.fillWidth: true
                 Label {
                     text: qsTr('Signature')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
                 Label {
                     Layout.alignment: Qt.AlignRight

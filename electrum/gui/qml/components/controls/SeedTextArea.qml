@@ -104,14 +104,17 @@ Pane {
                         Layout.margins: constants.paddingXXSmall
                         width: suggestionLabel.width
                         height: suggestionLabel.height
-                        color: constants.darkerDialogBackground
-                        radius: constants.paddingXXSmall
+                        color: constants.colorAlpha(constants.brandCyan, 0.12)
+                        border.width: 1
+                        border.color: constants.colorAlpha(constants.brandCyan, 0.5)
+                        radius: height / 2
                         Label {
                             id: suggestionLabel
                             text: modelData
                             padding: constants.paddingXSmall
-                            leftPadding: constants.paddingSmall
-                            rightPadding: constants.paddingSmall
+                            leftPadding: constants.paddingMedium
+                            rightPadding: constants.paddingMedium
+                            color: constants.brandCyan
                         }
                         MouseArea {
                             anchors.fill: parent

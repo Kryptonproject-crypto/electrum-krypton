@@ -17,7 +17,7 @@ ElDialog {
     signal doPay
     signal invoiceAmountChanged
 
-    title: invoice.invoiceType == Invoice.OnchainInvoice ? qsTr('On-chain Invoice') : qsTr('Lightning Invoice')
+    title: invoice.invoiceType == Invoice.OnchainInvoice ? qsTr('Send KYP') : qsTr('Lightning Invoice')
     iconSource: Qt.resolvedUrl('../../icons/tab_send.png')
 
     padding: 0
@@ -77,7 +77,7 @@ ElDialog {
                     Layout.topMargin: constants.paddingSmall
                     visible: invoice.invoiceType == Invoice.OnchainInvoice
                     text: qsTr('Address')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 DialogHighlightPane {
@@ -114,7 +114,7 @@ ElDialog {
                     Layout.topMargin: constants.paddingSmall
                     text: qsTr('Description')
                     visible: invoice.message
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 DialogHighlightPane {
@@ -137,7 +137,7 @@ ElDialog {
                     Layout.columnSpan: 2
                     Layout.topMargin: constants.paddingSmall
                     text: qsTr('Amount to send')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 DialogHighlightPane {
@@ -321,7 +321,7 @@ ElDialog {
                     Layout.topMargin: constants.paddingSmall
                     visible: invoice.invoiceType == Invoice.LightningInvoice
                     text: qsTr('Recipient Pubkey')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 DialogHighlightPane {
@@ -359,7 +359,7 @@ ElDialog {
                     Layout.topMargin: constants.paddingSmall
                     visible: invoice.invoiceType == Invoice.LightningInvoice
                     text: qsTr('Payment hash')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 DialogHighlightPane {
@@ -398,7 +398,7 @@ ElDialog {
                     Layout.topMargin: constants.paddingSmall
                     visible: 'r' in invoice.lnprops && invoice.lnprops.r.length
                     text: qsTr('Routing hints')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 Repeater {
@@ -429,7 +429,7 @@ ElDialog {
                     Layout.topMargin: constants.paddingSmall
                     visible: invoice.invoiceType == Invoice.LightningInvoice && invoice.address
                     text: qsTr('Fallback address')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 DialogHighlightPane {
@@ -487,6 +487,7 @@ ElDialog {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 text: qsTr('Pay...')
+                primary: true
                 icon.source: '../../icons/confirmed.png'
                 enabled: invoice.invoiceType != Invoice.Invalid && invoice.canPay
                 onClicked: {

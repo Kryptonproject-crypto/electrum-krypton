@@ -60,7 +60,7 @@ source.exclude_patterns = Makefile,setup*,
     packages/frozenlist-*.dist-info/*
 
 # (str) Application versioning (method 1)
-version.regex = ELECTRUM_VERSION = '(.*)'
+version.regex = KRYPTON_WALLET_VERSION = '(.*)'
 version.filename = %(source.dir)s/electrum/version.py
 
 # (str) Application versioning (method 2)
@@ -84,6 +84,9 @@ requirements =
 # (str) Presplash of the application
 presplash.filename = %(source.dir)s/electrum/gui/icons/electrum_presplash.png
 
+# (str) Presplash background color: Krypton navy
+android.presplash_color = #070B19
+
 # (str) Icon of the application
 icon.filename = %(source.dir)s/electrum/gui/icons/android_electrum_icon_legacy.png
 icon.adaptive_foreground.filename = %(source.dir)s/electrum/gui/icons/android_electrum_icon_foreground.png
@@ -105,10 +108,10 @@ android.permissions = INTERNET, CAMERA, WRITE_EXTERNAL_STORAGE, POST_NOTIFICATIO
 
 # (int) Android API to use  (compileSdkVersion)
 # note: when changing, Dockerfile also needs to be changed to install corresponding build tools
-android.api = 35
+android.api = 36
 
 # (int) Android targetSdkVersion
-android.target_sdk_version = 35
+android.target_sdk_version = 36
 
 # (int) Minimum API required. You will need to set the android.ndk_api to be as low as this value.
 android.minapi = 26
@@ -183,7 +186,11 @@ android.add_activities = org.electrum.qr.SimpleScannerActivity, org.electrum.bio
 # 3) A directory, here 'legal_resources' must contain one or more directories,
 # each of a resource kind:  drawable, xml, etc...
 # android.add_resources = legal_resources
-android.add_resources = electrum/gui/qml/android_res/layout:layout
+android.add_resources = electrum/gui/qml/android_res/layout:layout,
+    electrum/gui/qml/android_res/drawable:drawable,
+    electrum/gui/qml/android_res/values:values,
+    electrum/gui/qml/android_res/values-v28:values-v28,
+    electrum/gui/qml/android_res/values-v31:values-v31
 
 # (str) python-for-android branch to use, if not master, useful to try
 # not yet merged features.
@@ -201,6 +208,11 @@ android.manifest.intent_filters = contrib/android/bitcoin_intent.xml
 
 # (str) launchMode to set for the main activity
 android.manifest.launch_mode = singleTask
+
+# (str) Extra attributes of the <application> manifest tag.
+# Targeting Android 16 (API 36) turns on predictive back by default, which no longer
+# delivers the Back key to the app; keep the classic Back handling (Qt / QML).
+android.extra_manifest_application_arguments = contrib/android/manifest_application_args.xml
 
 # (list) Android additional libraries to copy into libs/armeabi
 #android.add_libs_armeabi = lib/android/*.so

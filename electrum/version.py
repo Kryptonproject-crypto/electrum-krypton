@@ -1,4 +1,5 @@
-ELECTRUM_VERSION = '4.8.0'       # version of the client package
+ELECTRUM_VERSION = '4.8.0'       # upstream Electrum version this fork is based on
+KRYPTON_WALLET_VERSION = '1.3.0' # user-facing Krypton Wallet version (APK versionName)
 
 PROTOCOL_VERSION_MIN = '1.4'     # electrum protocol
 PROTOCOL_VERSION_MAX = '1.6'

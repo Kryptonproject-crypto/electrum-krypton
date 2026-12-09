@@ -26,9 +26,18 @@ ApplicationWindow
     height: 800
 
     Material.theme: Material.Dark
-    Material.primary: Material.Indigo
-    Material.accent: Material.LightBlue
+    Material.primary: appconstants.brandViolet
+    Material.accent: appconstants.brandCyan
+    Material.background: appconstants.brandBackground
     font.pixelSize: constants.fontSizeMedium
+
+    // navy -> deep violet, like the Krypton whitepaper / website background
+    background: Rectangle {
+        gradient: Gradient {
+            GradientStop { position: 0.0; color: appconstants.brandBackground }
+            GradientStop { position: 1.0; color: appconstants.brandBackgroundBottom }
+        }
+    }
 
     property QtObject constants: appconstants
     Constants { id: appconstants }
@@ -46,22 +55,13 @@ ApplicationWindow
 
     property var pluginobjects: ({})
 
-    property QtObject appMenu: Menu {
+    property QtObject appMenu: KryptonMenu {
         id: menu
+        alignRight: true
 
-        parent: Overlay.overlay
-        dim: true
-        modal: true
-        Overlay.modal: Rectangle {
-            color: "#44000000"
-        }
-
-        property int implicitChildrenWidth: 64
-        width: implicitChildrenWidth + 60 + constants.paddingLarge
-
-        MenuItem {
-            icon.color: action.enabled ? 'transparent' : Material.iconDisabledColor
-            icon.source: '../../icons/network.png'
+        KryptonMenuItem {
+            iconSource: Qt.resolvedUrl('../../icons/krypton/network.svg')
+            description: qsTr('Server and synchronization')
             action: Action {
                 text: qsTr('Network')
                 onTriggered: menu.openPage(Qt.resolvedUrl('NetworkOverview.qml'))
@@ -69,9 +69,9 @@ ApplicationWindow
             }
         }
 
-        MenuItem {
-            icon.color: action.enabled ? 'transparent' : Material.iconDisabledColor
-            icon.source: '../../icons/preferences.png'
+        KryptonMenuItem {
+            iconSource: Qt.resolvedUrl('../../icons/krypton/settings.svg')
+            description: qsTr('Language, units and security')
             action: Action {
                 text: qsTr('Preferences')
                 onTriggered: menu.openPage(Qt.resolvedUrl('Preferences.qml'))
@@ -79,11 +79,11 @@ ApplicationWindow
             }
         }
 
-        MenuItem {
-            icon.color: action.enabled ? 'transparent' : Material.iconDisabledColor
-            icon.source: '../../icons/electrum.png'
+        KryptonMenuItem {
+            iconSource: Qt.resolvedUrl('../../icons/krypton/about.svg')
+            description: qsTr('Version and project links')
             action: Action {
-                text: qsTr('About');
+                text: qsTr('About')
                 onTriggered: menu.openPage(Qt.resolvedUrl('About.qml'))
                 enabled: stack.currentItem.objectName != 'About'
             }
@@ -93,31 +93,10 @@ ApplicationWindow
             stack.pushOnRoot(url)
             currentIndex = -1
         }
-
-        // determine widest element and store in implicitChildrenWidth
-        function updateImplicitWidth() {
-            for (let i = 0; i < menu.count; i++) {
-                var item = menu.itemAt(i)
-                var txt = item.text
-                var txtwidth = fontMetrics.advanceWidth(txt)
-                if (txtwidth > menu.implicitChildrenWidth) {
-                    menu.implicitChildrenWidth = txtwidth
-                }
-            }
-        }
-
-        FontMetrics {
-            id: fontMetrics
-            font: menu.font
-        }
-
-        Component.onCompleted: updateImplicitWidth()
     }
 
     function openAppMenu() {
-        appMenu.open()
-        appMenu.x = app.width - appMenu.width
-        appMenu.y = toolbar.height
+        appMenu.openAt(toolbar.height)
     }
 
     header: ToolBar {
@@ -128,12 +107,17 @@ ApplicationWindow
 
         background: Rectangle {
             implicitHeight: 48
-            color: constants.dialogColor
+            color: constants.brandSurface
 
-            layer.enabled: true
-            layer.effect: ElevationEffect {
-                elevation: 4
-                fullWidth: true
+            // brand accent line under the toolbar
+            Rectangle {
+                anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+                height: 2
+                gradient: Gradient {
+                    orientation: Gradient.Horizontal
+                    GradientStop { position: 0.0; color: constants.brandCyan }
+                    GradientStop { position: 1.0; color: constants.brandViolet }
+                }
             }
         }
 
@@ -159,8 +143,7 @@ ApplicationWindow
                         enabled: Daemon.currentWallet &&
                             (!stack.currentItem || !stack.currentItem.title || stack.currentItem.title == Daemon.currentWallet.name)
                         onClicked: {
-                            stack.getRoot().menu.open()  // open wallet-menu
-                            stack.getRoot().menu.y = toolbar.height
+                            stack.getRoot().menu.openAt(toolbar.height)  // open wallet-menu
                         }
                     }
 
@@ -173,11 +156,15 @@ ApplicationWindow
                         }
 
                         Image {
-                            Layout.preferredWidth: constants.iconSizeSmall
-                            Layout.preferredHeight: constants.iconSizeSmall
+                            Layout.preferredWidth: constants.iconSizeMedium
+                            Layout.preferredHeight: constants.iconSizeMedium
+                            Layout.rightMargin: constants.paddingXXSmall
                             visible: Daemon.currentWallet &&
                                 (!stack.currentItem || !stack.currentItem.title || stack.currentItem.title == Daemon.currentWallet.name)
-                            source: '../../icons/wallet.png'
+                            source: '../../icons/krypton_logo.png'
+                            sourceSize.width: constants.iconSizeMedium * 2
+                            sourceSize.height: constants.iconSizeMedium * 2
+                            smooth: true
                         }
 
                         Label {
@@ -321,7 +308,19 @@ ApplicationWindow
         anchors.fill: parent
 
         z: 1000
-        color: 'black'
+        color: appconstants.brandBackground
+
+        // same logo, at about the same size, as the Android splash screen,
+        // so the hand-over from the system splash to the app is seamless
+        Image {
+            anchors.centerIn: parent
+            width: Math.min(300, Math.min(parent.width, parent.height) * 0.75)
+            height: width
+            sourceSize.width: 432
+            sourceSize.height: 432
+            fillMode: Image.PreserveAspectFit
+            source: '../../icons/android_electrum_icon_foreground.png'
+        }
 
         Behavior on opacity {
             enabled: AppController ? AppController.isAndroid() : false
@@ -616,7 +615,7 @@ ApplicationWindow
             stack.pop()
         } else {
             var dialog = app.messageDialog.createObject(app, {
-                title: qsTr('Close Electrum?'),
+                title: qsTr('Close Krypton Wallet?'),
                 yesno: true
             })
             dialog.accepted.connect(function() {

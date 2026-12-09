@@ -1,18 +1,28 @@
-Electrum is a libre self-custodial Bitcoin wallet with support for the Lightning Network.
-It's secure, feature rich and trusted by the Bitcoin community since 2011.
+Krypton Wallet is the official mobile wallet of the Krypton (KYP) network: a fast, lightweight and fair Proof-of-Work blockchain.
 
-Features:
-• Safe: Your private keys are encrypted and never leave your device.
-• Open-source: MIT-licensed free/libre open-source software, with reproducible builds.
-• Forgiving: Your wallet can be recovered from a secret phrase.
-• Instant On: Electrum uses servers that index the Bitcoin blockchain making it fast.
-• No Lock-In: You can export your private keys and use them in other Bitcoin clients.
-• No Downtimes: Electrum servers are decentralized and redundant. Your wallet is never down.
-• Proof Checking: Electrum Wallet verifies all the transactions in your history using SPV.
-• Cold Storage: Keep your private keys offline and go online with a watching-only wallet.
+It is a self-custodial wallet: your private keys are created and encrypted on your phone and never leave it. Nobody else can access or freeze your funds.
 
-Links:
-• Website: https://electrum.org  (with documentation and FAQ)
-• Source code: https://github.com/spesmilo/electrum
-• Help us with translations: https://crowdin.com/project/electrum
-• Support: Please use GitHub (preferred) or email electrumdev@gmail.com to report bugs rather than the app rating system.
+★ Main features
+• Send and receive KYP in seconds, with QR codes or by pasting an address
+• Clear balance and history, with an estimate of its value in US dollars
+• Payment requests with amount, message and expiry, shared as a QR code or link
+• Recovery phrase (seed): restore your wallet on any phone if you lose yours
+• Password and fingerprint protection
+• Several wallets, watch-only wallets and import of private keys
+• Adjustable network fees, fee bumping and transaction cancellation (RBF)
+• Fast synchronisation with the Krypton network (SPV verification of block headers)
+• Available in English, French, Spanish and Chinese
+
+★ Security and privacy
+• Non-custodial: you alone hold your keys
+• No account, no email, no personal data requested
+• No ads, no trackers
+• Open-source software (MIT licence), based on Electrum
+
+★ Important
+Write down your recovery phrase on paper and keep it safe: it is the only way to recover your funds if you lose your phone. Krypton Wallet can never recover it for you.
+
+Website: https://krypton-explorer.org
+Source code: https://github.com/Kryptonproject-crypto/electrum-krypton
+
+Krypton Wallet is a fork of Electrum adapted to the Krypton network. It is not affiliated with Electrum Technologies GmbH.

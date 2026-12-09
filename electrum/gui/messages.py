@@ -59,8 +59,8 @@ MSG_NON_TRAMPOLINE_CHANNEL_FROZEN_WITHOUT_GOSSIP = _(
 If you want to keep using this channel, you need to disable trampoline routing in your preferences."""
 )
 
-MSG_FREEZE_ADDRESS = _("When you freeze an address, the funds in that address will not be used for sending bitcoins.")
-MSG_FREEZE_COIN = _("When you freeze a coin, it will not be used for sending bitcoins.")
+MSG_FREEZE_ADDRESS = _("When you freeze an address, the funds in that address will not be used for sending KYP.")
+MSG_FREEZE_COIN = _("When you freeze a coin, it will not be used for sending KYP.")
 
 MSG_FORWARD_SWAP_FUNDING_MEMPOOL = (
     _('Your funding transaction has been broadcast.') + " " +
@@ -130,15 +130,15 @@ MSG_CONNECTMODE_NODES_HELP = _(
 
 MSG_CONNECTMODE_AUTOCONNECT_HELP = _(
     "Krypton Wallet will always use a history server that is on the longest blockchain. "
-    "If your current server is unresponsive or lagging, Electrum will switch to another server."
+    "If your current server is unresponsive or lagging, Krypton Wallet will switch to another server."
 )
 
 MSG_CONNECTMODE_MANUAL_HELP = _(
-    "Electrum will stay with the server you selected. It will warn you if your server is lagging."
+    "Krypton Wallet will stay with the server you selected. It will warn you if your server is lagging."
 )
 
 MSG_CONNECTMODE_ONESERVER_HELP = _(
-    "Electrum will stay with the server you selected, and it will not connect to additional nodes. "
+    "Krypton Wallet will stay with the server you selected, and it will not connect to additional nodes. "
     "This will disable fork detection. "
     "This mode is only intended for connecting to your own fully trusted server. "
     "Using this option on a public server is a security risk and is discouraged."

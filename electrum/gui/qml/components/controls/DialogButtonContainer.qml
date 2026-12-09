@@ -3,17 +3,15 @@ import QtQuick.Layouts
 
 ButtonContainer {
     id: root
-    separatorColor: constants.darkerDialogBackground
+    separatorColor: constants.brandOutline
     background: Rectangle {
         color: "transparent"
     }
     headerComponent: Component {
         Rectangle {
             Layout.fillWidth: true
-            Layout.preferredHeight: 2
-            Layout.leftMargin: constants.paddingSmall
-            Layout.rightMargin: constants.paddingSmall
-            color: root.separatorColor
+            Layout.preferredHeight: 1
+            color: constants.brandOutline
         }
     }
 }

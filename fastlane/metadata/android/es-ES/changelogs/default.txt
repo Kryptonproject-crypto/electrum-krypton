@@ -1,0 +1,4 @@
+• Nueva pantalla Enviar: escanea un código QR, pega desde el portapapeles o escribe una dirección
+• Menús y escáner QR rediseñados
+• Pantalla de inicio con los colores de Krypton, arranque más fiable
+• Totalmente traducido al español, inglés, francés y chino

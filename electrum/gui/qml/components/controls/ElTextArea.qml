@@ -50,6 +50,13 @@ Flickable {
         height: Math.max(root.height, edit.height + topPadding + bottomPadding)
         padding: constants.paddingXSmall
         topPadding: constants.paddingLarge
+        // Krypton style: outlined surface, cyan outline when focused
+        background: Rectangle {
+            radius: 12
+            color: constants.brandSurface
+            border.width: 1
+            border.color: root.anyActiveFocus ? constants.brandCyan : constants.brandOutline
+        }
         TextArea {
             id: edit
             width: parent.width

@@ -15,6 +15,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -42,14 +43,27 @@ public class SimpleScannerActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.scanner_layout);
 
-        // change top text
+        // texts are passed in by the (translated) Python side
         Intent intent = getIntent();
         String text = intent.getStringExtra(intent.EXTRA_TEXT);
         TextView hintTextView = (TextView) findViewById(R.id.hint);
         hintTextView.setText(text);
+        final String emptyMsg = extraOr(intent, "msg_clipboard_empty", "Clipboard is empty.");
+        final String tooLargeMsg = extraOr(intent, "msg_clipboard_too_large", "Clipboard contents too large.");
+
+        // close button
+        TextView closeBtn = (TextView) findViewById(R.id.close_btn);
+        closeBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                setResult(Activity.RESULT_CANCELED);
+                SimpleScannerActivity.this.finish();
+            }
+        });
 
         // bind "paste" button
         Button btn = (Button) findViewById(R.id.paste_btn);
+        btn.setText(extraOr(intent, "label_paste", "Paste from clipboard"));
         btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -58,19 +72,29 @@ public class SimpleScannerActivity extends Activity {
                         && (clipboard.getPrimaryClipDescription().hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN)
                             || clipboard.getPrimaryClipDescription().hasMimeType(ClipDescription.MIMETYPE_TEXT_HTML))) {
                     ClipData.Item item = clipboard.getPrimaryClip().getItemAt(0);
-                    String clipboardText = item.getText().toString();
+                    CharSequence clipText = item.getText();
+                    String clipboardText = clipText == null ? "" : clipText.toString().trim();
+                    if (clipboardText.isEmpty()) {
+                        Toast.makeText(SimpleScannerActivity.this, emptyMsg, Toast.LENGTH_SHORT).show();
+                        return;
+                    }
                     // limit size of content. avoid https://developer.android.com/reference/android/os/TransactionTooLargeException.html
                     if (clipboardText.length() >  512 * 1024) {
-                        Toast.makeText(SimpleScannerActivity.this, "Clipboard contents too large.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(SimpleScannerActivity.this, tooLargeMsg, Toast.LENGTH_SHORT).show();
                         return;
                     }
                     SimpleScannerActivity.this.setResultAndClose(null, clipboardText);
                 } else {
-                    Toast.makeText(SimpleScannerActivity.this, "Clipboard is empty.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(SimpleScannerActivity.this, emptyMsg, Toast.LENGTH_SHORT).show();
                 }
             }
         });
         setupEdgeToEdge();
+    }
+
+    private static String extraOr(Intent intent, String key, String fallback) {
+        String value = intent.getStringExtra(key);
+        return (value == null || value.isEmpty()) ? fallback : value;
     }
 
     @Override
@@ -154,12 +178,18 @@ public class SimpleScannerActivity extends Activity {
                     // permission was granted, yay!
                     this.startCamera();
                 } else {
-                    // permission denied
-                    //this.finish();
+                    // permission denied: explain it, pasting still works
+                    TextView hintTextView = (TextView) findViewById(R.id.hint);
+                    hintTextView.setText(extraOr(getIntent(), "msg_camera_denied",
+                        "Camera access was denied. You can still paste from the clipboard."));
                 }
                 return;
             }
         }
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     private boolean enforcesEdgeToEdge() {
@@ -187,23 +217,26 @@ public class SimpleScannerActivity extends Activity {
                 );
             }
 
-            // Apply top padding to hint text for status bar
-            TextView hintTextView = findViewById(R.id.hint);
-            if (hintTextView != null) {
-                hintTextView.setPadding(
-                    hintTextView.getPaddingLeft(),
-                    systemBars.top,
-                    hintTextView.getPaddingRight(),
-                    hintTextView.getPaddingBottom()
+            // keep the top bar below the status bar
+            LinearLayout topBar = findViewById(R.id.top_bar);
+            if (topBar != null) {
+                topBar.setPadding(
+                    topBar.getPaddingLeft(),
+                    dp(12) + systemBars.top,
+                    topBar.getPaddingRight(),
+                    topBar.getPaddingBottom()
                 );
             }
 
-            // Apply bottom margin to paste button for navigation bar
-            Button pasteButton = findViewById(R.id.paste_btn);
-            if (pasteButton != null) {
-                ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) pasteButton.getLayoutParams();
-                params.bottomMargin = systemBars.bottom;
-                pasteButton.setLayoutParams(params);
+            // keep the paste button above the navigation bar
+            LinearLayout bottomBar = findViewById(R.id.bottom_bar);
+            if (bottomBar != null) {
+                bottomBar.setPadding(
+                    bottomBar.getPaddingLeft(),
+                    bottomBar.getPaddingTop(),
+                    bottomBar.getPaddingRight(),
+                    dp(24) + systemBars.bottom
+                );
             }
 
             return insets;

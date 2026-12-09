@@ -34,7 +34,7 @@ Item {
             Layout.fillWidth: true
             Layout.preferredWidth: 1
             text: feeLabel
-            color: Material.accentColor
+            color: constants.mutedForeground
             visible: showTxInfo
         }
 
@@ -50,7 +50,7 @@ Item {
             Layout.fillWidth: true
             Layout.preferredWidth: 1
             text: feeRateLabel
-            color: Material.accentColor
+            color: constants.mutedForeground
             visible: showTxInfo
         }
 
@@ -75,7 +75,7 @@ Item {
             Layout.fillWidth: true
             Layout.preferredWidth: 1
             text: targetLabel
-            color: Material.accentColor
+            color: constants.mutedForeground
             visible: showPicker && !manualFeeEntry
         }
 
@@ -132,7 +132,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 text: qsTr('Rate')
-                color: Material.accentColor
+                color: constants.mutedForeground
             }
 
             TextField {
@@ -166,7 +166,7 @@ Item {
             Label {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
-                color: Material.accentColor
+                color: constants.mutedForeground
                 text: qsTr('Total')
             }
 

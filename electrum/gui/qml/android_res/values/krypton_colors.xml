@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Krypton navy, same as the QML brandBackground -->
+    <color name="krypton_navy">#070B19</color>
+</resources>

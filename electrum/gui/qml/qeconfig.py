@@ -1,3 +1,4 @@
+import re
 import copy
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -16,6 +17,11 @@ from .auth import AuthMixin, auth_protect
 if TYPE_CHECKING:
     from electrum.simple_config import SimpleConfig
 
+
+
+def _trim_decimal_point(text: str) -> str:
+    """Display only: '25.' -> '25', '25. KYP' -> '25 KYP' (whole amounts have no trailing point)."""
+    return re.sub(r'(?<=\d)\.(?=\s|$)', '', text)
 
 class QEConfig(AuthMixin, QObject):
     instance = None  # type: Optional[QEConfig]
@@ -368,9 +374,9 @@ class QEConfig(AuthMixin, QObject):
         if isinstance(satoshis, QEAmount):
             satoshis = satoshis.satsInt
         if with_unit:
-            return self.config.format_amount_and_units(satoshis)
+            return _trim_decimal_point(self.config.format_amount_and_units(satoshis))
         else:
-            return self.config.format_amount(satoshis)
+            return _trim_decimal_point(self.config.format_amount(satoshis))
 
     @pyqtSlot(QEAmount, result=str)
     @pyqtSlot(QEAmount, bool, result=str)
@@ -379,9 +385,9 @@ class QEConfig(AuthMixin, QObject):
         msats = amount.msatsInt
         precision = 3  # config.amt_precision_post_satoshi is not exposed in preferences
         if with_unit:
-            return self.config.format_amount_and_units(msats/1000, precision=precision)
+            return _trim_decimal_point(self.config.format_amount_and_units(msats/1000, precision=precision))
         else:
-            return self.config.format_amount(msats/1000, precision=precision)
+            return _trim_decimal_point(self.config.format_amount(msats/1000, precision=precision))
 
     @pyqtSlot(str, result=QEAmount)
     def unitsToSats(self, unitAmount):

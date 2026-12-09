@@ -68,14 +68,28 @@ WizardComponent {
 
             Label {
                 Layout.fillWidth: true
+                text: qsTr('Seed extension (advanced)')
+                font.pixelSize: constants.fontSizeLarge
+                font.bold: true
                 wrapMode: Text.Wrap
+            }
+
+            Label {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                color: constants.mutedForeground
                 text: [
                     qsTr('You may extend your seed with custom words.'),
                     qsTr('Your seed extension must be saved together with your seed.'),
-                    qsTr('Note that this is NOT your encryption password.'),
-                    '<br/>',
-                    qsTr('Do not enable it unless you know what it does!'),
+                    qsTr('Note that this is NOT your encryption password.')
                 ].join(' ')
+            }
+
+            InfoTextArea {
+                Layout.fillWidth: true
+                compact: true
+                iconStyle: InfoTextArea.IconStyle.Warn
+                text: qsTr('Do not enable it unless you know what it does!')
             }
 
             ElCheckBox {
@@ -88,7 +102,7 @@ WizardComponent {
 
             TextField {
                 id: customwordstext
-                enabled: extendcb.checked
+                visible: extendcb.checked
                 Layout.fillWidth: true
                 Layout.columnSpan: 2
                 placeholderText: qsTr('Enter your custom word(s)')

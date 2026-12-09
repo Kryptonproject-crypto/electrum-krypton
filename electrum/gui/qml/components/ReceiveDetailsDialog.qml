@@ -101,13 +101,15 @@ ElDialog {
             FlatButton {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
-                text: qsTr('Onchain')
+                text: Daemon.currentWallet.isLightning ? qsTr('Onchain') : qsTr('Create request')
                 icon.source: '../../icons/bitcoin.png'
                 onClicked: { dialog.isLightning = false; doAccept() }
             }
             FlatButton {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
+                // Krypton has no Lightning network: hide rather than show a dead button
+                visible: Daemon.currentWallet.isLightning
                 enabled: Daemon.currentWallet.isLightning && (Daemon.currentWallet.lightningCanReceive.satsInt
                             > amountBtc.textAsSats.satsInt || Daemon.currentWallet.canGetZeroconfChannel)
                 text: qsTr('Lightning')

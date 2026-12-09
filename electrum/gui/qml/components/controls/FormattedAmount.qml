@@ -26,7 +26,7 @@ GridLayout {
     }
     Label {
         visible: valid
-        text: amount.msatsInt != 0 ? Config.formatMilliSats(amount) : Config.formatSats(amount)
+        text: constants.trimAmount(amount.msatsInt != 0 ? Config.formatMilliSats(amount) : Config.formatSats(amount))
         font.family: FixedFont
     }
     Label {

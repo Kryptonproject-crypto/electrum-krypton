@@ -466,7 +466,10 @@ class Network(Logger, NetworkRetryManager[ServerAddr]):
             with open(path, "r", encoding='utf-8') as f:
                 data = f.read()
                 servers_list = json.loads(data)
-            return [ServerAddr.from_str(s) for s in servers_list]
+            servers = [ServerAddr.from_str(s) for s in servers_list]
+            # Krypton: skip retired default servers
+            from .simple_config import SimpleConfig
+            return [s for s in servers if s.host not in SimpleConfig.RETIRED_SERVERS]
         except Exception:
             return []
 

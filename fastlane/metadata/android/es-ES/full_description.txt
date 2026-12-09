@@ -1,0 +1,28 @@
+Krypton Wallet es el monedero móvil oficial de la red Krypton (KYP): una blockchain de prueba de trabajo rápida, ligera y justa.
+
+Es un monedero sin custodia: tus claves privadas se crean y cifran en tu teléfono y nunca salen de él. Nadie más puede acceder a tus fondos ni bloquearlos.
+
+★ Funciones principales
+• Envía y recibe KYP en segundos, con códigos QR o pegando una dirección
+• Saldo e historial claros, con una estimación de su valor en dólares
+• Solicitudes de pago con importe, mensaje y caducidad, compartidas como código QR o enlace
+• Frase de recuperación (semilla): restaura tu monedero en cualquier teléfono
+• Protección con contraseña y huella dactilar
+• Varios monederos, monederos de solo lectura e importación de claves privadas
+• Comisiones de red ajustables, aceleración y cancelación de transacciones (RBF)
+• Sincronización rápida con la red Krypton (verificación SPV de las cabeceras de bloques)
+• Disponible en español, inglés, francés y chino
+
+★ Seguridad y privacidad
+• Sin custodia: solo tú tienes tus claves
+• Sin cuenta, sin correo electrónico, sin datos personales
+• Sin anuncios ni rastreadores
+• Software de código abierto (licencia MIT), basado en Electrum
+
+★ Importante
+Anota tu frase de recuperación en papel y guárdala en un lugar seguro: es la única forma de recuperar tus fondos si pierdes el teléfono. Krypton Wallet nunca podrá recuperarla por ti.
+
+Sitio web: https://krypton-explorer.org
+Código fuente: https://github.com/Kryptonproject-crypto/electrum-krypton
+
+Krypton Wallet es un fork de Electrum adaptado a la red Krypton. No está afiliado a Electrum Technologies GmbH.

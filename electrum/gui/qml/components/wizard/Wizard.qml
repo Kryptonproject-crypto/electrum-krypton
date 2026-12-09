@@ -17,7 +17,15 @@ ElDialog {
 
     title: (pages.currentItem.wizard_title ? pages.currentItem.wizard_title : wizardTitle) +
         (pages.currentItem.title ? ' - ' + pages.currentItem.title : '')
-    iconSource: '../../../icons/electrum.png'
+    iconSource: '../../../icons/krypton_logo.png'
+
+    // full-screen: brand gradient, no rounded corners
+    background: Rectangle {
+        gradient: Gradient {
+            GradientStop { position: 0.0; color: constants.brandBackground }
+            GradientStop { position: 1.0; color: constants.brandBackgroundBottom }
+        }
+    }
 
     // android back button triggers close() on Popups. Disabling close here,
     // we handle that via Keys.onReleased event handler in the root layout.
@@ -183,6 +191,7 @@ ElDialog {
                 Layout.preferredWidth: 1
                 Layout.preferredHeight: constants.fingerWidth
                 text: qsTr("Next")
+                primary: true
                 visible: !pages.lastpage
                 enabled: pages.pagevalid
                 onClicked: pages.next()
@@ -193,6 +202,7 @@ ElDialog {
                 Layout.preferredWidth: 1
                 Layout.preferredHeight: constants.fingerWidth
                 text: qsTr("Finish")
+                primary: true
                 visible: pages.lastpage
                 enabled: pages.pagevalid
                 onClicked: pages.finish()

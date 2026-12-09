@@ -75,9 +75,18 @@ class QEFX(QObject, QtEventListener):
     historicRatesChanged = pyqtSignal()
     @pyqtProperty(bool, notify=historicRatesChanged)
     def historicRates(self):
+        # Krypton: CoinPaprika (the only KYP provider) has no price history.
+        # Forcing historic rates on would make every history row show 'NaN'
+        # and would filter the currency/provider lists down to nothing.
+        if not self.fx.can_have_history():
+            return False
         if not self.fx.config.cv.FX_HISTORY_RATES.is_set():
             self.fx.config.FX_HISTORY_RATES = True  # override default
         return self.fx.config.FX_HISTORY_RATES
+
+    @pyqtProperty(bool, notify=historicRatesChanged)
+    def historicRatesAvailable(self):
+        return self.fx.can_have_history()
 
     @historicRates.setter
     def historicRates(self, checked):

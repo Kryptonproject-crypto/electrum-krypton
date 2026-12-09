@@ -56,7 +56,7 @@ ElDialog {
                     Layout.columnSpan: 2
                     Layout.topMargin: constants.paddingSmall
                     text: qsTr('Child tx fee')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 DialogHighlightPane {
@@ -79,7 +79,7 @@ ElDialog {
                     Layout.columnSpan: 2
                     Layout.topMargin: constants.paddingSmall
                     text: qsTr('Total')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 DialogHighlightPane {
@@ -94,7 +94,7 @@ ElDialog {
                             Layout.preferredWidth: 1
                             Layout.fillWidth: true
                             text: qsTr('Total size')
-                            color: Material.accentColor
+                            color: constants.mutedForeground
                         }
 
                         Label {
@@ -109,7 +109,7 @@ ElDialog {
                             Layout.preferredWidth: 1
                             Layout.fillWidth: true
                             text: qsTr('Total fee')
-                            color: Material.accentColor
+                            color: constants.mutedForeground
                         }
 
                         FormattedAmount {
@@ -123,7 +123,7 @@ ElDialog {
                             Layout.preferredWidth: 1
                             Layout.fillWidth: true
                             text: qsTr('Total fee rate')
-                            color: Material.accentColor
+                            color: constants.mutedForeground
                         }
 
                         RowLayout {

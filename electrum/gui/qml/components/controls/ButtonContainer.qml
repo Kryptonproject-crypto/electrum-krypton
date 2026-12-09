@@ -15,7 +15,12 @@ Container {
     property Item _layout
 
     background: Rectangle {
-        color: constants.highlightBackground
+        color: constants.brandSurface
+        Rectangle {
+            anchors { left: parent.left; right: parent.right; top: parent.top }
+            height: 1
+            color: constants.brandOutline
+        }
     }
 
     function fillContentItem() {

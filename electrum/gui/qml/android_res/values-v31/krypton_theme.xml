@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: system splash screen on Krypton navy, with the launcher icon
+     (scaled by the system to fit every screen size). -->
+<resources>
+    <style name="KivySupportCutout">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/krypton_navy</item>
+        <item name="android:windowSplashScreenBackground">@color/krypton_navy</item>
+    </style>
+</resources>

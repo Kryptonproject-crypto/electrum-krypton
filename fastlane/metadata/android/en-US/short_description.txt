@@ -1,1 +1,1 @@
-Fast and self-custodial wallet for Bitcoin and the Lightning Network
+Secure, self-custodial wallet for Krypton (KYP). Your keys stay on your phone.

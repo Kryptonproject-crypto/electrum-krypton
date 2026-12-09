@@ -1,0 +1,1807 @@
+# Krypton Wallet - Chinese (Simplified) translations.
+# Strings specific to Krypton Wallet, missing from, or overriding, the upstream Electrum catalog.
+# Entries here take priority; the upstream catalog (electrum/locale) is used as fallback.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_CN\n"
+
+msgid "%1 around depth %2"
+msgstr "%1（深度约 %2）"
+
+msgid "%1 characters remaining"
+msgstr "还可输入 %1 个字符"
+
+msgid "(lagging)"
+msgstr "（落后）"
+
+msgid "(syncing...)"
+msgstr "（同步中...）"
+
+msgid "1. Krypton Wallet is free software, distributed under the MIT licence. It is a fork of Electrum, adapted for the Krypton network, and is not affiliated with Electrum Technologies GmbH. The software is provided as is, without warranty of any kind.\n\n2. This is not a bank and not a financial service. Your keys stay on your device: nobody else can access your funds, and nobody can freeze them or reverse a transaction. A payment sent to the wrong address is lost for good.\n\n3. Back up your seed phrase. It is the only way to recover your wallet if you lose or reset your device. Write it down offline and never share it or type it into a website.\n\n4. There is no private support. Questions are answered publicly, on GitHub or in the community channels. Anyone contacting you privately claiming to be 'Krypton support' and asking for your seed phrase is trying to steal your coins."
+msgstr "1. Krypton Wallet 是基于 MIT 许可证发布的自由软件。它是 Electrum 的分支，专为 Krypton 网络改编，与 Electrum Technologies GmbH 无关。本软件按“原样”提供，不附带任何形式的担保。\n\n2. 这不是银行，也不是金融服务。您的密钥保存在您的设备上：任何人都无法访问、冻结您的资金，也无法撤销交易。发送到错误地址的付款将永久丢失。\n\n3. 请备份您的助记词。如果设备丢失或被重置，这是恢复钱包的唯一方式。请离线抄写，切勿分享，也切勿在任何网站上输入。\n\n4. 没有私人客服。所有问题都会在 GitHub 或社区频道中公开解答。任何私下联系您、自称“Krypton 客服”并索要助记词的人，都是想盗取您的资产。"
+
+msgid "2FA"
+msgstr "双重验证"
+
+msgid "<no label>"
+msgstr "<无标签>"
+
+msgid "A CPFP is a transaction that sends an unconfirmed output back to yourself, with a high fee."
+msgstr "CPFP 是一笔以高手续费将未确认输出发回给自己的交易。"
+
+msgid "A fast, lightweight and fair Proof-of-Work blockchain."
+msgstr "快速、轻量、公平的工作量证明区块链。"
+
+msgid "A fork of Electrum, adapted for the Krypton network. Not affiliated with Electrum Technologies GmbH."
+msgstr "Electrum 的分支，专为 Krypton 网络改编。与 Electrum Technologies GmbH 无关。"
+
+msgid "About"
+msgstr "关于"
+
+msgid "About Krypton Wallet"
+msgstr "关于 Krypton Wallet"
+
+msgid "Active"
+msgstr "活跃"
+
+msgid "Add addresses"
+msgstr "添加地址"
+
+msgid "Add cosigner #%1 of %2 to your multi-sig wallet"
+msgstr "向多签钱包添加第 %1/%2 位共同签名人"
+
+msgid "Add keys"
+msgstr "添加密钥"
+
+msgid "Add receiving capacity"
+msgstr "增加接收容量"
+
+msgid "Add sending capacity"
+msgstr "增加发送容量"
+
+msgid "Add thousands separators to KYP amounts"
+msgstr "KYP 金额显示千位分隔符"
+
+msgid "Address copied!"
+msgstr "地址已复制！"
+
+msgid "Address details"
+msgstr "地址详情"
+
+msgid "Address not in wallet: {}"
+msgstr "地址不在钱包中：{}"
+
+msgid "Addresses/Coins"
+msgstr "地址/币"
+
+msgid "All on-chain funds"
+msgstr "全部链上资金"
+
+msgid "Amount is above maximum channel size: {}"
+msgstr "金额超过通道最大容量：{}"
+
+msgid "Amount must be between %1 and %2 %3"
+msgstr "金额必须介于 %1 和 %2 %3 之间"
+
+msgid "Amount received"
+msgstr "收到金额"
+
+msgid "Amount received onchain"
+msgstr "链上收到金额"
+
+msgid "Amount sent"
+msgstr "发送金额"
+
+msgid "Amount sent onchain"
+msgstr "链上发送金额"
+
+msgid "Amount to send"
+msgstr "发送金额"
+
+msgid "Are you sure you want to delete this address from the wallet?"
+msgstr "确定要从钱包中删除此地址吗？"
+
+msgid "Are you sure?"
+msgstr "确定吗？"
+
+msgid "As a workaround, copy to clipboard or use the Share option instead."
+msgstr "可改为复制到剪贴板或使用“分享”功能。"
+
+msgid "Authentication"
+msgstr "身份验证"
+
+msgid "Auto-connect"
+msgstr "自动连接"
+
+msgid "BIP32 fingerprint"
+msgstr "BIP32 指纹"
+
+msgid "BIP39 checksum failed"
+msgstr "BIP39 校验失败"
+
+msgid "BIP39 seeds can be imported in Krypton Wallet, so that users can access funds locked in other wallets."
+msgstr "可将 BIP39 助记词导入 Krypton Wallet，以访问其他钱包中的资金。"
+
+msgid "Backup type"
+msgstr "备份类型"
+
+msgid "Base transaction disappeared"
+msgstr "基础交易已消失"
+
+msgid "Base transaction has been mined"
+msgstr "基础交易已被打包"
+
+msgid "Based on"
+msgstr "基于"
+
+msgid "Billing"
+msgstr "计费"
+
+msgid "Biometric Authentication"
+msgstr "生物识别验证"
+
+msgid "Biometric authentication"
+msgstr "生物识别验证"
+
+msgid "Biometric authentication disabled. You can enable it again in the settings."
+msgstr "生物识别验证已关闭，可在设置中重新开启。"
+
+msgid "Block height"
+msgstr "区块高度"
+
+msgid "Both"
+msgstr "全部"
+
+msgid "Broadcast of transaction failed"
+msgstr "交易广播失败"
+
+msgid "Broadcasting"
+msgstr "广播中"
+
+msgid "Bump fee..."
+msgstr "提高手续费..."
+
+msgid "CPFP - Child Pays For Parent"
+msgstr "CPFP - 子交易为父交易付费"
+
+msgid "CPFP fee bump transaction created."
+msgstr "已创建 CPFP 加速交易。"
+
+msgid "Camera access was denied. You can still paste from the clipboard."
+msgstr "相机权限被拒绝。您仍可从剪贴板粘贴。"
+
+msgid "Can receive: %1"
+msgstr "可接收：%1"
+
+msgid "Cancel Transaction"
+msgstr "取消交易"
+
+msgid "Cancel Tx..."
+msgstr "取消交易..."
+
+msgid "Cancel an unconfirmed transaction by double-spending its inputs back to your wallet with a higher fee."
+msgstr "以更高手续费将输入重新发送回您的钱包，从而取消一笔未确认交易。"
+
+msgid "Cancel transaction created."
+msgstr "已创建取消交易。"
+
+msgid "Cannot activate biometric authentication because you have wallets with different passwords."
+msgstr "您的钱包使用了不同的密码，无法启用生物识别验证。"
+
+msgid "Cannot delete last remaining address from wallet"
+msgstr "无法删除钱包中最后一个地址"
+
+msgid "Cannot import Channel Backup, Lightning not enabled."
+msgstr "未启用闪电网络，无法导入通道备份。"
+
+msgid "Cannot save invoice"
+msgstr "无法保存发票"
+
+msgid "Cannot start QR scanner: zbar not available."
+msgstr "无法启动二维码扫描器：zbar 不可用。"
+
+msgid "Cannot unfreeze channel"
+msgstr "无法解冻通道"
+
+msgid "Capacity and ratio"
+msgstr "容量与比例"
+
+msgid "Chain tips:"
+msgstr "链顶端："
+
+msgid "Change addresses"
+msgstr "找零地址"
+
+msgid "Channel Backup for %1"
+msgstr "%1 的通道备份"
+
+msgid "Channel backups"
+msgstr "通道备份"
+
+msgid "Channel capacity"
+msgstr "通道容量"
+
+msgid "Channel close transaction"
+msgstr "通道关闭交易"
+
+msgid "Channel closed. You may need to wait at least %1 blocks, because of CSV delays"
+msgstr "通道已关闭。由于 CSV 延迟，您可能需要等待至少 %1 个区块"
+
+msgid "Channel name"
+msgstr "通道名称"
+
+msgid "Channel node ID"
+msgstr "通道节点 ID"
+
+msgid "Channel type"
+msgstr "通道类型"
+
+msgid "Child tx fee"
+msgstr "子交易手续费"
+
+msgid "Choose a name to recognize this wallet. It is only stored on this device."
+msgstr "设置一个便于识别的钱包名称，它只保存在本设备上。"
+
+msgid "Choose closing method"
+msgstr "选择关闭方式"
+
+msgid "Choose swap provider"
+msgstr "选择兑换服务商"
+
+msgid "Choose the number of participants, and the number of signatures needed to unlock funds in your wallet."
+msgstr "选择参与人数，以及动用钱包资金所需的签名数。"
+
+msgid "Choose which Krypton server your wallet connects to."
+msgstr "选择钱包连接的 Krypton 服务器。"
+
+msgid "Clipboard contents too large."
+msgstr "剪贴板内容过大。"
+
+msgid "Close Channel"
+msgstr "关闭通道"
+
+msgid "Close Krypton Wallet?"
+msgstr "关闭 Krypton Wallet？"
+
+msgid "Close Lightning channel?"
+msgstr "关闭闪电通道？"
+
+msgid "Closing transaction"
+msgstr "关闭交易"
+
+msgid "Closing..."
+msgstr "正在关闭..."
+
+msgid "Combined feerate should be greater than the parent tx feerate"
+msgstr "合并费率应高于父交易费率"
+
+msgid "Configure proxy"
+msgstr "配置代理"
+
+msgid "Confirm Payment"
+msgstr "确认付款"
+
+msgid "Confirm Sweep"
+msgstr "确认转入"
+
+msgid "Confirm just-in-time channel"
+msgstr "确认即时通道"
+
+msgid "Confirm signing transaction despite warnings?"
+msgstr "尽管有警告，仍确认签署交易？"
+
+msgid "Confirm to send bugreport?"
+msgstr "确认发送错误报告？"
+
+msgid "Confirm your identity"
+msgstr "确认您的身份"
+
+msgid "Confirm your seed (re-enter)"
+msgstr "确认助记词（重新输入）"
+
+msgid "Confirmed"
+msgstr "已确认"
+
+msgid "Connect only to a single server"
+msgstr "仅连接单个服务器"
+
+msgid "Connect through Tor or another SOCKS proxy."
+msgstr "通过 Tor 或其他 SOCKS 代理连接。"
+
+msgid "Connected @%1"
+msgstr "已连接 @%1"
+
+msgid "Connecting to Lightning peer..."
+msgstr "正在连接闪电节点..."
+
+msgid "Connecting to Lightning peers..."
+msgstr "正在连接闪电节点..."
+
+msgid "Connection mode"
+msgstr "连接模式"
+
+msgid "Connections to nostr are only made when required, and ephemerally."
+msgstr "仅在需要时临时连接 Nostr。"
+
+msgid "Continue"
+msgstr "继续"
+
+msgid "Copied!"
+msgstr "已复制！"
+
+msgid "Cosigner #%1 of %2"
+msgstr "共同签名人 %1/%2"
+
+msgid "Cosigner key"
+msgstr "共同签名人密钥"
+
+msgid "Cosigner seed"
+msgstr "共同签名人助记词"
+
+msgid "Could not connect to a Nostr relay."
+msgstr "无法连接 Nostr 中继。"
+
+msgid "Could not find a swap provider."
+msgstr "未找到兑换服务商。"
+
+msgid "Could not open wallet: {}"
+msgstr "无法打开钱包：{}"
+
+msgid "Could not read/write file"
+msgstr "无法读取/写入文件"
+
+msgid "Could not resolve"
+msgstr "无法解析"
+
+msgid "Could not resolve LNURL"
+msgstr "无法解析 LNURL"
+
+msgid "Could not resolve address"
+msgstr "无法解析地址"
+
+msgid "Could not sign tx"
+msgstr "无法签署交易"
+
+msgid "Could not spend max: a security reserve of {} was kept for your Lightning channels."
+msgstr "无法发送全部金额：已为闪电通道保留 {} 的安全储备。"
+
+msgid "Create Invoice"
+msgstr "创建收款请求"
+
+msgid "Create Wallet"
+msgstr "创建钱包"
+
+msgid "Create request"
+msgstr "创建请求"
+
+msgid "Creating new wallets with different passwords is not supported."
+msgstr "不支持使用不同的密码创建新钱包。"
+
+msgid "Currency"
+msgstr "货币"
+
+msgid "Current"
+msgstr "当前"
+
+msgid "Current feerate"
+msgstr "当前费率"
+
+msgid "Current wallet is watch-only. You might not be able to spend from these addresses.\n\nAre you sure?"
+msgstr "当前钱包为仅观察钱包，可能无法从这些地址花费资金。\n\n确定吗？"
+
+msgid "Data too big for QR"
+msgstr "数据过大，无法生成二维码"
+
+msgid "Delete Wallet..."
+msgstr "删除钱包..."
+
+msgid "Delete channel"
+msgstr "删除通道"
+
+msgid "Derivation prefix"
+msgstr "派生前缀"
+
+msgid "Description of payment request"
+msgstr "收款请求说明"
+
+msgid "Detect BIP39 accounts"
+msgstr "检测 BIP39 账户"
+
+msgid "Detect Tor proxy"
+msgstr "检测 Tor 代理"
+
+msgid "Disable trampoline mode to enable sending from this channel."
+msgstr "关闭 Trampoline 模式以从此通道发送。"
+
+msgid "Do a submarine swap in the 'Channels' tab to get more incoming liquidity."
+msgstr "在“通道”页面进行潜艇兑换以获得更多入站流动性。"
+
+msgid "Do not enable it unless you know what it does!"
+msgstr "如不清楚其作用，请勿启用！"
+
+msgid "Do you want to continue?"
+msgstr "是否继续？"
+
+msgid "Do you want to perform a swap?"
+msgstr "是否进行兑换？"
+
+msgid "Electrum seeds are the default seed type."
+msgstr "Electrum 助记词是默认的助记词类型。"
+
+msgid "Enable Lightning"
+msgstr "启用闪电网络"
+
+msgid "Enable Lightning for this wallet?"
+msgstr "为此钱包启用闪电网络？"
+
+msgid "Enable Proxy"
+msgstr "启用代理"
+
+msgid "Enable debug logs (for developers)"
+msgstr "启用调试日志（开发者）"
+
+msgid "Enter Authenticator code"
+msgstr "输入身份验证器代码"
+
+msgid "Enter a list of KYP addresses (this will create a watching-only wallet), or a list of private keys."
+msgstr "输入 KYP 地址列表（将创建仅观察钱包），或私钥列表。"
+
+msgid "Enter a password to secure access to your wallet"
+msgstr "设置密码以保护钱包访问"
+
+msgid "Enter an (optional) message for the receiver"
+msgstr "为收款方输入留言（可选）"
+
+msgid "Enter an address"
+msgstr "输入地址"
+
+msgid "Enter password"
+msgstr "输入密码"
+
+msgid "Enter password (again)"
+msgstr "再次输入密码"
+
+msgid "Enter the amount you want to send"
+msgstr "输入要发送的金额"
+
+msgid "Enter the list of Nostr relays"
+msgstr "输入 Nostr 中继列表"
+
+msgid "Enter the list of private keys to sweep into this wallet"
+msgstr "输入要转入此钱包的私钥列表"
+
+msgid "Enter your custom word(s)"
+msgstr "输入您的自定义词"
+
+msgid "Enter your custom word(s) here"
+msgstr "在此输入自定义词"
+
+msgid "Enter your existing wallet password"
+msgstr "输入现有钱包的密码"
+
+msgid "Enter your seed"
+msgstr "输入您的助记词"
+
+msgid "Enter, paste or scan additional addresses"
+msgstr "输入、粘贴或扫描更多地址"
+
+msgid "Enter, paste or scan additional private keys"
+msgstr "输入、粘贴或扫描更多私钥"
+
+msgid "Error parsing URI"
+msgstr "解析 URI 出错"
+
+msgid "Error renaming wallet:\n"
+msgstr "重命名钱包出错：\n"
+
+msgid "Error: duplicate master public key"
+msgstr "错误：主公钥重复"
+
+msgid "Error: invalid master key"
+msgstr "错误：主密钥无效"
+
+msgid "Error: invalid private key(s)"
+msgstr "错误：私钥无效"
+
+msgid "Error: master public key types do not match"
+msgstr "错误：主公钥类型不匹配"
+
+msgid "Exchange rate provider"
+msgstr "汇率来源"
+
+msgid "Extend seed with custom words"
+msgstr "使用自定义词扩展助记词"
+
+msgid "Extra fee"
+msgstr "额外手续费"
+
+msgid "Failed to create payment request for withdrawal: {}"
+msgstr "无法为提现创建收款请求：{}"
+
+msgid "Failed to enable biometric authentication: "
+msgstr "无法启用生物识别验证："
+
+msgid "Failed to update biometric authentication to new password: "
+msgstr "无法将生物识别验证更新为新密码："
+
+msgid "Fallback address"
+msgstr "备用地址"
+
+msgid "Fee for child"
+msgstr "子交易费用"
+
+msgid "Fee rate"
+msgstr "费率"
+
+msgid "Fee rate for child"
+msgstr "子交易费率"
+
+msgid "Fees will be deducted from the payment."
+msgstr "费用将从付款中扣除。"
+
+msgid "Fiat Currency"
+msgstr "法币"
+
+msgid "File already exists at path: {}"
+msgstr "该路径已存在文件：{}"
+
+msgid "File not found"
+msgstr "未找到文件"
+
+msgid "Finalize..."
+msgstr "完成..."
+
+msgid "Finish"
+msgstr "完成"
+
+msgid "For multisig wallets, nostr is also used to relay transactions to your co-signers."
+msgstr "对于多签钱包，Nostr 也用于将交易转发给您的共同签名人。"
+
+msgid "Freeze address"
+msgstr "冻结地址"
+
+msgid "Funding Outpoint"
+msgstr "注资输出点"
+
+msgid "HD"
+msgstr "HD"
+
+msgid "HW"
+msgstr "硬件"
+
+msgid "Here is your master public key. Please share it with your cosigners"
+msgstr "这是您的主公钥，请分享给您的共同签名人"
+
+msgid "Historic rates"
+msgstr "历史汇率"
+
+msgid "How do you want to enter the recipient?"
+msgstr "您想如何输入收款方？"
+
+msgid "How do you want to set up this wallet?"
+msgstr "您想如何设置此钱包？"
+
+msgid "If you are restoring from a seed previously created by Krypton Wallet, choose this option"
+msgstr "如果要恢复之前由 Krypton Wallet 创建的助记词，请选择此项"
+
+msgid "If you are unsure what this is, leave them unchecked and Krypton Wallet will automatically select servers."
+msgstr "如不确定，请保持不勾选，Krypton Wallet 会自动选择服务器。"
+
+msgid "If you force-close this channel, the funds you have in it will not be available for {} blocks."
+msgstr "如果强制关闭此通道，其中的资金将在 {} 个区块内不可用。"
+
+msgid "If you forget your password, you'll need to restore from seed. Please make sure you have your seed stored safely"
+msgstr "如果忘记密码，您将需要通过助记词恢复。请确保助记词已妥善保管"
+
+msgid "If you want this wallet to have recoverable channels, you must close your existing channels and restore this wallet from seed."
+msgstr "如需让此钱包拥有可恢复的通道，请关闭现有通道并通过助记词恢复此钱包。"
+
+msgid "If you want to have recoverable channels, you must create a new wallet with an Electrum seed"
+msgstr "如需可恢复的通道，请使用 Electrum 助记词创建新钱包"
+
+msgid "Import Channel Backup?"
+msgstr "导入通道备份？"
+
+msgid "Import additional addresses"
+msgstr "导入更多地址"
+
+msgid "Import additional keys"
+msgstr "导入更多密钥"
+
+msgid "Import addresses or private keys"
+msgstr "导入地址或私钥"
+
+msgid "Import funds from a private key"
+msgstr "从私钥导入资金"
+
+msgid "Imported addresses"
+msgstr "导入的地址"
+
+msgid "Imported keys"
+msgstr "导入的密钥"
+
+msgid "In addition to your history server, Krypton Wallet will try to maintain connections with extra servers, in order to download block headers and find out the longest blockchain. These servers are only used for block header notifications and fee estimates; they do not learn your wallet addresses. Getting block headers from multiple sources is useful to detect lagging servers and forks. Fork detection is security-critical for determining number of confirmations."
+msgstr "除历史服务器外，Krypton Wallet 还会连接其他服务器，以下载区块头并找出最长链。这些服务器只用于区块头通知和手续费估算，不会知道您的钱包地址。从多个来源获取区块头有助于发现落后的服务器和分叉，这对确认数的计算至关重要。"
+
+msgid "Increase brightness when displaying QR codes"
+msgstr "显示二维码时提高亮度"
+
+msgid "Initializing..."
+msgstr "正在初始化..."
+
+msgid "Initiator"
+msgstr "发起方"
+
+msgid "Inputs (%1)"
+msgstr "输入 (%1)"
+
+msgid "Insufficient balance"
+msgstr "余额不足"
+
+msgid "Insufficient balance to pay over Lightning. Pay on-chain instead?"
+msgstr "闪电网络余额不足，改为链上支付？"
+
+msgid "Invalid Password"
+msgstr "密码错误"
+
+msgid "Invalid derivation path"
+msgstr "派生路径无效"
+
+msgid "Invalid node-id or connect string"
+msgstr "无效的节点 ID 或连接字符串"
+
+msgid "Invalid!"
+msgstr "无效！"
+
+msgid "Invoice has unknown status"
+msgstr "发票状态未知"
+
+msgid "It may be imported in another Krypton wallet with the same seed."
+msgstr "可导入到使用相同助记词的其他 Krypton 钱包。"
+
+msgid "It may be imported in another wallet with the same seed."
+msgstr "可导入到使用相同助记词的其他钱包。"
+
+msgid "KYP address"
+msgstr "KYP 地址"
+
+msgid "KYP address or payment request"
+msgstr "KYP 地址或付款请求"
+
+msgid "Keys, seed and wallet info"
+msgstr "密钥、助记词和钱包信息"
+
+msgid "Krypton Wallet connects to a single server in order to receive your transaction history. This server will learn your wallet addresses."
+msgstr "Krypton Wallet 通过单个服务器获取您的交易历史，该服务器会知道您的钱包地址。"
+
+msgid "Krypton Wallet will always use a history server that is on the longest blockchain. If your current server is unresponsive or lagging, Krypton Wallet will switch to another server."
+msgstr "Krypton Wallet 始终使用位于最长链上的历史服务器。如果当前服务器无响应或落后，Krypton Wallet 会自动切换到其他服务器。"
+
+msgid "Krypton Wallet will stay with the server you selected, and it will not connect to additional nodes. This will disable fork detection. This mode is only intended for connecting to your own fully trusted server. Using this option on a public server is a security risk and is discouraged."
+msgstr "Krypton Wallet 将只连接您选择的服务器，不连接其他节点，因此会关闭分叉检测。此模式仅适用于您完全信任的自有服务器，在公共服务器上使用存在安全风险，不建议这样做。"
+
+msgid "Krypton Wallet will stay with the server you selected. It will warn you if your server is lagging."
+msgstr "Krypton Wallet 将保持连接您选择的服务器，并在其落后时提醒您。"
+
+msgid "LNURL Payment request"
+msgstr "LNURL 付款请求"
+
+msgid "LNURL Withdraw request"
+msgstr "LNURL 提现请求"
+
+msgid "Language, units and security"
+msgstr "语言、单位与安全"
+
+msgid "Last month"
+msgstr "上个月"
+
+msgid "Last seen"
+msgstr "最近在线"
+
+msgid "Lightning Channel"
+msgstr "闪电通道"
+
+msgid "Lightning Channels"
+msgstr "闪电通道"
+
+msgid "Lightning Invoice"
+msgstr "闪电发票"
+
+msgid "Lightning Liquidity"
+msgstr "闪电网络流动性"
+
+msgid "Lightning Node ID"
+msgstr "闪电节点 ID"
+
+msgid "Lightning Swap"
+msgstr "闪电网络兑换"
+
+msgid "Lightning payment details"
+msgstr "闪电支付详情"
+
+msgid "Lightning swap"
+msgstr "闪电网络兑换"
+
+msgid "Loading Wallet"
+msgstr "正在加载钱包"
+
+msgid "Local Force-close"
+msgstr "本地强制关闭"
+
+msgid "Local Height:"
+msgstr "本地高度："
+
+msgid "Local SCID alias"
+msgstr "本地 SCID 别名"
+
+msgid "Local balance"
+msgstr "本地余额"
+
+msgid "Make sure you have a camera connected and enabled."
+msgstr "请确保已连接并启用摄像头。"
+
+msgid "Manual"
+msgstr "手动"
+
+msgid "Manual server selection"
+msgstr "手动选择服务器"
+
+msgid "Master public key"
+msgstr "主公钥"
+
+msgid "Max Forward"
+msgstr "最大正向"
+
+msgid "Max Reverse"
+msgstr "最大反向"
+
+msgid "Medium"
+msgstr "中"
+
+msgid "Mempool fees"
+msgstr "内存池手续费"
+
+msgid "Message signature"
+msgstr "消息签名"
+
+msgid "Mined at"
+msgstr "打包时间"
+
+msgid "Minimum required amount: {}"
+msgstr "最低金额：{}"
+
+msgid "Minimum withdrawal amount: %1"
+msgstr "最低提现金额：%1"
+
+msgid "Move the slider to increase your transaction's fee. This will improve its position in the mempool"
+msgstr "拖动滑块提高交易手续费，以提升其在内存池中的排序"
+
+msgid "Move the slider to set the amount and direction of the swap."
+msgstr "拖动滑块设置兑换的金额和方向。"
+
+msgid "Name your wallet"
+msgstr "为钱包命名"
+
+msgid "Network Configuration"
+msgstr "网络配置"
+
+msgid "Network configuration"
+msgstr "网络配置"
+
+msgid "Network error"
+msgstr "网络错误"
+
+msgid "New Wallet"
+msgstr "新建钱包"
+
+msgid "New fee"
+msgstr "新手续费"
+
+msgid "No Lightning channels yet in this wallet"
+msgstr "此钱包尚无闪电通道"
+
+msgid "No address available."
+msgstr "没有可用地址。"
+
+msgid "No dynamic fee estimates available"
+msgstr "暂无动态手续费估算"
+
+msgid "No inputs found."
+msgstr "未找到输入。"
+
+msgid "No pending payment requests"
+msgstr "没有待处理的收款请求"
+
+msgid "No saved invoices"
+msgstr "没有已保存的发票"
+
+msgid "No swap provider selected."
+msgstr "未选择兑换服务商。"
+
+msgid "No swap providers found"
+msgstr "未找到兑换服务商"
+
+msgid "No transactions waiting in the mempool"
+msgstr "内存池中没有待处理的交易"
+
+msgid "No transactions yet"
+msgstr "暂无交易"
+
+msgid "Node name"
+msgstr "节点名称"
+
+msgid "Node public key"
+msgstr "节点公钥"
+
+msgid "Non-Trampoline channels cannot be used for sending while in trampoline mode."
+msgstr "在 Trampoline 模式下，非 Trampoline 通道无法用于发送。"
+
+msgid "Nostr Cosigner"
+msgstr "Nostr 共同签名"
+
+msgid "Nostr Settings"
+msgstr "Nostr 设置"
+
+msgid "Nostr relays"
+msgstr "Nostr 中继"
+
+msgid "Nostr relays are used to send and receive submarine swap offers."
+msgstr "Nostr 中继用于发送和接收潜艇兑换报价。"
+
+msgid "Not a master key"
+msgstr "不是主密钥"
+
+msgid "Not loaded"
+msgstr "未加载"
+
+msgid "Note: this wallet can sign, but has not signed this transaction yet"
+msgstr "注意：此钱包可以签名，但尚未签署此交易"
+
+msgid "Number of cosigners: %1"
+msgstr "共同签名人数：%1"
+
+msgid "Number of signatures: %1"
+msgstr "所需签名数：%1"
+
+msgid "Ok"
+msgstr "确定"
+
+msgid "Old fee"
+msgstr "原手续费"
+
+msgid "Old fee rate"
+msgstr "原费率"
+
+msgid "Older"
+msgstr "更早"
+
+msgid "On-chain"
+msgstr "链上"
+
+msgid "Onchain"
+msgstr "链上"
+
+msgid "Onchain address"
+msgstr "链上地址"
+
+msgid "Open Channel..."
+msgstr "打开通道..."
+
+msgid "Open Lightning Channel"
+msgstr "打开闪电通道"
+
+msgid "Open Lightning channel?"
+msgstr "打开闪电通道？"
+
+msgid "Open Wallet"
+msgstr "打开钱包"
+
+msgid "Open, create or switch wallets"
+msgstr "打开、创建或切换钱包"
+
+msgid "Opening Channel..."
+msgstr "正在打开通道..."
+
+msgid "Optional settings to customize your network connection"
+msgstr "自定义网络连接的可选设置"
+
+msgid "Other known servers"
+msgstr "其他已知服务器"
+
+msgid "Other wallets"
+msgstr "其他钱包"
+
+msgid "Outputs (%1)"
+msgstr "输出 (%1)"
+
+msgid "Password (again)"
+msgstr "密码（再次输入）"
+
+msgid "Password change failed"
+msgstr "修改密码失败"
+
+msgid "Password changed"
+msgstr "密码已修改"
+
+msgid "Password does not match any existing wallets password."
+msgstr "密码与现有钱包的密码均不匹配。"
+
+msgid "Password too short"
+msgstr "密码太短"
+
+msgid "Passwords don't match"
+msgstr "两次输入的密码不一致"
+
+msgid "Paste"
+msgstr "粘贴"
+
+msgid "Paste from clipboard"
+msgstr "从剪贴板粘贴"
+
+msgid "Paste or scan node uri/pubkey"
+msgstr "粘贴或扫描节点 URI/公钥"
+
+msgid "Pay from..."
+msgstr "从此支付..."
+
+msgid "Pay..."
+msgstr "支付..."
+
+msgid "Payment failed: "
+msgstr "付款失败："
+
+msgid "Payment in progress..."
+msgstr "正在付款..."
+
+msgid "Payment succeeded"
+msgstr "付款成功"
+
+msgid "Pending payment requests"
+msgstr "待处理的收款请求"
+
+msgid "Performing swap..."
+msgstr "正在兑换..."
+
+msgid "Please check your relays and network connection"
+msgstr "请检查中继和网络连接"
+
+msgid "Please enter password"
+msgstr "请输入密码"
+
+msgid "Please enter your custom word(s) a second time:"
+msgstr "请再次输入您的自定义词："
+
+msgid "Please enter your master private key (xprv)."
+msgstr "请输入您的主私钥 (xprv)。"
+
+msgid "Please report this issue manually"
+msgstr "请手动报告此问题"
+
+msgid "Please restart Krypton Wallet to activate the new GUI settings"
+msgstr "请重启 Krypton Wallet 以应用新的界面设置"
+
+msgid "Please save these %1 words on paper (order is important)."
+msgstr "请将这 %1 个单词抄写在纸上（顺序很重要）。"
+
+msgid "Please sign and broadcast the funding transaction."
+msgstr "请签名并广播注资交易。"
+
+msgid "Preimage"
+msgstr "原像"
+
+msgid "Present this transaction to the next cosigner."
+msgstr "请将此交易提交给下一位共同签名人。"
+
+msgid "Present this transaction to the signing wallet."
+msgstr "请将此交易提交给签名钱包。"
+
+msgid "Problem deleting wallet"
+msgstr "删除钱包时出错"
+
+msgid "Problem opening channel"
+msgstr "打开通道时出错"
+
+msgid "Protect secrets from screenshots"
+msgstr "防止截屏泄露敏感信息"
+
+msgid "Protect your wallet"
+msgstr "保护您的钱包"
+
+msgid "Prove you own an address"
+msgstr "证明您拥有某个地址"
+
+msgid "Provider"
+msgstr "提供方"
+
+msgid "Proxy Settings"
+msgstr "代理设置"
+
+msgid "Proxy server:"
+msgstr "代理服务器："
+
+msgid "Proxy settings"
+msgstr "代理设置"
+
+msgid "Proxy type:"
+msgstr "代理类型："
+
+msgid "Pubkey"
+msgstr "公钥"
+
+msgid "PyQt Version"
+msgstr "PyQt 版本"
+
+msgid "Qt Version"
+msgstr "Qt 版本"
+
+msgid "Rate"
+msgstr "费率"
+
+msgid "Really delete this wallet?"
+msgstr "确定删除此钱包？"
+
+msgid "Receive Payment"
+msgstr "收款"
+
+msgid "Receive addresses"
+msgstr "收款地址"
+
+msgid "Received"
+msgstr "已收到"
+
+msgid "Receiving this payment will purchase a Lightning channel from your service provider."
+msgstr "接收此付款将从服务商处购买一条闪电通道。"
+
+msgid "Recipient"
+msgstr "收款方"
+
+msgid "Recipient Pubkey"
+msgstr "收款方公钥"
+
+msgid "Recommended. A single seed phrase protects and restores your KYP."
+msgstr "推荐。一组助记词即可保护并恢复您的 KYP。"
+
+msgid "Recovery cancelled"
+msgstr "恢复已取消"
+
+msgid "Recovery failed"
+msgstr "恢复失败"
+
+msgid "Remaining TX"
+msgstr "剩余交易"
+
+msgid "Remote SCID alias"
+msgstr "远程 SCID 别名"
+
+msgid "Remote node ID"
+msgstr "远程节点 ID"
+
+msgid "Remove..."
+msgstr "移除..."
+
+msgid "Request Force-close"
+msgstr "请求强制关闭"
+
+msgid "Request at least %1 to open a channel just-in-time."
+msgstr "请求至少 %1 以即时开通通道。"
+
+msgid "Request authentication for payments"
+msgstr "付款时要求验证身份"
+
+msgid "Restore an existing wallet from its seed phrase."
+msgstr "通过助记词恢复现有钱包。"
+
+msgid "Restore from an extended public or private key (advanced)."
+msgstr "通过扩展公钥或私钥恢复（高级）。"
+
+msgid "Routing hints"
+msgstr "路由提示"
+
+msgid "SLIP39 seeds can be imported in Krypton Wallet, so that users can access funds locked in other wallets."
+msgstr "可将 SLIP39 助记词导入 Krypton Wallet，以访问其他钱包中的资金。"
+
+msgid "SOCKS4"
+msgstr "SOCKS4"
+
+msgid "SOCKS5/TOR"
+msgstr "SOCKS5/TOR"
+
+msgid "Save Channel Backup"
+msgstr "保存通道备份"
+
+msgid "Save channel backup and force close"
+msgstr "保存通道备份并强制关闭"
+
+msgid "Saved Invoices"
+msgstr "已保存的发票"
+
+msgid "Saved invoices"
+msgstr "已保存的账单"
+
+msgid "Scan a KYP address, a payment request or a PSBT"
+msgstr "扫描 KYP 地址、付款请求或 PSBT"
+
+msgid "Scan a QR code"
+msgstr "扫描二维码"
+
+msgid "Scan a QR code."
+msgstr "扫描二维码。"
+
+msgid "Scan a cosigner master public key"
+msgstr "扫描共同签名人的主公钥"
+
+msgid "Scan a master key"
+msgstr "扫描主密钥"
+
+msgid "Scan a node-id or a connect string"
+msgstr "扫描节点 ID 或连接字符串"
+
+msgid "Scan a private key"
+msgstr "扫描私钥"
+
+msgid "Scan a private key or an address"
+msgstr "扫描私钥或地址"
+
+msgid "Scan an Invoice, an Address, an LNURL, a PSBT or a Channel Backup"
+msgstr "扫描发票、地址、LNURL、PSBT 或通道备份"
+
+msgid "Scan another address"
+msgstr "扫描另一个地址"
+
+msgid "Scan another private key"
+msgstr "扫描另一个私钥"
+
+msgid "Scan to pay with any Krypton wallet"
+msgstr "使用任意 Krypton 钱包扫码付款"
+
+msgid "Scanning for accounts..."
+msgstr "正在扫描账户..."
+
+msgid "Security"
+msgstr "安全"
+
+msgid "Seed Extension"
+msgstr "助记词扩展"
+
+msgid "Seed extension (advanced)"
+msgstr "助记词扩展（高级）"
+
+msgid "Select Swap Provider"
+msgstr "选择兑换服务商"
+
+msgid "Select one of the available swap providers."
+msgstr "请选择一个可用的兑换服务商。"
+
+msgid "Select server"
+msgstr "选择服务器"
+
+msgid "Send KYP"
+msgstr "发送 KYP"
+
+msgid "Sent"
+msgstr "已发送"
+
+msgid "Server Height:"
+msgstr "服务器高度："
+
+msgid "Server Settings"
+msgstr "服务器设置"
+
+msgid "Server and synchronization"
+msgstr "服务器与同步"
+
+msgid "Server fee"
+msgstr "服务器手续费"
+
+msgid "Server settings"
+msgstr "服务器设置"
+
+msgid "Servers"
+msgstr "服务器"
+
+msgid "Several keys are needed to spend, e.g. shared or company funds."
+msgstr "需要多把密钥才能花费，适用于共享或企业资金。"
+
+msgid "Share Transaction"
+msgstr "分享交易"
+
+msgid "Share..."
+msgstr "分享..."
+
+msgid "Short channel ID"
+msgstr "短通道 ID"
+
+msgid "Show"
+msgstr "显示"
+
+msgid "Show Used"
+msgstr "显示已使用"
+
+msgid "Show fiat amounts"
+msgstr "显示法币金额"
+
+msgid "Sign and send on-chain transaction?"
+msgstr "签名并发送链上交易？"
+
+msgid "Sign message?"
+msgstr "签署消息？"
+
+msgid "Sign on-chain transaction?"
+msgstr "签署链上交易？"
+
+msgid "Sign..."
+msgstr "签名..."
+
+msgid "Sign/Verify"
+msgstr "签名/验证"
+
+msgid "Sign/Verify Message"
+msgstr "签名/验证消息"
+
+msgid "Something went wrong while executing Krypton Wallet."
+msgstr "Krypton Wallet 运行时出现问题。"
+
+msgid "Spend unconfirmed"
+msgstr "允许花费未确认资金"
+
+msgid "Start fresh: the app generates a new seed phrase for you to write down."
+msgstr "全新开始：应用会生成新的助记词供您抄写。"
+
+msgid "State"
+msgstr "状态"
+
+msgid "Strength"
+msgstr "强度"
+
+msgid "Strong"
+msgstr "强"
+
+msgid "Success!"
+msgstr "成功！"
+
+msgid "Swap"
+msgstr "兑换"
+
+msgid "Swap cancelled"
+msgstr "兑换已取消"
+
+msgid "Swap failed!"
+msgstr "兑换失败！"
+
+msgid "Swapping lightning funds for onchain funds will increase your capacity to receive lightning payments."
+msgstr "将闪电资金兑换为链上资金可提升接收闪电付款的能力。"
+
+msgid "Sweep key(s)"
+msgstr "转入私钥"
+
+msgid "Sweep transaction"
+msgstr "转入交易"
+
+msgid "Sweep..."
+msgstr "转入..."
+
+msgid "Synchronize labels"
+msgstr "同步标签"
+
+msgid "Tap Receive to get your KYP address and start receiving payments."
+msgstr "点击“接收”获取您的 KYP 地址，开始接收付款。"
+
+msgid "Tap for details"
+msgstr "点击查看详情"
+
+msgid "Tap to show private key"
+msgstr "点击显示私钥"
+
+msgid "Tap to show seed"
+msgstr "点击显示助记词"
+
+msgid "Target total"
+msgstr "目标总额"
+
+msgid "Technical Properties"
+msgstr "技术属性"
+
+msgid "Technical properties"
+msgstr "技术属性"
+
+msgid "Terms of Use"
+msgstr "使用条款"
+
+msgid "The channel you created is not recoverable from seed."
+msgstr "您创建的通道无法通过助记词恢复。"
+
+msgid "The clipboard is empty"
+msgstr "剪贴板为空"
+
+msgid "The maximum withdrawable amount (%1) is larger than what your channels can receive (%2)."
+msgstr "最大可提现金额（%1）超过了您的通道可接收的金额（%2）。"
+
+msgid "The new fee rate needs to be higher than the old fee rate."
+msgstr "新费率必须高于原费率。"
+
+msgid "The new password needs to match the password of any other existing wallet."
+msgstr "新密码必须与其他现有钱包的密码一致。"
+
+msgid "The output value remaining after fee is too low."
+msgstr "扣除手续费后的输出金额过低。"
+
+msgid "The platform QR detection library is not available."
+msgstr "平台二维码识别库不可用。"
+
+msgid "The proposed fee is computed using your fee/vkB settings, applied to the total size of both child and parent transactions. After you broadcast a CPFP transaction, it is normal to see a new unconfirmed transaction in your history."
+msgstr "建议的手续费根据您的 fee/vkB 设置，按子交易和父交易的总大小计算。广播 CPFP 交易后，历史记录中出现一笔新的未确认交易是正常的。"
+
+msgid "There are still channels that are not fully closed"
+msgstr "仍有通道未完全关闭"
+
+msgid "There are still coins present in this wallet. Really delete?"
+msgstr "此钱包中仍有资金，确定删除？"
+
+msgid "There are still unpaid requests. Really delete?"
+msgstr "仍有未付款的请求，确定删除？"
+
+msgid "This address has already been used. For better privacy, do not reuse it for new payments."
+msgstr "此地址已被使用。为保护隐私，请勿在新付款中重复使用。"
+
+msgid "This channel will be usable after %1 confirmations"
+msgstr "此通道将在 %1 次确认后可用"
+
+msgid "This invoice was already paid"
+msgstr "此发票已支付"
+
+msgid "This means that you must save a backup of your wallet every time you create a new channel."
+msgstr "这意味着每次创建新通道时都必须备份钱包。"
+
+msgid "This means your channels cannot be recovered from seed."
+msgstr "这意味着您的通道无法通过助记词恢复。"
+
+msgid "This might cause issues if signing offline."
+msgstr "离线签名时可能会出现问题。"
+
+msgid "This transaction has been replaced or removed and is no longer valid"
+msgstr "此交易已被替换或移除，不再有效"
+
+msgid "This transaction is fully signed, but can only be broadcast after %1 blocks."
+msgstr "此交易已完全签名，但需在 %1 个区块后才能广播。"
+
+msgid "This transaction is fully signed, but has not been broadcast yet."
+msgstr "此交易已完全签名，但尚未广播。"
+
+msgid "This transaction is local to your wallet and locked for the next %1 blocks."
+msgstr "此交易仅存在于本地钱包，并将在接下来 %1 个区块内锁定。"
+
+msgid "This transaction is local to your wallet. It has not been published yet."
+msgstr "此交易仅存在于本地钱包，尚未广播。"
+
+msgid "This transaction is not fully signed and can be signed by this wallet."
+msgstr "此交易未完全签名，可由此钱包签名。"
+
+msgid "This transaction is not fully signed."
+msgstr "此交易未完全签名。"
+
+msgid "This transaction is still unconfirmed."
+msgstr "此交易尚未确认。"
+
+msgid "This transaction requires a higher fee, or it will not be propagated by your current server."
+msgstr "此交易需要更高的手续费，否则当前服务器不会转发它。"
+
+msgid "This transaction should be signed. Present this QR code to the signing device"
+msgstr "此交易需要签名，请将此二维码出示给签名设备"
+
+msgid "This will create a transaction sending all funds associated with the private keys to the current wallet"
+msgstr "这将创建一笔交易，把这些私钥关联的全部资金转入当前钱包"
+
+msgid "This will purge associated transactions from your wallet history."
+msgstr "这将从钱包历史中清除相关交易。"
+
+msgid "Timeout"
+msgstr "超时"
+
+msgid "To access this list from the main screen, press and hold the Receive button"
+msgstr "在主屏幕长按“接收”按钮即可打开此列表"
+
+msgid "To access this list from the main screen, press and hold the Send button"
+msgstr "在主屏幕长按“发送”按钮即可打开此列表"
+
+msgid "To prevent fund losses, please save this backup on another device."
+msgstr "为防止资金损失，请将此备份保存到另一台设备。"
+
+msgid "To prevent that, please save this channel backup."
+msgstr "为避免这种情况，请保存此通道备份。"
+
+msgid "To see the list, press and hold the Receive button."
+msgstr "长按“接收”按钮查看列表。"
+
+msgid "To use biometric authentication you first need to change all wallet passwords to the same password."
+msgstr "要使用生物识别验证，请先将所有钱包的密码改为相同密码。"
+
+msgid "Today"
+msgstr "今天"
+
+msgid "Too little incoming liquidity to satisfy this withdrawal request."
+msgstr "入站流动性不足，无法完成此提现请求。"
+
+msgid "Total"
+msgstr "总计"
+
+msgid "Total amount received {}"
+msgstr "收到总额 {}"
+
+msgid "Total amount sent {}"
+msgstr "发送总额 {}"
+
+msgid "Total balance"
+msgstr "总余额"
+
+msgid "Total balance change: {}"
+msgstr "余额变动：{}"
+
+msgid "Total fee rate"
+msgstr "总费率"
+
+msgid "Total sweep amount"
+msgstr "转入总额"
+
+msgid "Transaction Fee"
+msgstr "交易手续费"
+
+msgid "Transaction created and partially signed by this wallet. Present this QR code to the next co-signer"
+msgstr "交易已创建并由此钱包部分签名，请将此二维码出示给下一位共同签名人"
+
+msgid "Transaction created but not signed by this wallet yet. Sign the transaction and present this QR code to the next co-signer"
+msgstr "交易已创建但此钱包尚未签名。请签名后将此二维码出示给下一位共同签名人"
+
+msgid "Transaction created. Present this QR code to one of the co-cigners or signing devices"
+msgstr "交易已创建，请将此二维码出示给共同签名人或签名设备"
+
+msgid "Transaction created. Present this QR code to the signing device"
+msgstr "交易已创建，请将此二维码出示给签名设备"
+
+msgid "Transaction fee"
+msgstr "交易手续费"
+
+msgid "Transaction fee rate"
+msgstr "交易费率"
+
+msgid "Transaction fee updated."
+msgstr "交易手续费已更新。"
+
+msgid "Transaction is final"
+msgstr "交易已最终确定"
+
+msgid "Transaction is missing info from network"
+msgstr "交易缺少网络信息"
+
+msgid "Transaction is partially signed by this wallet. Present this QR code to the next co-signer"
+msgstr "此钱包已部分签署交易，请将此二维码出示给下一位共同签名人"
+
+msgid "Transaction was broadcast successfully"
+msgstr "交易广播成功"
+
+msgid "Trustedcoin"
+msgstr "Trustedcoin"
+
+msgid "Tx Output"
+msgstr "交易输出"
+
+msgid "Type or paste a KYP address manually"
+msgstr "手动输入或粘贴 KYP 地址"
+
+msgid "Unavailable"
+msgstr "不可用"
+
+msgid "Unfreeze address"
+msgstr "解冻地址"
+
+msgid "Unknown BIP39 wordlist"
+msgstr "未知的 BIP39 词表"
+
+msgid "Unknown invoice"
+msgstr "未知发票"
+
+msgid "Unlock"
+msgstr "解锁"
+
+msgid "Unmatured"
+msgstr "未成熟"
+
+msgid "Unpaid"
+msgstr "未支付"
+
+msgid "Unsupported wallet type"
+msgstr "不支持的钱包类型"
+
+msgid "Use the camera to scan an address or a payment request"
+msgstr "使用相机扫描地址或付款请求"
+
+msgid "Use the password of any existing wallet."
+msgstr "请使用任一现有钱包的密码。"
+
+msgid "User Interface"
+msgstr "用户界面"
+
+msgid "Using different wallet passwords is not supported."
+msgstr "不支持为钱包设置不同的密码。"
+
+msgid "Valid!"
+msgstr "有效！"
+
+msgid "Verify Message"
+msgstr "验证消息"
+
+msgid "Version %1"
+msgstr "版本 %1"
+
+msgid "Version and project links"
+msgstr "版本与项目链接"
+
+msgid "Very Strong"
+msgstr "非常强"
+
+msgid "View"
+msgstr "查看"
+
+msgid "WIF keys are typed in Krypton Wallet, based on script type."
+msgstr "在 Krypton Wallet 中，WIF 私钥按脚本类型区分。"
+
+msgid "Wallet <b>%1</b> requires password to unlock"
+msgstr "钱包 <b>%1</b> 需要密码解锁"
+
+msgid "Wallet balance"
+msgstr "钱包余额"
+
+msgid "Wallet behavior"
+msgstr "钱包行为"
+
+msgid "Wallet details"
+msgstr "钱包详情"
+
+msgid "Wallet unlock required"
+msgstr "需要解锁钱包"
+
+msgid "Warning:"
+msgstr "警告："
+
+msgid "Warning: Some data (prev txs / \"full utxos\") was left out of the QR code as it would not fit."
+msgstr "警告：部分数据（前序交易 / “完整 UTXO”）因容量不足未包含在二维码中。"
+
+msgid "Watch KYP addresses, or sweep existing private keys."
+msgstr "观察 KYP 地址，或转入现有私钥中的资金。"
+
+msgid "Watch only"
+msgstr "仅观察"
+
+msgid "Weak"
+msgstr "弱"
+
+msgid "Welcome to Krypton Wallet"
+msgstr "欢迎使用 Krypton Wallet"
+
+msgid "When you freeze a coin, it will not be used for sending KYP."
+msgstr "冻结币后，它将不会用于发送 KYP。"
+
+msgid "When you freeze an address, the funds in that address will not be used for sending KYP."
+msgstr "冻结地址后，该地址中的资金将不会用于发送 KYP。"
+
+msgid "Withdraw..."
+msgstr "提现..."
+
+msgid "Within one week"
+msgstr "一周内"
+
+msgid "You can add multiple, each on a separate line."
+msgstr "可添加多个，每行一个。"
+
+msgid "You can also enter a public key (xpub) here, but be aware you will then create a watch-only wallet if all cosigners are added using public keys"
+msgstr "也可在此输入公钥 (xpub)，但如果所有共同签名人都使用公钥添加，将创建仅观察钱包"
+
+msgid "You can bump its fee to speed up its confirmation, or cancel this transaction."
+msgstr "您可以提高手续费以加快确认，或取消此交易。"
+
+msgid "You can bump its fee to speed up its confirmation."
+msgstr "您可以提高手续费以加快确认。"
+
+msgid "You can receive"
+msgstr "可接收"
+
+msgid "You can send"
+msgstr "可发送"
+
+msgid "You currently have recoverable channels setting disabled."
+msgstr "您当前关闭了可恢复通道设置。"
+
+msgid "You do not have enough on-chain funds to protect your Lightning channels."
+msgstr "您的链上资金不足以保护闪电通道。"
+
+msgid "You don't have channels with enough inbound liquidity to receive this payment."
+msgstr "您的通道入站流动性不足，无法接收此付款。"
+
+msgid "You have %1 open channels"
+msgstr "您有 %1 个已打开的通道"
+
+msgid "You have to unlock any existing wallet first before creating a new wallet."
+msgstr "创建新钱包前，请先解锁任一现有钱包。"
+
+msgid "You may need to do a submarine swap to increase your incoming liquidity."
+msgstr "您可能需要进行潜艇兑换以增加入站流动性。"
+
+msgid "You need to use the password of any other existing wallet."
+msgstr "您需要使用其他现有钱包的密码。"
+
+msgid "You receive"
+msgstr "您收到"
+
+msgid "You send"
+msgstr "您发送"
+
+msgid "You should have at least %1 on-chain in order to be able to sweep channel outputs."
+msgstr "您应至少持有 %1 的链上资金，才能转出通道输出。"
+
+msgid "You still need to sign and broadcast this transaction."
+msgstr "您仍需签名并广播此交易。"
+
+msgid "Your addresses and coins"
+msgstr "您的地址和币"
+
+msgid "Your channels cannot be recovered from seed, because they were created with an old version of Electrum."
+msgstr "您的通道是用旧版本创建的，无法通过助记词恢复。"
+
+msgid "Your channels cannot be recovered from seed."
+msgstr "您的通道无法通过助记词恢复。"
+
+msgid "Your wallet is not connected to a Krypton server. The displayed balance may be outdated."
+msgstr "您的钱包未连接到 Krypton 服务器，显示的余额可能已过时。"
+
+msgid "Your wallet is not synchronized. The displayed balance may be inaccurate."
+msgstr "您的钱包尚未同步，显示的余额可能不准确。"
+
+msgid "about 1 day"
+msgstr "约 1 天"
+
+msgid "about 1 hour"
+msgstr "约 1 小时"
+
+msgid "about 1 month"
+msgstr "约 1 个月"
+
+msgid "about 1 year"
+msgstr "约 1 年"
+
+msgid "about {} days"
+msgstr "约 {} 天"
+
+msgid "about {} hours"
+msgstr "约 {} 小时"
+
+msgid "about {} minutes"
+msgstr "约 {} 分钟"
+
+msgid "about {} months"
+msgstr "约 {} 个月"
+
+msgid "accounting"
+msgstr "记账"
+
+msgid "address already in wallet"
+msgstr "地址已在钱包中"
+
+msgid "address unknown"
+msgstr "地址未知"
+
+msgid "any amount"
+msgstr "任意金额"
+
+msgid "below relay fee"
+msgstr "低于中继费用"
+
+msgid "billing"
+msgstr "计费"
+
+msgid "broadcast successfully"
+msgstr "广播成功"
+
+msgid "broadcasting"
+msgstr "正在广播"
+
+msgid "derivation path"
+msgstr "派生路径"
+
+msgid "disabled"
+msgstr "已停用"
+
+msgid "disabled (can sign without server)"
+msgstr "已停用（无需服务器即可签名）"
+
+msgid "enabled"
+msgstr "已启用"
+
+msgid "high fee rate"
+msgstr "费率过高"
+
+msgid "high fee ratio"
+msgstr "手续费占比过高"
+
+msgid "imported"
+msgstr "已导入"
+
+msgid "in {}"
+msgstr "{}后"
+
+msgid "in {} blocks"
+msgstr "{} 个区块后"
+
+msgid "legacy (p2pkh)"
+msgstr "传统 (p2pkh)"
+
+msgid "legacy multisig (p2sh)"
+msgstr "传统多签 (p2sh)"
+
+msgid "less than a minute"
+msgstr "不到一分钟"
+
+msgid "mine"
+msgstr "我的"
+
+msgid "n/a (channel not open)"
+msgstr "不适用（通道未打开）"
+
+msgid "n/a (frozen)"
+msgstr "不适用（已冻结）"
+
+msgid "native segwit (p2wpkh)"
+msgstr "原生隔离见证 (p2wpkh)"
+
+msgid "native segwit multisig (p2wsh)"
+msgstr "原生隔离见证多签 (p2wsh)"
+
+msgid "not specified"
+msgstr "未指定"
+
+msgid "on-chain"
+msgstr "链上"
+
+msgid "over {} years"
+msgstr "超过 {} 年"
+
+msgid "p2sh-segwit multisig (p2wsh-p2sh)"
+msgstr "兼容隔离见证多签 (p2wsh-p2sh)"
+
+msgid "received {}"
+msgstr "已收到 {}"
+
+msgid "removed"
+msgstr "已移除"
+
+msgid "reserve"
+msgstr "储备"
+
+msgid "script type"
+msgstr "脚本类型"
+
+msgid "search"
+msgstr "搜索"
+
+msgid "sent {}"
+msgstr "已发送 {}"
+
+msgid "unknown amount"
+msgstr "金额未知"
+
+msgid "unspecified"
+msgstr "未指定"
+
+msgid "waiting for confirmation"
+msgstr "等待确认"
+
+msgid "wrapped segwit (p2wpkh-p2sh)"
+msgstr "兼容隔离见证 (p2wpkh-p2sh)"
+
+msgid "{} ago"
+msgstr "{}前"
+
+msgid "{} new transactions:"
+msgstr "{} 笔新交易："
+
+msgid "{} seconds"
+msgstr "{} 秒"

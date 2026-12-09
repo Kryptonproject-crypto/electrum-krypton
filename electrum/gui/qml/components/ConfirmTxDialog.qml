@@ -68,7 +68,7 @@ ElDialog {
                     id: amountLabel
                     Layout.columnSpan: 2
                     text: qsTr('Amount to send')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 DialogHighlightPane {
@@ -119,7 +119,7 @@ ElDialog {
                 Label {
                     Layout.columnSpan: 2
                     text: qsTr('Fee')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 DialogHighlightPane {
@@ -135,7 +135,7 @@ ElDialog {
                         Label {
                             visible: !finalizer.extraFee.isEmpty
                             text: qsTr('Extra fee')
-                            color: Material.accentColor
+                            color: constants.mutedForeground
                         }
 
                         FormattedAmount {
@@ -282,6 +282,7 @@ ElDialog {
                 text: (Daemon.currentWallet.isWatchOnly || !Daemon.currentWallet.canSignWithoutCosigner)
                         ? qsTr('Finalize...')
                         : qsTr('Pay...')
+                primary: true
                 icon.source: '../../icons/confirmed.png'
                 enabled: finalizer.valid
                 onClicked: doAccept()

@@ -36,210 +36,247 @@ Pane {
         Flickable {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            Layout.topMargin: constants.paddingLarge
-            Layout.leftMargin: constants.paddingLarge
-            Layout.rightMargin: constants.paddingLarge
 
-            contentHeight: contentLayout.height
+            contentHeight: contentLayout.implicitHeight + 2 * constants.paddingLarge
             clip: true
             interactive: height < contentHeight
+            boundsBehavior: Flickable.StopAtBounds
 
-            GridLayout {
+            ColumnLayout {
                 id: contentLayout
-                width: parent.width
-                columns: 2
-                Heading {
-                    Layout.columnSpan: 2
-                    text: qsTr('On-chain')
-                }
-                Label {
-                    text: qsTr('Network') + ':'
-                    color: Material.accentColor
-                }
-                Label {
-                    text: Network.networkName
-                }
-                Label {
-                    text: qsTr('Status') + ':'
-                    color: Material.accentColor
-                }
-                Label {
-                    text: Network.status
-                }
-                Label {
-                    text: qsTr('Server') + ':'
-                    color: Material.accentColor
-                }
-                Label {
-                    text: Network.serverWithStatus
-                    wrapMode: Text.WrapAnywhere
+                x: constants.paddingLarge
+                y: constants.paddingLarge
+                width: parent.width - 2 * constants.paddingLarge
+                spacing: constants.paddingSmall
+
+                // status hero card
+                Rectangle {
                     Layout.fillWidth: true
-                }
-                Label {
-                    text: qsTr('Local Height:');
-                    color: Material.accentColor
-                }
-                Label {
-                    text: Network.height
-                }
-                Label {
-                    text: qsTr('Server Height:');
-                    color: Material.accentColor
-                    visible: Network.serverHeight != 0 && Network.serverHeight != Network.height
-                }
-                Label {
-                    text: Network.serverHeight + " " + (Network.serverHeight < Network.height ? "(lagging)" : "(syncing...)")
-                    visible: Network.serverHeight != 0 && Network.serverHeight != Network.height
-                }
-                Label {
-                    text: qsTr('Chain tips:');
-                    color: Material.accentColor
-                    visible: opacity > 0
-                    opacity: Network.chaintips > 1 ? 1 : 0
-                    Behavior on opacity { NumberAnimation { duration: 1000 } }
-                }
-                RowLayout {
-                    visible: opacity > 0
-                    opacity: Network.chaintips > 1 ? 1 : 0
-                    Behavior on opacity { NumberAnimation { duration: 1000 } }
-                    OnchainNetworkStatusIndicator {
-                        sourceSize.width: constants.iconSizeSmall
-                        sourceSize.height: constants.iconSizeSmall
+                    implicitHeight: statusLayout.implicitHeight + 2 * constants.paddingXLarge
+                    radius: constants.cardRadius
+                    gradient: Gradient {
+                        orientation: Gradient.Horizontal
+                        GradientStop { position: 0.0; color: '#0a7fd6' }
+                        GradientStop { position: 0.55; color: '#2c55ee' }
+                        GradientStop { position: 1.0; color: '#5410e0' }
                     }
-                    Label {
-                        text: Network.chaintips
-                    }
-                }
-                Heading {
-                    Layout.columnSpan: 2
-                    text: qsTr('Mempool fees')
-                }
-                Item {
-                    id: histogramRoot
-                    Layout.columnSpan: 2
-                    Layout.fillWidth: true
-                    implicitHeight: histogramLayout.height
 
                     ColumnLayout {
-                        id: histogramLayout
-                        width: parent.width
-                        spacing: 0
-                        RowLayout {
-                            Layout.fillWidth: true
-                            height: 28
-                            spacing: 0
-                            Repeater {
-                                model: Network.feeHistogram.histogram
-                                Rectangle {
-                                    Layout.preferredWidth: 300 * (modelData[1] / Network.feeHistogram.total)
-                                    Layout.fillWidth: true
-                                    height: parent.height
-                                    color: _getFeerateColor(modelData[0])
-                                    ToolTip.text: (qsTr("%1 around depth %2")
-                                        .arg(modelData[0] + " " + UI_UNIT_NAME.FEERATE_SAT_PER_VB)
-                                        .arg((modelData[2]/1000000).toFixed(2) + " " + UI_UNIT_NAME.MEMPOOL_MB)
-                                    )
-                                    ToolTip.visible: ma.containsMouse
-                                    MouseArea {
-                                        id: ma
-                                        anchors.fill: parent
-                                        hoverEnabled: true
-                                    }
-                                }
-                            }
-                        }
-                        RowLayout {
-                            Layout.fillWidth: true
-                            height: 3
-                            spacing: 0
+                        id: statusLayout
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.leftMargin: constants.paddingXLarge
+                        anchors.rightMargin: constants.paddingXLarge
+                        spacing: constants.paddingXSmall
 
-                            Repeater {
-                                model: Network.feeHistogram.total / 1000000
-                                RowLayout {
-                                    height: parent.height
-                                    spacing: 0
-                                    Rectangle {
-                                        Layout.preferredWidth: 1
-                                        Layout.fillWidth: false
-                                        height: parent.height
-                                        width: 1
-                                        color: 'white'
-                                    }
-                                    Item {
-                                        Layout.fillWidth: true
-                                        Layout.preferredHeight: parent.height
-                                    }
-                                }
-                            }
-                            Rectangle {
-                                Layout.preferredWidth: 1
-                                Layout.fillWidth: false
-                                height: parent.height
-                                width: 1
-                                color: 'white'
-                            }
-                        }
                         RowLayout {
-                            Layout.fillWidth: true
-                            Label {
-                                text: '<-- ' + Math.ceil(Network.feeHistogram.max_fee) + " " + UI_UNIT_NAME.FEERATE_SAT_PER_VB
-                                font.pixelSize: constants.fontSizeXSmall
-                                color: Material.accentColor
+                            spacing: constants.paddingSmall
+                            Rectangle {
+                                Layout.preferredWidth: 10
+                                Layout.preferredHeight: 10
+                                radius: 5
+                                color: Network.isConnected ? constants.colorCredit : constants.colorDebit
                             }
                             Label {
                                 Layout.fillWidth: true
-                                horizontalAlignment: Text.AlignRight
-                                text: Math.floor(Network.feeHistogram.min_fee) + " " + UI_UNIT_NAME.FEERATE_SAT_PER_VB + ' -->'
-                                font.pixelSize: constants.fontSizeXSmall
-                                color: Material.accentColor
+                                text: Network.status
+                                font.pixelSize: constants.fontSizeSmall
+                                font.bold: true
+                                font.capitalization: Font.AllUppercase
+                                font.letterSpacing: 1.2
+                                color: '#e6ffffff'
+                                elide: Text.ElideRight
                             }
+                        }
+                        Label {
+                            text: Network.height
+                            font.pixelSize: constants.fontSizeXXLarge + 6
+                            font.bold: true
+                            color: '#ffffff'
+                        }
+                        Label {
+                            text: qsTr('Block height') + ' · ' + Network.networkName
+                            font.pixelSize: constants.fontSizeSmall
+                            color: '#ccffffff'
                         }
                     }
                 }
 
-                Heading {
-                    Layout.columnSpan: 2
-                    text: qsTr('Proxy')
-                }
+                SettingsCard {
+                    title: qsTr('Server')
 
-                Label {
-                    text: qsTr('Proxy') + ':'
-                    color: Material.accentColor
-                }
-                Label {
-                    text: Network.proxy.enabled ? qsTr('enabled') : qsTr('disabled')
-                }
-
-                Label {
-                    visible: Network.proxy.enabled
-                    text: qsTr('Proxy server:');
-                    color: Material.accentColor
-                }
-                Label {
-                    visible: Network.proxy.enabled
-                    text: Network.proxy.host ? Network.proxy.host + ':' + Network.proxy.port : ''
-                }
-
-                Label {
-                    visible: Network.proxy.enabled
-                    text: qsTr('Proxy type:');
-                    color: Material.accentColor
-                }
-                RowLayout {
-                    Image {
-                        visible: Network.isProxyTor
-                        Layout.preferredWidth: constants.iconSizeMedium
-                        Layout.preferredHeight: constants.iconSizeMedium
-                        source: '../../icons/tor_logo.png'
+                    SettingsRow {
+                        text: Network.serverWithStatus
+                        description: Network.autoConnect ? qsTr('Auto-connect') : qsTr('Manual server selection')
+                        OnchainNetworkStatusIndicator {
+                            width: constants.iconSizeMedium
+                            height: constants.iconSizeMedium
+                        }
                     }
-                    Label {
+                    SettingsRow {
+                        visible: Network.serverHeight != 0 && Network.serverHeight != Network.height
+                        text: qsTr('Server Height:').replace(/\s*:\s*$/, '')
+                        Label {
+                            text: Network.serverHeight + ' ' + (Network.serverHeight < Network.height ? qsTr('(lagging)') : qsTr('(syncing...)'))
+                            color: constants.mutedForeground
+                            rightPadding: constants.paddingSmall
+                        }
+                    }
+                    SettingsRow {
+                        visible: Network.chaintips > 1
+                        text: qsTr('Chain tips:').replace(/\s*:\s*$/, '')
+                        Label {
+                            text: Network.chaintips
+                            color: constants.mutedForeground
+                            rightPadding: constants.paddingSmall
+                        }
+                    }
+                }
+
+                SettingsCard {
+                    title: qsTr('Mempool fees')
+
+                    Item {
+                        Layout.fillWidth: true
+                        implicitHeight: (Network.feeHistogram.total > 0 ? histogramRoot.implicitHeight : noFeeData.implicitHeight) + 2 * constants.paddingLarge
+
+                        Label {
+                            id: noFeeData
+                            visible: !(Network.feeHistogram.total > 0)
+                            x: constants.paddingLarge
+                            y: constants.paddingLarge
+                            width: parent.width - 2 * constants.paddingLarge
+                            text: qsTr('No transactions waiting in the mempool')
+                            wrapMode: Text.Wrap
+                            color: constants.mutedForeground
+                        }
+
+                        Item {
+                            x: constants.paddingLarge
+                            y: constants.paddingLarge
+                            width: parent.width - 2 * constants.paddingLarge
+                            visible: Network.feeHistogram.total > 0
+                            Item {
+                                id: histogramRoot
+                                width: parent.width
+                                implicitHeight: histogramLayout.height
+
+                                ColumnLayout {
+                                    id: histogramLayout
+                                    width: parent.width
+                                    spacing: 0
+                                    RowLayout {
+                                        Layout.fillWidth: true
+                                        height: 28
+                                        spacing: 0
+                                        Repeater {
+                                            model: Network.feeHistogram.histogram
+                                            Rectangle {
+                                                Layout.preferredWidth: 300 * (modelData[1] / Network.feeHistogram.total)
+                                                Layout.fillWidth: true
+                                                height: parent.height
+                                                color: _getFeerateColor(modelData[0])
+                                                ToolTip.text: (qsTr("%1 around depth %2")
+                                                    .arg(modelData[0] + " " + UI_UNIT_NAME.FEERATE_SAT_PER_VB)
+                                                    .arg((modelData[2]/1000000).toFixed(2) + " " + UI_UNIT_NAME.MEMPOOL_MB)
+                                                )
+                                                ToolTip.visible: ma.containsMouse
+                                                MouseArea {
+                                                    id: ma
+                                                    anchors.fill: parent
+                                                    hoverEnabled: true
+                                                }
+                                            }
+                                        }
+                                    }
+                                    RowLayout {
+                                        Layout.fillWidth: true
+                                        height: 3
+                                        spacing: 0
+
+                                        Repeater {
+                                            model: Network.feeHistogram.total / 1000000
+                                            RowLayout {
+                                                height: parent.height
+                                                spacing: 0
+                                                Rectangle {
+                                                    Layout.preferredWidth: 1
+                                                    Layout.fillWidth: false
+                                                    height: parent.height
+                                                    width: 1
+                                                    color: 'white'
+                                                }
+                                                Item {
+                                                    Layout.fillWidth: true
+                                                    Layout.preferredHeight: parent.height
+                                                }
+                                            }
+                                        }
+                                        Rectangle {
+                                            Layout.preferredWidth: 1
+                                            Layout.fillWidth: false
+                                            height: parent.height
+                                            width: 1
+                                            color: 'white'
+                                        }
+                                    }
+                                    RowLayout {
+                                        Layout.fillWidth: true
+                                        Label {
+                                            text: '← ' + Math.ceil(Network.feeHistogram.max_fee) + " " + UI_UNIT_NAME.FEERATE_SAT_PER_VB
+                                            font.pixelSize: constants.fontSizeXSmall
+                                            color: constants.mutedForeground
+                                        }
+                                        Label {
+                                            Layout.fillWidth: true
+                                            horizontalAlignment: Text.AlignRight
+                                            text: Math.floor(Network.feeHistogram.min_fee) + " " + UI_UNIT_NAME.FEERATE_SAT_PER_VB + ' →'
+                                            font.pixelSize: constants.fontSizeXSmall
+                                            color: constants.mutedForeground
+                                        }
+                                    }
+                                }
+                            }
+
+                        }
+                    }
+                }
+
+                SettingsCard {
+                    title: qsTr('Proxy')
+
+                    SettingsRow {
+                        text: qsTr('Proxy')
+                        Label {
+                            text: Network.proxy.enabled ? qsTr('enabled') : qsTr('disabled')
+                            color: Network.proxy.enabled ? constants.colorCredit : constants.mutedForeground
+                            rightPadding: constants.paddingSmall
+                        }
+                    }
+                    SettingsRow {
                         visible: Network.proxy.enabled
-                        text: Network.isProxyTor ? 'TOR' : (Network.proxy.mode || '')
+                        text: qsTr('Proxy server:').replace(/\s*:\s*$/, '')
+                        description: Network.proxy.host ? Network.proxy.host + ':' + Network.proxy.port : ''
+                    }
+                    SettingsRow {
+                        visible: Network.proxy.enabled
+                        text: qsTr('Proxy type:').replace(/\s*:\s*$/, '')
+                        RowLayout {
+                            Image {
+                                visible: Network.isProxyTor
+                                Layout.preferredWidth: constants.iconSizeMedium
+                                Layout.preferredHeight: constants.iconSizeMedium
+                                source: '../../icons/tor_logo.png'
+                            }
+                            Label {
+                                text: Network.isProxyTor ? 'TOR' : (Network.proxy.mode || '')
+                                rightPadding: constants.paddingSmall
+                            }
+                        }
                     }
                 }
-
             }
-
         }
 
         ButtonContainer {

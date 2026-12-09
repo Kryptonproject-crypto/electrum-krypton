@@ -6,11 +6,22 @@ import QtQuick.Controls.Material
 ItemDelegate {
     id: root
 
-    height: item.height
+    height: item.height + 2 * constants.paddingSmall + 6
     width: ListView.view.width
     font.pixelSize: constants.fontSizeSmall // set default font size for child controls
 
     highlighted: ListView.isCurrentItem
+
+    // card, Krypton style
+    leftInset: constants.paddingLarge
+    rightInset: constants.paddingLarge
+    topInset: 3
+    bottomInset: 3
+    background: Rectangle {
+        radius: constants.paddingMedium
+        color: root.down || root.highlighted ? constants.brandSurfaceHigh : constants.brandSurface
+        border.color: root.highlighted ? constants.brandCyan : constants.brandOutline
+    }
 
     function getKey() {
         return model.key
@@ -22,8 +33,9 @@ ItemDelegate {
         anchors {
             left: parent.left
             right: parent.right
-            leftMargin: constants.paddingSmall
-            rightMargin: constants.paddingSmall
+            verticalCenter: parent.verticalCenter
+            leftMargin: constants.paddingLarge + constants.paddingMedium
+            rightMargin: constants.paddingLarge + constants.paddingMedium
         }
 
         columns: 2
@@ -41,7 +53,9 @@ ItemDelegate {
             Layout.preferredHeight: constants.iconSizeLarge
             source: model.is_lightning
                 ? "../../../icons/lightning.png"
-                : "../../../icons/bitcoin.png"
+                : "../../../icons/krypton_logo.png"
+            sourceSize.width: 64
+            sourceSize.height: 64
 
             Image {
                 visible: model.onchain_fallback
@@ -77,9 +91,9 @@ ItemDelegate {
                     ? ''
                     : model.amount.isMax
                         ? 'MAX'
-                        : Config.formatSats(model.amount)
+                        : constants.trimAmount(Config.formatSats(model.amount))
                 font.pixelSize: constants.fontSizeMedium
-                font.family: FixedFont
+                font.bold: true
             }
 
             Label {
@@ -142,10 +156,10 @@ ItemDelegate {
     Connections {
         target: Config
         function onBaseUnitChanged() {
-            amount.text = model.amount.isEmpty ? '' : Config.formatSats(model.amount)
+            amount.text = model.amount.isEmpty ? '' : constants.trimAmount(Config.formatSats(model.amount))
         }
         function onThousandsSeparatorChanged() {
-            amount.text = model.amount.isEmpty ? '' : Config.formatSats(model.amount)
+            amount.text = model.amount.isEmpty ? '' : constants.trimAmount(Config.formatSats(model.amount))
         }
     }
     Connections {

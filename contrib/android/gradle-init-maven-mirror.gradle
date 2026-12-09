@@ -1,0 +1,30 @@
+// Krypton: Gradle init script, installed into ~/.gradle/init.d by make_apk.sh.
+//
+// Maven Central (repo.maven.apache.org / repo1.maven.org) rate-limits CI runners
+// and answers "429 Too Many Requests", which fails the build. Every repository
+// pointing to Maven Central is redirected to Google's official Maven Central mirror.
+
+def MIRROR = 'https://maven-central.storage-download.googleapis.com/maven2/'
+
+def redirect = { RepositoryHandler repos ->
+    repos.withType(MavenArtifactRepository).configureEach { repo ->
+        def u = repo.url.toString()
+        if (u.contains('repo.maven.apache.org') || u.contains('repo1.maven.org')) {
+            repo.url = MIRROR
+        }
+    }
+}
+
+settingsEvaluated { settings ->
+    redirect(settings.pluginManagement.repositories)
+    try {
+        redirect(settings.dependencyResolutionManagement.repositories)
+    } catch (Throwable ignored) {
+        // Gradle < 6.8 has no dependencyResolutionManagement
+    }
+}
+
+allprojects {
+    redirect(buildscript.repositories)
+    redirect(repositories)
+}

@@ -46,7 +46,7 @@ ElDialog {
                     Layout.fillWidth: true
                     visible: channeldetails.name
                     text: qsTr('Channel name')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 Label {
@@ -57,7 +57,7 @@ ElDialog {
 
                 Label {
                     text: qsTr('Short channel ID')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 Label {
@@ -67,7 +67,7 @@ ElDialog {
                 Label {
                     text: qsTr('Remote node ID')
                     Layout.columnSpan: 2
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 DialogHighlightPane {
@@ -97,7 +97,7 @@ ElDialog {
                 Label {
                     text: qsTr('Choose closing method')
                     Layout.columnSpan: 2
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
 
                 ColumnLayout {

@@ -46,6 +46,16 @@ Dialog {
         color: "#aa000000"
     }
 
+    // Krypton style: navy card with a thin outline, instead of Material grey
+    // (full-screen dialogs get square corners and no outline)
+    readonly property bool _fullscreen: parent ? width >= parent.width - 1 : false
+    background: Rectangle {
+        color: constants.dialogColor
+        radius: abstractdialog._fullscreen ? 0 : constants.cardRadius
+        border.color: constants.brandOutline
+        border.width: abstractdialog._fullscreen ? 0 : 1
+    }
+
     closePolicy: allowClose
         ? Popup.CloseOnEscape | Popup.CloseOnPressOutside
         : Popup.NoAutoClose
@@ -80,14 +90,25 @@ Dialog {
         RowLayout {
             spacing: 0
 
-            Image {
+            // icon in a soft brand-tinted circle
+            Rectangle {
                 visible: iconSource
-                source: iconSource
                 Layout.preferredWidth: constants.iconSizeXLarge
                 Layout.preferredHeight: constants.iconSizeXLarge
-                Layout.leftMargin: constants.paddingMedium
+                Layout.leftMargin: constants.paddingLarge
                 Layout.topMargin: constants.paddingMedium
                 Layout.bottomMargin: constants.paddingMedium
+                radius: width / 2
+                color: constants.colorAlpha(constants.brandBlue, 0.15)
+                border.color: constants.colorAlpha(constants.brandCyan, 0.35)
+                Image {
+                    anchors.centerIn: parent
+                    width: parent.width * 0.6
+                    height: width
+                    sourceSize.width: width * 2
+                    sourceSize.height: height * 2
+                    source: iconSource
+                }
             }
 
             Label {
@@ -95,21 +116,30 @@ Dialog {
                 wrapMode: Text.Wrap
                 elide: Label.ElideRight
                 Layout.fillWidth: true
-                leftPadding: constants.paddingXLarge
+                leftPadding: iconSource ? constants.paddingMedium : constants.paddingXLarge
                 topPadding: constants.paddingXLarge
                 bottomPadding: constants.paddingXLarge
                 rightPadding: constants.paddingXLarge
                 font.bold: true
-                font.pixelSize: constants.fontSizeMedium
+                font.pixelSize: constants.fontSizeLarge
+                color: constants.brandText
             }
         }
 
+        // brand gradient rule under the title, as in the whitepaper
         Rectangle {
             Layout.fillWidth: true
-            Layout.leftMargin: constants.paddingSmall
-            Layout.rightMargin: constants.paddingSmall
+            Layout.leftMargin: constants.paddingXLarge
+            Layout.rightMargin: constants.paddingXLarge
             Layout.preferredHeight: 2
-            color: constants.darkerDialogBackground
+            radius: 1
+            opacity: 0.8
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+                GradientStop { position: 0.0; color: constants.brandCyan }
+                GradientStop { position: 0.5; color: constants.brandBlue }
+                GradientStop { position: 1.0; color: constants.brandViolet }
+            }
         }
     }
 

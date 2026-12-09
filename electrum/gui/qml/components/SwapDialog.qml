@@ -59,7 +59,7 @@ ElDialog {
                     Layout.preferredWidth: 1
                     Layout.fillWidth: true
                     text: qsTr('You send')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
                 Image {
                     Layout.preferredWidth: constants.iconSizeSmall
@@ -91,7 +91,7 @@ ElDialog {
                     Layout.preferredWidth: 1
                     Layout.fillWidth: true
                     text: qsTr('You receive')
-                    color: Material.accentColor
+                    color: constants.mutedForeground
                 }
                 Image {
                     Layout.preferredWidth: constants.iconSizeSmall
@@ -120,7 +120,7 @@ ElDialog {
                 Layout.preferredWidth: 1
                 Layout.fillWidth: true
                 text: qsTr('Server fee')
-                color: Material.accentColor
+                color: constants.mutedForeground
             }
 
             RowLayout {
@@ -145,7 +145,7 @@ ElDialog {
                 Layout.preferredWidth: 1
                 Layout.fillWidth: true
                 text: qsTr('Mining fee')
-                color: Material.accentColor
+                color: constants.mutedForeground
             }
 
             RowLayout {
@@ -241,14 +241,14 @@ ElDialog {
             Label {
                 text: '<-- ' + qsTr('Add receiving capacity')
                 font.pixelSize: constants.fontSizeXSmall
-                color: Material.accentColor
+                color: constants.mutedForeground
             }
             Label {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignRight
                 text: qsTr('Add sending capacity') + ' -->'
                 font.pixelSize: constants.fontSizeXSmall
-                color: Material.accentColor
+                color: constants.mutedForeground
             }
         }
 

@@ -17,32 +17,39 @@ WizardComponent {
 
     ColumnLayout {
         width: parent.width
+        spacing: constants.paddingMedium
 
         Label {
             Layout.fillWidth: true
+            Layout.bottomMargin: constants.paddingSmall
             wrapMode: Text.Wrap
-            text: qsTr('Do you want to create a new seed, restore using an existing seed, or restore from master key?')
+            font.pixelSize: constants.fontSizeLarge
+            font.bold: true
+            text: qsTr('How do you want to set up this wallet?')
         }
-        ElRadioButton {
+        OptionCard {
             Layout.fillWidth: true
             ButtonGroup.group: keystoregroup
             property string keystoretype: 'createseed'
             checked: true
             text: qsTr('Create a new seed')
+            description: qsTr('Start fresh: the app generates a new seed phrase for you to write down.')
         }
-        ElRadioButton {
+        OptionCard {
             Layout.fillWidth: true
             ButtonGroup.group: keystoregroup
             property string keystoretype: 'haveseed'
             text: qsTr('I already have a seed')
+            description: qsTr('Restore an existing wallet from its seed phrase.')
         }
-        ElRadioButton {
+        OptionCard {
             Layout.fillWidth: true
             ButtonGroup.group: keystoregroup
             property string keystoretype: 'masterkey'
             text: qsTr('Use a master key')
+            description: qsTr('Restore from an extended public or private key (advanced).')
         }
-        ElRadioButton {
+        OptionCard {
             Layout.fillWidth: true
             enabled: false
             visible: false

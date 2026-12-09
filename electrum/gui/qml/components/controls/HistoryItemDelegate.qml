@@ -37,10 +37,17 @@ Item {
         spacing: 0
 
         ItemDelegate {
+            id: itemDelegate
             Layout.fillWidth: true
-            Layout.preferredHeight: txinfo.height
-            // suppress Material press overlay, it flickers on rows during touch scroll
-            background: null
+            Layout.leftMargin: constants.paddingLarge
+            Layout.rightMargin: constants.paddingLarge
+            Layout.preferredHeight: txinfo.height + 2 * constants.paddingMedium
+
+            // plain card; the Material press ripple flickers on rows during touch scroll
+            background: Rectangle {
+                radius: constants.paddingMedium
+                color: itemDelegate.down ? constants.brandSurfaceHigh : constants.brandSurface
+            }
 
             onClicked: {
                 if (model.lightning) {
@@ -58,99 +65,144 @@ Item {
                 }
             }
 
-            GridLayout {
+            RowLayout {
                 id: txinfo
-                columns: 3
+                x: constants.paddingMedium
+                y: constants.paddingMedium
+                width: itemDelegate.width - 2 * constants.paddingMedium
+                spacing: constants.paddingMedium
 
-                x: constants.paddingSmall
-                width: delegate.width - 2*constants.paddingSmall
+                readonly property bool incoming: model.value.satsInt >= 0
+                readonly property color directionColor: incoming ? constants.colorCredit : constants.colorDebit
 
-                Item { Layout.columnSpan: 3; Layout.preferredWidth: 1; Layout.preferredHeight: constants.paddingSmall }
-
-                Image {
-                    readonly property variant tx_icons : [
-                        '../../../icons/unconfirmed.png',
-                        '../../../icons/clock1.png',
-                        '../../../icons/clock2.png',
-                        '../../../icons/clock3.png',
-                        '../../../icons/clock4.png',
-                        '../../../icons/clock5.png',
-                        '../../../icons/confirmed_bw.png'
-                    ]
-
-                    Layout.preferredWidth: constants.iconSizeLarge
-                    Layout.preferredHeight: constants.iconSizeLarge
+                // direction badge, with the confirmation status in the corner
+                Item {
+                    Layout.preferredWidth: 40
+                    Layout.preferredHeight: 40
                     Layout.alignment: Qt.AlignVCenter
-                    Layout.rowSpan: 2
-                    sourceSize.width: constants.iconSizeLarge
-                    sourceSize.height: constants.iconSizeLarge
-                    source: model.lightning
-                        ? '../../../icons/lightning.png'
-                        : model.complete && model.section != 'local'
-                            ? tx_icons[Math.min(6,model.confirmations)]
-                            : '../../../icons/offline_tx.png'
-                }
 
-                Label {
-                    Layout.fillWidth: true
-                    font.pixelSize: model.label !== '' ? constants.fontSizeLarge : constants.fontSizeMedium
-                    text: model.label !== '' ? model.label : qsTr('<no label>')
-                    color: model.label !== '' ? Material.foreground : constants.mutedForeground
-                    wrapMode: Text.Wrap
-                    maximumLineCount: 2
-                    elide: Text.ElideRight
-                }
-                Label {
-                    id: valueLabel
-                    font.family: FixedFont
-                    font.pixelSize: constants.fontSizeMedium
-                    Layout.alignment: Qt.AlignRight
-                    font.bold: true
-                    color: model.value.satsInt >= 0 ? constants.colorCredit : constants.colorDebit
-
-                    function updateText() {
-                        text = Config.formatSats(model.value)
+                    Rectangle {
+                        anchors.fill: parent
+                        radius: width / 2
+                        color: constants.colorAlpha(txinfo.directionColor, 0.14)
                     }
-                    Component.onCompleted: updateText()
-                }
-                Label {
-                    font.pixelSize: constants.fontSizeSmall
-                    text: model.date ? model.date : ''
-                    color: constants.mutedForeground
-                }
-                Label {
-                    id: fiatLabel
-                    font.pixelSize: constants.fontSizeSmall
-                    Layout.alignment: Qt.AlignRight
-                    color: constants.mutedForeground
-
-                    function updateText() {
-                        if (delegate.pooled || delegate.listDragActive || !Daemon.fx.enabled) {
-                            text = ''
-                        } else if (Daemon.fx.historicRates && model.timestamp) {
-                            text = Daemon.fx.fiatValueHistoric(model.value, model.timestamp) + ' ' + Daemon.fx.fiatCurrency
-                        } else {
-                            if (Daemon.fx.isRecent(model.timestamp)) {
-                                text = Daemon.fx.fiatValue(model.value, false) + ' ' + Daemon.fx.fiatCurrency
-                            } else {
-                                text = ''
-                            }
+                    Image {
+                        anchors.centerIn: parent
+                        width: 22
+                        height: 22
+                        sourceSize.width: 44
+                        sourceSize.height: 44
+                        source: model.lightning
+                            ? '../../../icons/lightning.png'
+                            : txinfo.incoming
+                                ? '../../../icons/krypton_tx_in.png'
+                                : '../../../icons/krypton_tx_out.png'
+                    }
+                    Rectangle {
+                        id: statusBadge
+                        readonly property bool pending: !model.lightning &&
+                            (!model.complete || model.section == 'local' || model.confirmations < 6)
+                        visible: pending
+                        anchors.right: parent.right
+                        anchors.bottom: parent.bottom
+                        anchors.rightMargin: -3
+                        anchors.bottomMargin: -3
+                        width: 18
+                        height: 18
+                        radius: 9
+                        color: constants.brandSurface
+                        Image {
+                            readonly property variant tx_icons : [
+                                '../../../icons/unconfirmed.png',
+                                '../../../icons/clock1.png',
+                                '../../../icons/clock2.png',
+                                '../../../icons/clock3.png',
+                                '../../../icons/clock4.png',
+                                '../../../icons/clock5.png',
+                                '../../../icons/confirmed_bw.png'
+                            ]
+                            anchors.centerIn: parent
+                            width: 14
+                            height: 14
+                            sourceSize.width: 28
+                            sourceSize.height: 28
+                            source: model.complete && model.section != 'local'
+                                ? tx_icons[Math.max(0, Math.min(6, model.confirmations))]
+                                : '../../../icons/offline_tx.png'
                         }
                     }
-                    Component.onCompleted: updateText()
                 }
-                Item { Layout.columnSpan: 3; Layout.preferredWidth: 1; Layout.preferredHeight: constants.paddingSmall }
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: constants.paddingXXSmall
+                    Label {
+                        Layout.fillWidth: true
+                        font.pixelSize: constants.fontSizeMedium
+                        font.bold: model.label !== ''
+                        text: model.label !== ''
+                            ? model.label
+                            : txinfo.incoming ? qsTr('Received') : qsTr('Sent')
+                        color: Material.foreground
+                        maximumLineCount: 1
+                        elide: Text.ElideRight
+                    }
+                    Label {
+                        Layout.fillWidth: true
+                        font.pixelSize: constants.fontSizeSmall
+                        text: model.date ? model.date : ''
+                        color: constants.mutedForeground
+                        elide: Text.ElideRight
+                    }
+                }
+
+                ColumnLayout {
+                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                    spacing: constants.paddingXXSmall
+                    Label {
+                        id: valueLabel
+                        Layout.alignment: Qt.AlignRight
+                        font.pixelSize: constants.fontSizeMedium
+                        font.bold: true
+                        color: txinfo.directionColor
+
+                        function updateText() {
+                            var amount = constants.trimAmount(Config.formatSats(model.value))
+                            text = (model.value.satsInt > 0 ? '+' : '') + amount + ' ' + Config.baseUnit
+                        }
+                        Component.onCompleted: updateText()
+                    }
+                    Label {
+                        id: fiatLabel
+                        Layout.alignment: Qt.AlignRight
+                        visible: text !== ''
+                        font.pixelSize: constants.fontSizeSmall
+                        color: constants.mutedForeground
+
+                        function updateText() {
+                            if (delegate.pooled || delegate.listDragActive || !Daemon.fx.enabled) {
+                                text = ''
+                            } else if (Daemon.fx.historicRates && model.timestamp) {
+                                text = Daemon.fx.fiatValueHistoric(model.value, model.timestamp) + ' ' + Daemon.fx.fiatCurrency
+                            } else {
+                                if (Daemon.fx.isRecent(model.timestamp)) {
+                                    text = Daemon.fx.fiatValue(model.value, false) + ' ' + Daemon.fx.fiatCurrency
+                                } else {
+                                    text = ''
+                                }
+                            }
+                        }
+                        Component.onCompleted: updateText()
+                    }
+                }
             }
         }
 
-        Rectangle {
-            visible: delegate.ListView.section == delegate.ListView.nextSection
-            Layout.preferredWidth: parent.width * 2/3
-            Layout.alignment: Qt.AlignHCenter
-            Layout.preferredHeight: constants.paddingXXSmall
-            color: Material.background
+        // gap between cards
+        Item {
+            Layout.preferredWidth: 1
+            Layout.preferredHeight: constants.paddingSmall
         }
-
     }
     // as the items in the model are not bindings to QObjects,
     // hook up events that might change the appearance

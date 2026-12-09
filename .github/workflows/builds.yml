@@ -17,6 +17,12 @@ on:
         default: 'arm64-v8a'
         type: choice
         options: [arm64-v8a, armeabi-v7a, x86_64]
+      play_track:
+        description: 'Google Play: upload the AAB to this track (needs the PLAY_SERVICE_ACCOUNT_JSON secret)'
+        required: false
+        default: 'none'
+        type: choice
+        options: [none, internal, alpha, beta, production]
 
 permissions:
   contents: read
@@ -97,22 +103,99 @@ jobs:
           sudo docker image prune --all --force || true
           df -h
 
-      - name: Cache python packages
-        uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
+      # Caches: restored here, saved after the build (see the 'Save' steps below).
+      # - python packages and Gradle: saved even when the build fails, so a
+      #   failed run does not have to download everything again
+      # - buildozer / p4a (compiled Python, Qt, PyQt...: the longest part of the
+      #   build): restored from the most recent cache even when its key changed,
+      #   p4a then only rebuilds what is missing
+      - name: Restore python packages
+        id: cache-packages
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
         with:
           path: packages
-          key: android-packages-${{ env.APK_ARCH }}-${{ hashFiles('contrib/deterministic-build/**', 'contrib/make_packages.sh', 'contrib/android/**', '!contrib/android/.cache') }}
+          key: android-packages-${{ env.APK_ARCH }}-${{ hashFiles('contrib/deterministic-build/**', 'contrib/make_packages.sh') }}
+          restore-keys: |
+            android-packages-${{ env.APK_ARCH }}-
 
-      - name: Cache buildozer (p4a)
-        uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
+      - name: Restore buildozer (p4a)
+        id: cache-buildozer
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
         with:
           path: |
             .buildozer_qml/android/platform/build-${{ env.APK_ARCH }}/packages
             .buildozer_qml/android/platform/build-${{ env.APK_ARCH }}/build
-          key: android-buildozer-${{ env.APK_ARCH }}-${{ hashFiles('contrib/android/**', '!contrib/android/.cache') }}
+          key: android-buildozer-${{ env.APK_ARCH }}-${{ hashFiles('contrib/android/buildozer_qml.spec', 'contrib/android/p4a_recipes/**', 'contrib/android/Dockerfile', 'contrib/deterministic-build/**') }}
+          restore-keys: |
+            android-buildozer-${{ env.APK_ARCH }}-
 
-      - name: Build APK (debug)
-        run: ./contrib/android/build.sh qml "$APK_ARCH" debug
+      # Gradle dependencies and the prebuilt barcode scanner libraries: avoids
+      # downloading hundreds of Maven artifacts on every run.
+      - name: Restore Gradle and barcode scanner
+        id: cache-gradle
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
+        with:
+          path: |
+            .buildozer_qml/.gradle/caches/modules-2
+            .buildozer_qml/.gradle/wrapper/dists
+            contrib/android/.cache/aars
+          key: android-gradle-${{ env.APK_ARCH }}-${{ hashFiles('contrib/android/make_barcode_scanner.sh', 'contrib/android/gradle-init-maven-mirror.gradle') }}
+          restore-keys: |
+            android-gradle-${{ env.APK_ARCH }}-
+
+      # Android only installs an update if it is signed with the same key as the
+      # installed app. Without this secret, every run generates a new random key,
+      # and the APK cannot update an existing Krypton Wallet install.
+      # Secret ANDROID_KEYSTORE_B64 = base64 of a keystore with alias 'electrum'.
+      # Its password: secret ANDROID_KEYSTORE_PASSWORD, or 'unsafepassword' if unset.
+      # This same key signs the APK and the AAB (Google Play upload key).
+      - name: Restore Android signing key
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_B64" ]; then
+            echo "$ANDROID_KEYSTORE_B64" | base64 -d > contrib/android/android_debug.keystore
+            echo "Using the project signing key from the ANDROID_KEYSTORE_B64 secret."
+          else
+            echo "::warning::Secret ANDROID_KEYSTORE_B64 is not set: this APK gets a new random signing key and will NOT install as an update over an existing Krypton Wallet."
+          fi
+
+      # Signed release build: an APK (direct install, updates existing installs:
+      # same key) and an AAB (Google Play upload key: same key).
+      - name: Build APK and AAB (release, signed)
+        id: build
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: ./contrib/android/build.sh qml "$APK_ARCH" release-ci
+
+      - name: Save python packages
+        if: ${{ !cancelled() && steps.cache-packages.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
+        with:
+          path: packages
+          key: ${{ steps.cache-packages.outputs.cache-primary-key }}
+
+      - name: Save Gradle and barcode scanner
+        if: ${{ !cancelled() && steps.cache-gradle.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
+        with:
+          path: |
+            .buildozer_qml/.gradle/caches/modules-2
+            .buildozer_qml/.gradle/wrapper/dists
+            contrib/android/.cache/aars
+          key: ${{ steps.cache-gradle.outputs.cache-primary-key }}
+
+      - name: Save buildozer (p4a)
+        if: ${{ success() && steps.cache-buildozer.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
+        with:
+          path: |
+            .buildozer_qml/android/platform/build-${{ env.APK_ARCH }}/packages
+            .buildozer_qml/android/platform/build-${{ env.APK_ARCH }}/build
+          key: ${{ steps.cache-buildozer.outputs.cache-primary-key }}
 
       - name: List output
         run: ls -lah dist/
@@ -120,11 +203,40 @@ jobs:
       - name: Upload Android APK
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
         with:
-          name: electrum-android-${{ env.APK_ARCH }}-${{ github.sha }}
-          path: dist/*
+          name: krypton-wallet-apk-${{ env.APK_ARCH }}-${{ github.sha }}
+          path: dist/*.apk
           retention-days: ${{ env.ARTIFACT_RETENTION }}
           if-no-files-found: error
           compression-level: 0
+
+      - name: Upload Android App Bundle (Google Play)
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+        with:
+          name: krypton-wallet-aab-${{ env.APK_ARCH }}-${{ github.sha }}
+          path: dist/*.aab
+          retention-days: ${{ env.ARTIFACT_RETENTION }}
+          if-no-files-found: error
+          compression-level: 0
+
+      # Optional: send the AAB to Google Play (Actions > builds > Run workflow,
+      # choose a track). Needs the PLAY_SERVICE_ACCOUNT_JSON secret (see
+      # fastlane/PLAY_STORE.md). The release is created as a draft on that track.
+      - name: Upload to Google Play
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.play_track != 'none' && inputs.play_track != '' }}
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PLAY_TRACK: ${{ inputs.play_track }}
+        run: |
+          if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::warning::Google Play upload skipped: secret PLAY_SERVICE_ACCOUNT_JSON is not set (see fastlane/PLAY_STORE.md, step 9). The APK and AAB are in the run artifacts."
+            exit 0
+          fi
+          python3 -m pip install --quiet "google-auth==2.40.3" "requests==2.32.4"
+          python3 contrib/android/upload_to_play.py \
+            --package org.krypton.KryptonWallet \
+            --track "$PLAY_TRACK" \
+            --aab dist/*.aab \
+            --release-notes-dir fastlane/metadata/android
 
   appimage:
     name: "build: AppImage"

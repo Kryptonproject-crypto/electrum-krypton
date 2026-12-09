@@ -8,7 +8,8 @@ Rectangle {
     radius: height/2
     implicitWidth: layout.implicitWidth
     implicitHeight: layout.implicitHeight
-    color: 'transparent'
+    // Krypton style: tinted pill
+    color: constants.colorAlpha(border.color, 0.12)
     border.color: Material.accentColor
 
     property alias text: label.text
@@ -42,13 +43,6 @@ Rectangle {
             Layout.preferredHeight: 1
         }
 
-        Rectangle {
-            visible: iconSource
-            Layout.preferredHeight: root.height
-            Layout.preferredWidth: 1
-            color: root.color
-            border.color: root.border.color
-        }
 
         Label {
             id: label
@@ -57,6 +51,7 @@ Rectangle {
             Layout.topMargin: constants.paddingXXSmall
             Layout.bottomMargin: constants.paddingXXSmall
             font.pixelSize: constants.fontSizeXSmall
+            font.bold: true
             color: root.border.color
         }
     }

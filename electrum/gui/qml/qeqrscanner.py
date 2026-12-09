@@ -54,6 +54,14 @@ class QEQRScanner(QObject):
         jSimpleScannerActivity = autoclass("org.electrum.qr.SimpleScannerActivity")
         intent = jIntent(jpythonActivity, jSimpleScannerActivity)
         intent.putExtra(jIntent.EXTRA_TEXT, jString(self._hint))
+        # translated texts of the native scanner screen
+        for key, text in (
+            ('label_paste', _('Paste from clipboard')),
+            ('msg_clipboard_empty', _('The clipboard is empty')),
+            ('msg_clipboard_too_large', _('Clipboard contents too large.')),
+            ('msg_camera_denied', _('Camera access was denied. You can still paste from the clipboard.')),
+        ):
+            intent.putExtra(jString(key), jString(text))
 
         activity.bind(on_activity_result=self.on_qr_activity_result)
         jpythonActivity.startActivityForResult(intent, self.REQUEST_CODE_SIMPLE_SCANNER_ACTIVITY)
