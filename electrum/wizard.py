@@ -342,6 +342,13 @@ class KeystoreWizard(AbstractWizard):
         else:
             raise Exception(f'unknown seed variant {seed_variant}')
 
+        # Krypton Wallet: only native segwit Electrum seeds (bech32 'kyp1...'
+        # addresses) are restored; legacy, 'old' and BIP39/SLIP39 seeds are refused
+        if wallet_type in ('standard', 'multisig') and seed_valid and seed_type != 'segwit':
+            seed_valid = False
+            validation_message = _('This is not a Krypton Wallet recovery phrase. '
+                                   'Only Krypton Wallet seeds (addresses starting with kyp1) are supported.')
+
         # check if seed matches wallet type
         if wallet_type == '2fa' and not is_any_2fa_seed_type(seed_type):
             seed_valid = False

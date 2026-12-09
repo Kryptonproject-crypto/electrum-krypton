@@ -310,16 +310,36 @@ ApplicationWindow
         z: 1000
         color: appconstants.brandBackground
 
-        // same logo, at about the same size, as the Android splash screen,
-        // so the hand-over from the system splash to the app is seamless
+        // same logo and title, same sizes and places, as the Android start-up
+        // screen (android_res/drawable/splash.xml): seamless hand-over
         Image {
+            id: coverLogo
             anchors.centerIn: parent
-            width: Math.min(300, Math.min(parent.width, parent.height) * 0.75)
-            height: width
-            sourceSize.width: 432
-            sourceSize.height: 432
-            fillMode: Image.PreserveAspectFit
-            source: '../../icons/android_electrum_icon_foreground.png'
+            width: 150
+            height: 150
+            sourceSize.width: 512
+            sourceSize.height: 512
+            source: '../../icons/krypton/splash_logo.png'
+        }
+        Label {
+            id: coverTitle
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.top: coverLogo.bottom
+            anchors.topMargin: 28
+            text: 'Krypton Wallet'
+            font.pixelSize: 30
+            font.bold: true
+            color: appconstants.brandText
+        }
+        Label {
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.top: coverTitle.bottom
+            anchors.topMargin: 10
+            text: 'KYP'
+            font.pixelSize: 14
+            font.weight: Font.DemiBold
+            font.letterSpacing: 8
+            color: appconstants.brandCyan
         }
 
         Behavior on opacity {

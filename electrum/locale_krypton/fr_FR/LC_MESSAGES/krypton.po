@@ -471,6 +471,9 @@ msgstr "Saisissez la liste des relais Nostr"
 msgid "Enter the list of private keys to sweep into this wallet"
 msgstr "Saisissez la liste des clés privées à balayer vers ce portefeuille"
 
+msgid "Enter the words of your Krypton Wallet recovery phrase, separated by spaces. Your addresses will start with kyp1."
+msgstr "Saisissez les mots de votre phrase de récupération Krypton Wallet, séparés par des espaces. Vos adresses commenceront par kyp1."
+
 msgid "Enter your custom word(s)"
 msgstr "Saisissez vos mots personnalisés"
 
@@ -1349,6 +1352,9 @@ msgstr "Ce canal sera utilisable après %1 confirmations"
 
 msgid "This invoice was already paid"
 msgstr "Cette facture a déjà été payée"
+
+msgid "This is not a Krypton Wallet recovery phrase. Only Krypton Wallet seeds (addresses starting with kyp1) are supported."
+msgstr "Ce n'est pas une phrase de récupération Krypton Wallet. Seules les phrases Krypton Wallet (adresses commençant par kyp1) sont acceptées."
 
 msgid "This means that you must save a backup of your wallet every time you create a new channel."
 msgstr "Vous devez donc sauvegarder votre portefeuille à chaque création de canal."

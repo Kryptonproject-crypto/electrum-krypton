@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 12+: system splash screen on Krypton navy, with the launcher icon
-     (scaled by the system to fit every screen size). -->
+<!-- Android 12+: overrides the p4a qt6 bootstrap activity theme (same name,
+     versioned qualifier) so that the system splash screen is Krypton navy
+     with the same logo, at the same size, as the app's own start-up screen. -->
 <resources>
-    <style name="KivySupportCutout">
-        <item name="android:windowNoTitle">true</item>
-        <item name="android:windowBackground">@color/krypton_navy</item>
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/splash</item>
         <item name="android:windowSplashScreenBackground">@color/krypton_navy</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/krypton_splash_icon</item>
     </style>
 </resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ system splash icon: the system draws it in a 288dp box and
+     keeps a 192dp circle; the logo is shown at 150dp, as in drawable/splash.xml -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/krypton_splash_logo"
+    android:inset="69dp" />

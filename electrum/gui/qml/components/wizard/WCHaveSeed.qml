@@ -61,8 +61,8 @@ WizardComponent {
                 qsTr('SLIP39 seeds can be imported in Krypton Wallet, so that users can access funds locked in other wallets.'),
             ].join(' ')
         }
-        infotext.text = t[seed_variant_cb.currentValue]
-        infotext.visible = !cosigner && !is2fa && seed_variant_cb.currentValue != 'electrum'
+        infotext.text = qsTr('Enter the words of your Krypton Wallet recovery phrase, separated by spaces. Your addresses will start with kyp1.')
+        infotext.visible = !cosigner && !is2fa
     }
 
     function checkValid() {
@@ -161,22 +161,16 @@ WizardComponent {
                 text: qsTr('Cosigner #%1 of %2').arg(cosigner).arg(participants)
             }
 
-            Label {
-                Layout.fillWidth: true
-                visible: !is2fa
-                text: qsTr('Seed Type')
-            }
-
+            // Krypton Wallet: only its own (Electrum segwit) seeds, no seed type choice
             ComboBox {
                 id: seed_variant_cb
 
-                visible: !is2fa
+                visible: false
 
                 textRole: 'text'
                 valueRole: 'value'
                 model: [
-                    { text: 'Electrum', value: 'electrum' },
-                    { text: 'BIP39', value: 'bip39' }
+                    { text: 'Electrum', value: 'electrum' }
                 ]
                 onActivated: {
                     setSeedTypeHelpText()

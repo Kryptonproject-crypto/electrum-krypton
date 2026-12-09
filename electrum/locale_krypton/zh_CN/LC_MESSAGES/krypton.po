@@ -471,6 +471,9 @@ msgstr "输入 Nostr 中继列表"
 msgid "Enter the list of private keys to sweep into this wallet"
 msgstr "输入要转入此钱包的私钥列表"
 
+msgid "Enter the words of your Krypton Wallet recovery phrase, separated by spaces. Your addresses will start with kyp1."
+msgstr "请输入您的 Krypton Wallet 助记词，单词之间用空格分隔。您的地址将以 kyp1 开头。"
+
 msgid "Enter your custom word(s)"
 msgstr "输入您的自定义词"
 
@@ -1349,6 +1352,9 @@ msgstr "此通道将在 %1 次确认后可用"
 
 msgid "This invoice was already paid"
 msgstr "此发票已支付"
+
+msgid "This is not a Krypton Wallet recovery phrase. Only Krypton Wallet seeds (addresses starting with kyp1) are supported."
+msgstr "这不是 Krypton Wallet 助记词。仅支持 Krypton Wallet 助记词（以 kyp1 开头的地址）。"
 
 msgid "This means that you must save a backup of your wallet every time you create a new channel."
 msgstr "这意味着每次创建新通道时都必须备份钱包。"

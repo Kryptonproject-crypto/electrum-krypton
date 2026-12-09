@@ -188,8 +188,8 @@ android.add_activities = org.electrum.qr.SimpleScannerActivity, org.electrum.bio
 # android.add_resources = legal_resources
 android.add_resources = electrum/gui/qml/android_res/layout:layout,
     electrum/gui/qml/android_res/drawable:drawable,
+    electrum/gui/qml/android_res/drawable-nodpi:drawable-nodpi,
     electrum/gui/qml/android_res/values:values,
-    electrum/gui/qml/android_res/values-v28:values-v28,
     electrum/gui/qml/android_res/values-v31:values-v31
 
 # (str) python-for-android branch to use, if not master, useful to try
