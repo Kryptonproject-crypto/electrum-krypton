@@ -41,9 +41,9 @@ ElDialog {
 
             FlatButton {
                 Layout.fillWidth: true
-                text: qsTr('Ok')
+                text: qsTr('Save')
                 enabled: serverconfig.addressValid
-                icon.source: '../../icons/confirmed.png'
+                icon.source: '../../icons/krypton/check.svg'
                 onClicked: {
                     let auto_connect = serverconfig.serverConnectMode == ServerConnectModeComboBox.Mode.Autoconnect
                     let server = serverconfig.address

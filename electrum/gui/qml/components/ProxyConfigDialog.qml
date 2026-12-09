@@ -11,7 +11,7 @@ ElDialog {
     id: rootItem
 
     title: qsTr('Proxy settings')
-    iconSource: Qt.resolvedUrl('../../icons/status_connected_proxy.png')
+    iconSource: Qt.resolvedUrl('../../icons/krypton/proxy.svg')
 
     width: parent.width
     height: parent.height
@@ -23,22 +23,28 @@ ElDialog {
         height: parent.height
         spacing: 0
 
-        ProxyConfig {
+        Flickable {
             Layout.fillWidth: true
-            Layout.leftMargin: constants.paddingLarge
-            Layout.rightMargin: constants.paddingLarge
-            id: proxyconfig
-        }
+            Layout.fillHeight: true
+            contentHeight: proxyconfig.implicitHeight + constants.paddingLarge
+            clip: true
+            interactive: height < contentHeight
+            flickableDirection: Flickable.VerticalFlick
 
-        Item { Layout.fillHeight: true; Layout.preferredWidth: 1 }
+            ProxyConfig {
+                id: proxyconfig
+                x: constants.paddingLarge
+                width: parent.width - 2 * constants.paddingLarge
+            }
+        }
 
         DialogButtonContainer {
             Layout.fillWidth: true
 
             FlatButton {
                 Layout.fillWidth: true
-                text: qsTr('Ok')
-                icon.source: '../../icons/confirmed.png'
+                text: qsTr('Save')
+                icon.source: '../../icons/krypton/check.svg'
                 onClicked: {
                     Network.proxy = proxyconfig.toProxyDict()
                     rootItem.close()
@@ -52,12 +58,12 @@ ElDialog {
         var p = Network.proxy
 
         proxyconfig.proxy_enabled = p['enabled']
-        proxyconfig.proxy_address = p['host']
-        proxyconfig.proxy_port = p['port']
-        proxyconfig.username = p['user']
-        proxyconfig.password = p['password']
-        proxyconfig.proxy_type = proxyconfig.proxy_type_map.map(function(x) {
+        proxyconfig.proxy_address = p['host'] || ''
+        proxyconfig.proxy_port = p['port'] || ''
+        proxyconfig.username = p['user'] || ''
+        proxyconfig.password = p['password'] || ''
+        proxyconfig.proxy_type = Math.max(0, proxyconfig.proxy_type_map.map(function(x) {
             return x.value
-        }).indexOf(p['mode'])
+        }).indexOf(p['mode']))
     }
 }
