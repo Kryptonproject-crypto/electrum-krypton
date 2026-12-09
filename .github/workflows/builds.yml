@@ -133,7 +133,9 @@ jobs:
             .buildozer_qml/android/platform/build-${{ env.APK_ARCH }}/packages
             .buildozer_qml/android/platform/build-${{ env.APK_ARCH }}/build
           key: android-buildozer-${{ env.APK_ARCH }}-${{ hashFiles('contrib/android/buildozer_qml.spec', 'contrib/android/p4a_recipes/**', 'contrib/android/Dockerfile', 'contrib/deterministic-build/**') }}
+          # a cache saved by a failed run (same inputs) first, then the latest one
           restore-keys: |
+            android-buildozer-${{ env.APK_ARCH }}-${{ hashFiles('contrib/android/buildozer_qml.spec', 'contrib/android/p4a_recipes/**', 'contrib/android/Dockerfile', 'contrib/deterministic-build/**') }}-partial-
             android-buildozer-${{ env.APK_ARCH }}-
 
       # Gradle dependencies and the prebuilt barcode scanner libraries: avoids
@@ -194,15 +196,18 @@ jobs:
             contrib/android/.cache/aars
           key: ${{ steps.cache-gradle.outputs.cache-primary-key }}
 
+      # Saved even when the build fails (under a '-partial-<run>' key): what p4a
+      # already compiled (Python, Qt, OpenSSL...: about an hour) is then reused
+      # by the next run instead of being compiled again from scratch.
       - name: Save buildozer (p4a)
-        if: ${{ success() && steps.cache-buildozer.outputs.cache-hit != 'true' }}
+        if: ${{ !cancelled() && steps.cache-buildozer.outputs.cache-hit != 'true' }}
         continue-on-error: true
         uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
         with:
           path: |
             .buildozer_qml/android/platform/build-${{ env.APK_ARCH }}/packages
             .buildozer_qml/android/platform/build-${{ env.APK_ARCH }}/build
-          key: ${{ steps.cache-buildozer.outputs.cache-primary-key }}
+          key: ${{ steps.build.outcome == 'success' && steps.cache-buildozer.outputs.cache-primary-key || format('{0}-partial-{1}', steps.cache-buildozer.outputs.cache-primary-key, github.run_id) }}
 
       - name: List output
         run: ls -lah dist/
