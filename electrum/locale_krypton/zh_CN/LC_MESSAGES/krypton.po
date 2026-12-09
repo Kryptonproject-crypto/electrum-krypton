@@ -24,6 +24,9 @@ msgstr "%1 个私钥已就绪"
 msgid "%1 transactions"
 msgstr "%1 笔交易"
 
+msgid "%1 vB waiting"
+msgstr "%1 vB 等待中"
+
 msgid "(lagging)"
 msgstr "（落后）"
 
@@ -792,9 +795,6 @@ msgstr "上个月"
 msgid "Last seen"
 msgstr "最近在线"
 
-msgid "Less than 100 kvB waiting"
-msgstr "等待中少于 100 kvB"
-
 msgid "Lightning Channel"
 msgstr "闪电通道"
 
@@ -1490,9 +1490,6 @@ msgstr "技术属性"
 
 msgid "Terms of Use"
 msgstr "使用条款"
-
-msgid "The Krypton server only details the waiting transactions beyond 100 kvB, so a few pending transactions do not show here."
-msgstr "Krypton 服务器仅在等待交易超过 100 kvB 时才提供明细，因此少量待确认交易不会显示在这里。"
 
 msgid "The channel you created is not recoverable from seed."
 msgstr "您创建的通道无法通过助记词恢复。"

@@ -145,7 +145,7 @@ Pane {
 
                         readonly property var fh: Network.feeHistogram
                         readonly property real total: fh && fh.total ? fh.total : 0
-                        readonly property bool empty: total < 1000
+                        readonly property bool empty: total <= 1  // the wallet puts a dummy 1 vB entry when the server sends nothing
                         readonly property real minFee: fh && fh.min_fee ? fh.min_fee : 1
                         readonly property real maxFee: fh && fh.max_fee ? fh.max_fee : 1
                         // feerate at half of the mempool depth
@@ -168,8 +168,10 @@ Pane {
                             return (f < 10 ? Math.round(f * 10) / 10 : Math.round(f)) + ' ' + UI_UNIT_NAME.FEERATE_SAT_PER_VB
                         }
                         function formatSize(vbytes) {
-                            return vbytes < 1000000
-                                ? qsTr('%1 kvB waiting').arg(Math.max(1, Math.round(vbytes / 1000)))
+                            return vbytes < 1000
+                                ? qsTr('%1 vB waiting').arg(Math.round(vbytes))
+                                : vbytes < 1000000
+                                ? qsTr('%1 kvB waiting').arg(Math.round(vbytes / 1000))
                                 : qsTr('%1 MvB waiting').arg((vbytes / 1000000).toFixed(1))
                         }
 
@@ -196,7 +198,7 @@ Pane {
                                 Layout.fillWidth: true
                                 horizontalAlignment: Text.AlignRight
                                 text: mempoolCard.empty
-                                    ? qsTr('Less than 100 kvB waiting')
+                                    ? qsTr('No transaction waiting')
                                     : mempoolCard.formatSize(mempoolCard.total)
                                 font.pixelSize: constants.fontSizeSmall
                                 color: constants.mutedForeground
@@ -313,9 +315,7 @@ Pane {
                             text: (mempoolCard.empty || mempoolCard.level == 0
                                 ? qsTr('The network is calm: the minimum fee is enough for your transaction to be confirmed in the next blocks.')
                                 : qsTr('Many transactions are waiting: a higher fee gets your transaction confirmed sooner.'))
-                                + (mempoolCard.empty
-                                    ? ' ' + qsTr('The Krypton server only details the waiting transactions beyond 100 kvB, so a few pending transactions do not show here.')
-                                    : '')
+
                             font.pixelSize: constants.fontSizeSmall
                             color: constants.mutedForeground
                             wrapMode: Text.Wrap
