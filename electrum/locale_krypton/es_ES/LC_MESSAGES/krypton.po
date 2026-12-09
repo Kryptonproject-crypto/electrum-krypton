@@ -24,6 +24,9 @@ msgstr "%1 claves privadas listas"
 msgid "%1 transactions"
 msgstr "%1 transacciones"
 
+msgid "%1 vB waiting"
+msgstr "%1 vB en espera"
+
 msgid "(lagging)"
 msgstr "(con retraso)"
 
@@ -792,9 +795,6 @@ msgstr "El mes pasado"
 msgid "Last seen"
 msgstr "Visto por última vez"
 
-msgid "Less than 100 kvB waiting"
-msgstr "Menos de 100 kvB en espera"
-
 msgid "Lightning Channel"
 msgstr "Canal Lightning"
 
@@ -1490,9 +1490,6 @@ msgstr "Propiedades técnicas"
 
 msgid "Terms of Use"
 msgstr "Condiciones de uso"
-
-msgid "The Krypton server only details the waiting transactions beyond 100 kvB, so a few pending transactions do not show here."
-msgstr "El servidor Krypton solo detalla las transacciones en espera a partir de 100 kvB, así que unas pocas transacciones pendientes no aparecen aquí."
 
 msgid "The channel you created is not recoverable from seed."
 msgstr "El canal que creaste no se puede recuperar desde la semilla."

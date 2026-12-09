@@ -1,9 +1,15 @@
+# Krypton Wallet 1.3.5 - Mempool fees with KryptonX fix (December 2026)
+ * Works with the KryptonX server fix (fee histogram detailed from the
+   first waiting transaction, refreshed every minute): the network page
+   now shows the real size waiting, even a single transaction ("141 vB
+   waiting") and the fee rates of the waiting transactions
+ * "No transaction waiting" only when the mempool is really empty
+
 # Krypton Wallet 1.3.4 - Honest mempool fees (December 2026)
  * Mempool fees: the Krypton server (ElectrumX) only details the waiting
-   transactions beyond about 100 kvB; below that it sends nothing, so the
+   transactions beyond about 30 kvB; below that it sends nothing, so the
    page showed "No transaction waiting" and 1 sat/vB everywhere even with a
-   pending transaction. It now says "Less than 100 kvB waiting" and explains
-   why a few pending transactions do not show
+   pending transaction
  * Mempool fees: shows the fee rates recommended by the server (Fast about
    2 blocks, Normal about 10 blocks, Economy about 144 blocks) when the
    server gives them, otherwise the minimum fee
