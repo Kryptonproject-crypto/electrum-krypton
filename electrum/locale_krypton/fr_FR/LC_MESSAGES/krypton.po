@@ -199,7 +199,7 @@ msgid "Broadcasting"
 msgstr "Diffusion"
 
 msgid "Bump fee..."
-msgstr "Augmenter les frais..."
+msgstr "Accélérer..."
 
 msgid "Busy"
 msgstr "Chargé"
@@ -223,7 +223,7 @@ msgid "Cancel Transaction"
 msgstr "Annuler la transaction"
 
 msgid "Cancel Tx..."
-msgstr "Annuler la tx..."
+msgstr "Annuler..."
 
 msgid "Cancel an unconfirmed transaction by double-spending its inputs back to your wallet with a higher fee."
 msgstr "Annulez une transaction non confirmée en renvoyant ses entrées vers votre portefeuille avec des frais plus élevés."
@@ -717,6 +717,9 @@ msgstr "Dans Krypton Core, ouvrez le menu Fenêtre > Console."
 msgid "In addition to your history server, Krypton Wallet will try to maintain connections with extra servers, in order to download block headers and find out the longest blockchain. These servers are only used for block header notifications and fee estimates; they do not learn your wallet addresses. Getting block headers from multiple sources is useful to detect lagging servers and forks. Fork detection is security-critical for determining number of confirmations."
 msgstr "En plus de votre serveur d'historique, Krypton Wallet maintient des connexions avec d'autres serveurs pour télécharger les en-têtes de blocs et identifier la plus longue chaîne. Ces serveurs ne servent qu'aux notifications d'en-têtes et aux estimations de frais ; ils ne connaissent pas vos adresses. Obtenir les en-têtes de plusieurs sources permet de détecter les serveurs en retard et les forks, ce qui est essentiel pour compter les confirmations."
 
+msgid "Included in block"
+msgstr "Incluse dans le bloc"
+
 msgid "Increase brightness when displaying QR codes"
 msgstr "Augmenter la luminosité lors de l'affichage des QR codes"
 
@@ -874,7 +877,7 @@ msgid "Message signature"
 msgstr "Signature du message"
 
 msgid "Mined at"
-msgstr "Minée le"
+msgstr "Bloc"
 
 msgid "Minimum fee"
 msgstr "Frais minimum"
@@ -1994,6 +1997,9 @@ msgstr "plus de {} ans"
 
 msgid "p2sh-segwit multisig (p2wsh-p2sh)"
 msgstr "multisig segwit p2sh (p2wsh-p2sh)"
+
+msgid "position %1"
+msgstr "position %1"
 
 msgid "received {}"
 msgstr "reçu {}"

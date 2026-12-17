@@ -551,7 +551,9 @@ class SimpleConfig(Logger):
 
     def format_fee_rate(self, fee_rate) -> str:
         """fee_rate is in sat/kvByte."""
-        return format_fee_satoshis(fee_rate/1000, num_zeros=self.num_zeros) + f" {util.UI_UNIT_NAME_FEERATE_SAT_PER_VBYTE}"
+        # Krypton: no dangling decimal point ("1." -> "1")
+        rate = format_fee_satoshis(fee_rate/1000, num_zeros=self.num_zeros).rstrip(util.DECIMAL_POINT)
+        return rate + f" {util.UI_UNIT_NAME_FEERATE_SAT_PER_VB}"
 
     def get_base_unit(self):
         return decimal_point_to_base_unit_name(self.BTC_AMOUNTS_DECIMAL_POINT)
