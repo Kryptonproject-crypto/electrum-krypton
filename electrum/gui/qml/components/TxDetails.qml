@@ -179,8 +179,8 @@ Pane {
                         Layout.fillWidth: true
                         visible: !txdetails.isUnrelated && txdetails.amount.satsInt != 0
                         text: txdetails.amount.satsInt > 0
-                                ? qsTr('Amount received onchain')
-                                : qsTr('Amount sent onchain')
+                                ? qsTr('Amount received')
+                                : qsTr('Amount sent')
                         color: constants.mutedForeground
                         wrapMode: Text.Wrap
                     }
@@ -191,6 +191,7 @@ Pane {
                         visible: !txdetails.isUnrelated && txdetails.amount.satsInt != 0
                         amount: txdetails.amount
                         timestamp: txdetails.timestamp
+                        singleLine: false
                     }
 
                     Label {
@@ -212,18 +213,23 @@ Pane {
                     }
 
                     Label {
+                        Layout.preferredWidth: 1
+                        Layout.fillWidth: true
                         visible: !txdetails.fee.isEmpty
                         text: qsTr('Transaction fee')
                         color: constants.mutedForeground
+                        wrapMode: Text.Wrap
                     }
 
                     RowLayout {
+                        Layout.preferredWidth: 1
                         Layout.fillWidth: true
                         visible: !txdetails.fee.isEmpty
                         FormattedAmount {
                             Layout.fillWidth: true
                             amount: txdetails.fee
                             timestamp: txdetails.timestamp
+                            singleLine: false
                         }
                     }
 
@@ -237,42 +243,59 @@ Pane {
                     }
 
                     Label {
+                        Layout.preferredWidth: 1
                         Layout.fillWidth: true
                         visible: txdetails.feeRateStr != ""
                         text: txdetails.feeRateStr
+                        wrapMode: Text.Wrap
                     }
 
                     Label {
+                        Layout.preferredWidth: 1
                         Layout.fillWidth: true
                         text: qsTr('Status')
                         color: constants.mutedForeground
+                        wrapMode: Text.Wrap
                     }
 
                     Label {
+                        Layout.preferredWidth: 1
                         Layout.fillWidth: true
                         text: txdetails.status
+                        wrapMode: Text.Wrap
                     }
 
                     Label {
+                        Layout.preferredWidth: 1
+                        Layout.fillWidth: true
                         text: qsTr('Mempool depth')
                         color: constants.mutedForeground
                         visible: txdetails.mempoolDepth
+                        wrapMode: Text.Wrap
                     }
 
                     Label {
+                        Layout.preferredWidth: 1
+                        Layout.fillWidth: true
                         text: txdetails.mempoolDepth
                         visible: txdetails.mempoolDepth
+                        wrapMode: Text.Wrap
                     }
 
                     Label {
+                        Layout.preferredWidth: 1
+                        Layout.fillWidth: true
                         visible: txdetails.isMined
                         text: qsTr('Date')
                         color: constants.mutedForeground
                     }
 
                     Label {
+                        Layout.preferredWidth: 1
+                        Layout.fillWidth: true
                         visible: txdetails.isMined
                         text: txdetails.date
+                        wrapMode: Text.Wrap
                     }
 
                     Label {
@@ -343,14 +366,26 @@ Pane {
                     }
 
                     Label {
+                        Layout.preferredWidth: 1
+                        Layout.fillWidth: true
                         visible: txdetails.isMined
-                        text: qsTr('Mined at')
+                        text: qsTr('Included in block')
                         color: constants.mutedForeground
+                        wrapMode: Text.Wrap
                     }
 
                     Label {
+                        Layout.preferredWidth: 1
+                        Layout.fillWidth: true
                         visible: txdetails.isMined
-                        text: txdetails.shortId
+                        // short id is '<height>x<position in block>'
+                        text: {
+                            var parts = txdetails.shortId.split('x')
+                            return parts.length == 2
+                                ? qsTr('Block %1').arg(parts[0]) + ' · ' + qsTr('position %1').arg(parts[1])
+                                : txdetails.shortId
+                        }
+                        wrapMode: Text.Wrap
                     }
 
                     Label {

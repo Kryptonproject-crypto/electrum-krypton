@@ -1,3 +1,15 @@
+# Krypton Wallet 1.3.6 - Transaction details fixes (December 2026)
+ * Transaction details: the page no longer runs off the right edge of the
+   screen for unconfirmed transactions (long texts such as the mempool
+   depth now wrap; the fiat value goes under the amount)
+ * Fee rates shown as "1 sat/vB" instead of "1. sat/vbyte", everywhere
+ * "Mined at 538782x1" replaced by "Included in block: Block 538782 ·
+   position 1"
+ * "Amount sent / received" instead of "... on-chain"
+ * Shorter button labels so they are no longer cut off: "Bump fee..." and
+   "Cancel Tx..." become "Accélérer..." and "Annuler..." in French (same in
+   Spanish and Chinese)
+
 # Krypton Wallet 1.3.5 - Mempool fees with KryptonX fix (December 2026)
  * Works with the KryptonX server fix (fee histogram detailed from the
    first waiting transaction, refreshed every minute): the network page

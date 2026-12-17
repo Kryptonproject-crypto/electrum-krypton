@@ -199,7 +199,7 @@ msgid "Broadcasting"
 msgstr "Emitiendo"
 
 msgid "Bump fee..."
-msgstr "Subir comisión..."
+msgstr "Acelerar..."
 
 msgid "Busy"
 msgstr "Ocupada"
@@ -223,7 +223,7 @@ msgid "Cancel Transaction"
 msgstr "Cancelar transacción"
 
 msgid "Cancel Tx..."
-msgstr "Cancelar tx..."
+msgstr "Cancelar..."
 
 msgid "Cancel an unconfirmed transaction by double-spending its inputs back to your wallet with a higher fee."
 msgstr "Cancela una transacción sin confirmar devolviendo sus entradas a tu monedero con una comisión más alta."
@@ -717,6 +717,9 @@ msgstr "En Krypton Core, abre el menú Ventana > Consola."
 msgid "In addition to your history server, Krypton Wallet will try to maintain connections with extra servers, in order to download block headers and find out the longest blockchain. These servers are only used for block header notifications and fee estimates; they do not learn your wallet addresses. Getting block headers from multiple sources is useful to detect lagging servers and forks. Fork detection is security-critical for determining number of confirmations."
 msgstr "Además de tu servidor de historial, Krypton Wallet mantiene conexiones con otros servidores para descargar cabeceras de bloque y encontrar la cadena más larga. Estos servidores solo se usan para notificaciones de cabeceras y estimaciones de comisión; no conocen tus direcciones. Obtener cabeceras de varias fuentes ayuda a detectar servidores retrasados y bifurcaciones, algo esencial para contar confirmaciones."
 
+msgid "Included in block"
+msgstr "Incluida en el bloque"
+
 msgid "Increase brightness when displaying QR codes"
 msgstr "Aumentar el brillo al mostrar códigos QR"
 
@@ -874,7 +877,7 @@ msgid "Message signature"
 msgstr "Firma del mensaje"
 
 msgid "Mined at"
-msgstr "Minada el"
+msgstr "Bloque"
 
 msgid "Minimum fee"
 msgstr "Comisión mínima"
@@ -1994,6 +1997,9 @@ msgstr "más de {} años"
 
 msgid "p2sh-segwit multisig (p2wsh-p2sh)"
 msgstr "multifirma segwit p2sh (p2wsh-p2sh)"
+
+msgid "position %1"
+msgstr "posición %1"
 
 msgid "received {}"
 msgstr "recibido {}"

@@ -199,7 +199,7 @@ msgid "Broadcasting"
 msgstr "广播中"
 
 msgid "Bump fee..."
-msgstr "提高手续费..."
+msgstr "加速..."
 
 msgid "Busy"
 msgstr "繁忙"
@@ -223,7 +223,7 @@ msgid "Cancel Transaction"
 msgstr "取消交易"
 
 msgid "Cancel Tx..."
-msgstr "取消交易..."
+msgstr "取消..."
 
 msgid "Cancel an unconfirmed transaction by double-spending its inputs back to your wallet with a higher fee."
 msgstr "以更高手续费将输入重新发送回您的钱包，从而取消一笔未确认交易。"
@@ -717,6 +717,9 @@ msgstr "在 Krypton Core 中，打开菜单 窗口 > 控制台。"
 msgid "In addition to your history server, Krypton Wallet will try to maintain connections with extra servers, in order to download block headers and find out the longest blockchain. These servers are only used for block header notifications and fee estimates; they do not learn your wallet addresses. Getting block headers from multiple sources is useful to detect lagging servers and forks. Fork detection is security-critical for determining number of confirmations."
 msgstr "除历史服务器外，Krypton Wallet 还会连接其他服务器，以下载区块头并找出最长链。这些服务器只用于区块头通知和手续费估算，不会知道您的钱包地址。从多个来源获取区块头有助于发现落后的服务器和分叉，这对确认数的计算至关重要。"
 
+msgid "Included in block"
+msgstr "所在区块"
+
 msgid "Increase brightness when displaying QR codes"
 msgstr "显示二维码时提高亮度"
 
@@ -874,7 +877,7 @@ msgid "Message signature"
 msgstr "消息签名"
 
 msgid "Mined at"
-msgstr "打包时间"
+msgstr "区块"
 
 msgid "Minimum fee"
 msgstr "最低手续费"
@@ -1994,6 +1997,9 @@ msgstr "超过 {} 年"
 
 msgid "p2sh-segwit multisig (p2wsh-p2sh)"
 msgstr "兼容隔离见证多签 (p2wsh-p2sh)"
+
+msgid "position %1"
+msgstr "位置 %1"
 
 msgid "received {}"
 msgstr "已收到 {}"
