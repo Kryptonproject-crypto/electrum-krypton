@@ -34,6 +34,12 @@ class QEConfig(AuthMixin, QObject):
         QEConfig.instance = self
         self.config = config
 
+    @pyqtSlot(str, str, result=str)
+    def blockExplorerUrl(self, kind: str, item: str) -> str:
+        """Krypton: link to the block explorer page of a tx ('tx') or an address ('addr')."""
+        from electrum.util import block_explorer_URL
+        return block_explorer_URL(self.config, kind, item) or ''
+
     @pyqtSlot(str, result=str)
     def shortDescFor(self, key) -> str:
         cv = getattr(self.config.cv, key)
