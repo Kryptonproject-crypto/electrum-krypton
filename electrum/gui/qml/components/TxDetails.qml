@@ -422,6 +422,27 @@ Pane {
                         }
                     }
 
+                    // Krypton: open the transaction in the block explorer
+                    FlatButton {
+                        id: explorerButton
+                        Layout.columnSpan: 2
+                        Layout.fillWidth: true
+                        Layout.topMargin: constants.paddingSmall
+                        readonly property string url: txdetails.txid
+                            ? Config.blockExplorerUrl('tx', txdetails.txid) : ''
+                        visible: url && !txdetails.isUnrelated && (txdetails.isMined || txdetails.inMempool)
+                        text: qsTr('View in the explorer')
+                        icon.source: '../../icons/krypton/link.svg'
+                        display: AbstractButton.TextBesideIcon
+                        onClicked: Qt.openUrlExternally(url)
+                        background: Rectangle {
+                            radius: 12
+                            color: constants.colorAlpha(constants.brandCyan, 0.08)
+                            border.color: constants.colorAlpha(constants.brandCyan, 0.5)
+                            border.width: 1
+                        }
+                    }
+
                     ToggleLabel {
                         id: inputs_label
                         Layout.columnSpan: 2

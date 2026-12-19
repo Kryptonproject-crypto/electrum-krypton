@@ -1767,6 +1767,9 @@ msgstr "非常强"
 msgid "View"
 msgstr "查看"
 
+msgid "View in the explorer"
+msgstr "在区块浏览器中查看"
+
 msgid "WIF keys are typed in Krypton Wallet, based on script type."
 msgstr "在 Krypton Wallet 中，WIF 私钥按脚本类型区分。"
 

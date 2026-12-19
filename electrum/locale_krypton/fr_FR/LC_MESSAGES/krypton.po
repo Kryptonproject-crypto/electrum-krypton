@@ -1767,6 +1767,9 @@ msgstr "Très fort"
 msgid "View"
 msgstr "Voir"
 
+msgid "View in the explorer"
+msgstr "Voir dans l'explorateur"
+
 msgid "WIF keys are typed in Krypton Wallet, based on script type."
 msgstr "Dans Krypton Wallet, les clés WIF sont typées selon le type de script."
 
